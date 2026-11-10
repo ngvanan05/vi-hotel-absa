@@ -16,7 +16,7 @@ from safetensors.torch import save_file
 from torch.optim import AdamW
 from transformers import get_linear_schedule_with_warmup
 
-from .constants import COLS, EXPERIMENTS_CSV, RUNS_DIR, SEED, TRAIN_CSV, check_runs_dir
+from .constants import ASPECTS, COLS, EXPERIMENTS_CSV, RUNS_DIR, SEED, TRAIN_CSV, check_runs_dir
 from .data import labels, load_folds, load_test, load_train
 from .evaluate import score_oof, shifted_scores, to_binary, weak_labels
 from .models.transformer import AbsaModel, load_tokenizer
@@ -79,6 +79,51 @@ def encode(tok, texts, max_len, segment=False):
     return tok(texts, truncation=True, max_length=max_len, padding=False)["input_ids"]
 
 
+# Dạng câu hỏi theo khía cạnh: câu hỏi lấy từ phạm vi khía cạnh trong đề, không lấy từ dữ liệu
+QUERIES = {
+    "nhan_vien": "nhân viên: thái độ, phục vụ, lễ tân, nhận trả phòng, dịch vụ",
+    "sach_se": "sạch sẽ: vệ sinh phòng, phòng tắm, ga gối, mùi, côn trùng",
+    "vi_tri": "vị trí: khoảng cách tới biển, trung tâm, đi lại, khu vực xung quanh, tiếng ồn bên ngoài",
+    "phong": "phòng: kích thước, nội thất, giường, phòng tắm, thiết bị trong phòng, view, cách âm",
+    "gia_tri": "giá trị: giá cả, đáng tiền, phụ thu",
+    "an_uong": "ăn uống: bữa sáng, nhà hàng, đồ ăn, đồ uống",
+    "tien_nghi": "tiện nghi khách sạn: hồ bơi, spa, gym, khuôn viên, wifi, bãi đỗ xe, thang máy, sảnh, đưa đón",
+}
+
+
+def n_units(cfg):
+    """Số đơn vị đầu vào trên mỗi review: 7 cặp (khía cạnh, review) ở dạng câu hỏi, 1 nếu thường."""
+    return len(ASPECTS) if cfg.get("query") else 1
+
+
+def n_out(cfg):
+    return 3 if cfg.get("query") else len(COLS)
+
+
+def encode_units(tok, texts, cfg):
+    """Danh sách input_ids theo thứ tự review rồi khía cạnh (i*7+k) ở dạng câu hỏi."""
+    if not cfg.get("query"):
+        return encode(tok, texts, cfg["max_len"], cfg.get("segment", False))
+    texts = [normalize(t) for t in texts]
+    queries = [normalize(QUERIES[a]) for a in ASPECTS]
+    if cfg.get("segment", False):
+        texts = [word_segment(t) for t in texts]
+        queries = [word_segment(q) for q in queries]
+    first = [q for _ in texts for q in queries]
+    second = [t for t in texts for _ in queries]
+    return tok(first, second, truncation="only_second", max_length=cfg["max_len"], padding=False)["input_ids"]
+
+
+def to_cols(probs, cfg):
+    """(n*7, 3) → (n, 21) ở dạng câu hỏi; giữ nguyên nếu thường. Thứ tự khớp COLS."""
+    return probs.reshape(-1, len(COLS)) if cfg.get("query") else probs
+
+
+def unit_index(rows, cfg):
+    k = n_units(cfg)
+    return (np.asarray(rows)[:, None] * k + np.arange(k)).ravel()
+
+
 def collate(tok, ids, device):
     batch = tok.pad({"input_ids": ids}, padding=True, return_tensors="pt")
     return batch["input_ids"].to(device), batch["attention_mask"].to(device)
@@ -105,10 +150,10 @@ def amp_setup(device):
 
 
 @torch.no_grad()
-def predict_ids(model, tok, ids, device, batch_size, dtype):
+def predict_ids(model, tok, ids, device, batch_size, dtype, n_cols=len(COLS)):
     model.eval()
     order = np.argsort([-len(x) for x in ids], kind="stable")
-    probs = np.zeros((len(ids), len(COLS)), dtype=np.float32)
+    probs = np.zeros((len(ids), n_cols), dtype=np.float32)
     for i in range(0, len(ids), batch_size):
         idx = order[i : i + batch_size]
         input_ids, mask = collate(tok, [ids[j] for j in idx], device)
@@ -121,16 +166,18 @@ def predict_ids(model, tok, ids, device, batch_size, dtype):
 def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
     set_seed(cfg.get("seed", SEED) + fold_id)
     tr, va = np.where(fold != fold_id)[0], np.where(fold == fold_id)[0]
-    y = labels(df).astype(np.float32)
-    key = (cfg["backbone"], cfg["max_len"], cfg.get("segment", False), len(df))
+    y = labels(df).astype(np.float32).reshape(len(df) * n_units(cfg), -1)  # dạng câu hỏi: (n*7, 3)
+    key = (cfg["backbone"], cfg["max_len"], cfg.get("segment", False), len(df), bool(cfg.get("query")))
     if key not in _IDS_CACHE:
-        _IDS_CACHE[key] = encode(tok, df["text"].tolist(), cfg["max_len"], cfg.get("segment", False))
+        _IDS_CACHE[key] = encode_units(tok, df["text"].tolist(), cfg)
     ids = _IDS_CACHE[key]
     lengths = np.array([len(x) for x in ids])
+    tr_rows, va_rows = tr, va
+    tr, va = unit_index(tr_rows, cfg), unit_index(va_rows, cfg)
 
     pos = y[tr].sum(0).clip(min=1)
     pw = np.sqrt((len(tr) - pos) / pos)
-    che = [j for j, c in enumerate(COLS) if c.endswith("_che")]
+    che = [2] if cfg.get("query") else [j for j, c in enumerate(COLS) if c.endswith("_che")]
     pw[che] *= cfg.get("che_pos_weight_scale", 1.0)
     pos_weight = torch.tensor(pw, device=device, dtype=torch.float32)
     if cfg.get("loss", "bce") == "asl":
@@ -138,7 +185,7 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
     else:
         criterion = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 
-    model = AbsaModel(cfg["backbone"], cfg["head"], vocab_size=len(tok), dropout=cfg["dropout"]).to(device)
+    model = AbsaModel(cfg["backbone"], cfg["head"], vocab_size=len(tok), dropout=cfg["dropout"], n_out=n_out(cfg)).to(device)
     steps_per_epoch = int(np.ceil(len(tr) / cfg["batch_size"] / cfg["grad_accum"]))
     total = steps_per_epoch * cfg["epochs"]
     opt = AdamW(model.param_groups(cfg["lr_encoder"], cfg["lr_head"], cfg["weight_decay"], cfg.get("llrd", 1.0)))
@@ -179,8 +226,8 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
                 if ema:
                     ema.update(model)
         backup = ema.swap_in(model) if ema else None
-        probs = predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, dtype)
-        va_df = df.iloc[va].reset_index(drop=True)
+        probs = to_cols(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, dtype, n_out(cfg)), cfg)
+        va_df = df.iloc[va_rows].reset_index(drop=True)
         f1 = score_oof(va_df, to_binary(probs), n_boot=1)["ABSA_F1"]
         secs = time.time() - t0
         rows.append({"fold": fold_id, "epoch": epoch + 1, "loss": round(loss_sum / len(batches), 4), "absa_f1": round(f1, 4), "seconds": round(secs, 1)})
@@ -200,7 +247,7 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
     model.load_state_dict(best_state)
     t0 = time.time()
     # float32 để máy khác chạy lại vẫn ra cùng nhãn (AMP khác nhau giữa các GPU)
-    test_probs = predict_ids(model, tok, test_ids, device, cfg["batch_size"] * 2, None)
+    test_probs = to_cols(predict_ids(model, tok, test_ids, device, cfg["batch_size"] * 2, None, n_out(cfg)), cfg)
     infer_secs = time.time() - t0
     if cfg.get("save_weights", True):  # thí nghiệm thăm dò có thể tắt để tiết kiệm dung lượng output
         (run_dir / "weights").mkdir(parents=True, exist_ok=True)
@@ -213,7 +260,7 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
         "peak_ram_gb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024**2,
         "log": rows,
     }
-    np.savez(run_dir / f"fold{fold_id}.npz", va=va, oof=best_probs, test=test_probs)
+    np.savez(run_dir / f"fold{fold_id}.npz", va=va_rows, oof=best_probs, test=test_probs)
     (run_dir / f"fold{fold_id}.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
     print(f"fold {fold_id}: tốt nhất {best:.4f} (epoch {info['best_epoch']}) | {info['train_seconds'] / 60:.1f} phút | "
           f"VRAM đỉnh {info['peak_vram_gb']:.2f} GB | RAM đỉnh {info['peak_ram_gb']:.2f} GB", flush=True)
@@ -295,7 +342,7 @@ def run(cfg, folds=None, limit=None):
         df, fold = df.iloc[keep].reset_index(drop=True), fold[keep]
         test_texts = test_texts[:32]
     tok = load_tokenizer(cfg["backbone"])
-    test_ids = encode(tok, test_texts, cfg["max_len"], cfg.get("segment", False))
+    test_ids = encode_units(tok, test_texts, cfg)
 
     n_folds = len(set(fold))
     todo = sorted(set(fold)) if folds is None else folds
@@ -308,6 +355,6 @@ def run(cfg, folds=None, limit=None):
 
     done = all((run_dir / f"fold{k}.json").exists() for k in range(n_folds))
     if done and not limit:
-        return assemble(cfg, run_dir, df, len(test_ids), n_folds)
+        return assemble(cfg, run_dir, df, len(test_texts), n_folds)
     print(f"Chưa gộp kết quả: đã có các fold trong {run_dir}")
     return None

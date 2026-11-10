@@ -13,4 +13,3 @@ weight_decay: 0.01
 dropout: 0.1
 seed: 7
 segment: false
-save_weights: false

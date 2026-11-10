@@ -35,11 +35,13 @@ def check_runs_dir(write=True):
     if not write:
         return
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
-    probe = RUNS_DIR / ".write_test"
+    probe = RUNS_DIR / f".write_test_{os.getpid()}"  # tên riêng cho từng tiến trình: chạy song song không đụng nhau
     try:
         probe.write_text("ok", encoding="utf-8")
-        probe.unlink()
+        probe.unlink(missing_ok=True)
     except OSError as e:
+        if not os.path.realpath(RUNS_DIR).startswith("/mnt/dual"):
+            raise SystemExit(f"Không ghi được vào {RUNS_DIR} ({e.strerror}).") from None
         raise SystemExit(
             f"Không ghi được vào {RUNS_DIR} ({e.strerror}). Ổ NTFS /mnt/dual đang ở chế độ chỉ đọc,\n"
             "thường do Windows ngủ đông hoặc bật Fast Startup.\n"

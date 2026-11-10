@@ -18,7 +18,7 @@ def load_tokenizer(name):
 
 
 class AbsaModel(nn.Module):
-    def __init__(self, backbone, head="mean", vocab_size=None, dropout=0.1, pretrained=True):
+    def __init__(self, backbone, head="mean", vocab_size=None, dropout=0.1, pretrained=True, n_out=N_LABELS):
         super().__init__()
         if pretrained:
             self.encoder = AutoModel.from_pretrained(backbone)
@@ -30,7 +30,7 @@ class AbsaModel(nn.Module):
         self.head_type = head
         self.dropout = nn.Dropout(dropout)
         if head in ("cls", "mean"):
-            self.classifier = nn.Linear(hidden, N_LABELS)
+            self.classifier = nn.Linear(hidden, n_out)  # n_out = 3 ở dạng câu hỏi theo khía cạnh
         elif head == "label_attention":
             self.queries = nn.Parameter(torch.empty(len(ASPECTS), hidden))
             nn.init.normal_(self.queries, std=0.02)

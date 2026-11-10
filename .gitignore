@@ -29,5 +29,3 @@ __pycache__/
 .idea/
 .claude/
 
-# Repo đang public: không đẩy dự đoán test để nhóm khác không chép được (file vẫn giữ trên máy)
-submissions/*/submission.csv

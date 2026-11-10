@@ -15,3 +15,4 @@ xlmr_large_la_e10,"FacebookAI/xlm-roberta-large, label_attention",0.9062,0.9006,
 phobert_la_e15,"vinai/phobert-base-v2, label_attention",0.8999,0.8946,0.9056,0.9387,0.8612,vi_tri_che=0.813;tien_nghi_che=0.821;gia_tri_che=0.826;tien_nghi_khen=0.834,1680,"ngưỡng 0,5"
 phobert_la_e10_s7,"vinai/phobert-base-v2, label_attention",0.9003,0.8948,0.9058,0.9362,0.8643,gia_tri_che=0.823;tien_nghi_che=0.823;vi_tri_che=0.824;tien_nghi_khen=0.837,1174,"ngưỡng 0,5"
 xlmr_large_la_e15,"FacebookAI/xlm-roberta-large, label_attention",0.9088,0.9034,0.9137,0.9419,0.8756,vi_tri_che=0.821;tien_nghi_che=0.830;tien_nghi_khen=0.841;gia_tri_che=0.849,6410,"ngưỡng 0,5"
+phobert_large_la_e10,"vinai/phobert-large, label_attention",0.8848,0.8789,0.8905,0.9262,0.8434,vi_tri_che=0.770;tien_nghi_che=0.806;tien_nghi_khen=0.813;gia_tri_che=0.814,3973,"ngưỡng 0,5"
