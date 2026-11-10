@@ -1,0 +1,33 @@
+# Dữ liệu của thầy: tuyệt đối không commit (quy tắc 5). Chỉ folds.csv được commit.
+data/*
+!data/folds.csv
+Data_ABSA_forStudent/
+# Bản sao dữ liệu để upload lên Kaggle
+dist/
+
+# Kết quả chạy và mô hình
+runs/
+runs
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+
+# Có thể chứa text review
+*oof_pred*.csv
+
+# Môi trường
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+
+# Công cụ
+.vscode/
+.idea/
+.claude/
+
+# Repo đang public: không đẩy dự đoán test để nhóm khác không chép được (file vẫn giữ trên máy)
+submissions/*/submission.csv
