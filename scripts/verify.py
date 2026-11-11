@@ -26,7 +26,9 @@ check_runs_dir()
 run_dir = RUNS_DIR / args.run
 ref = np.load(run_dir / "test_probs.npy")
 new = predict_run(args.run, args.device)
-th = fit(np.load(run_dir / "oof.npy"), labels(load_train()))
+# Run train toàn bộ dữ liệu (<tên>_full) không có OOF: dùng ngưỡng học trên OOF của bản 5 fold tương ứng.
+oof_dir = run_dir if (run_dir / "oof.npy").exists() else RUNS_DIR / args.run.removesuffix("_full")
+th = fit(np.load(oof_dir / "oof.npy"), labels(load_train()))
 changed = int((to_binary(ref, th) != to_binary(new, th)).sum())
 result = {"device": args.device or "auto", "max_abs_diff": float(np.abs(ref - new).max()), "changed_cells": changed}
 np.save(run_dir / f"test_probs_local_{result['device']}.npy", new)

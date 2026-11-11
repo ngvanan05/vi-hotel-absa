@@ -52,3 +52,21 @@ def oof_correlation(names):
     for a, b in itertools.combinations(names, 2):
         out[(a, b)] = float(np.mean([np.corrcoef(zs[a][:, j], zs[b][:, j])[0, 1] for j in range(zs[a].shape[1])]))
     return out
+
+
+def blend_with_full(names, w_full=0.5, suffix="_full"):
+    """Như blend(), nhưng xác suất test của mỗi model = trộn bản 5 fold với bản train toàn bộ dữ liệu (<tên>_full).
+
+    OOF (để chọn ngưỡng) vẫn là OOF của bản 5 fold, vì bản toàn bộ dữ liệu không có OOF. Bản _full được chuẩn hóa
+    bằng đúng mean/std OOF của model 5 fold tương ứng, nên hai bản nằm cùng thang điểm.
+    """
+    oof = test = 0
+    for name in names:
+        raw_oof = np.load(RUNS_DIR / name / "oof.npy")
+        lo = logit(np.clip(raw_oof, EPS, 1 - EPS))
+        mean, std = lo.mean(0), lo.std(0) + 1e-6
+        z_fold = _z(np.load(RUNS_DIR / name / "test_probs.npy"), mean, std)
+        full_path = RUNS_DIR / f"{name}{suffix}" / "test_probs.npy"
+        z_test = z_fold if not full_path.exists() else (1 - w_full) * z_fold + w_full * _z(np.load(full_path), mean, std)
+        oof, test = oof + _z(raw_oof, mean, std) / len(names), test + z_test / len(names)
+    return expit(oof).astype(np.float32), expit(test).astype(np.float32)

@@ -21,7 +21,8 @@ class AbsaModel(nn.Module):
     def __init__(self, backbone, head="mean", vocab_size=None, dropout=0.1, pretrained=True, n_out=N_LABELS):
         super().__init__()
         if pretrained:
-            self.encoder = AutoModel.from_pretrained(backbone)
+            # luôn nạp float32: một số checkpoint (mDeBERTa-v3) lưu ở fp16; AMP lo phần tính nửa chính xác khi train
+            self.encoder = AutoModel.from_pretrained(backbone, dtype=torch.float32)
         else:
             self.encoder = AutoModel.from_config(AutoConfig.from_pretrained(backbone))
         if vocab_size is not None:

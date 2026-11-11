@@ -16,3 +16,19 @@ phobert_la_e15,"vinai/phobert-base-v2, label_attention",0.8999,0.8946,0.9056,0.9
 phobert_la_e10_s7,"vinai/phobert-base-v2, label_attention",0.9003,0.8948,0.9058,0.9362,0.8643,gia_tri_che=0.823;tien_nghi_che=0.823;vi_tri_che=0.824;tien_nghi_khen=0.837,1174,"ngưỡng 0,5"
 xlmr_large_la_e15,"FacebookAI/xlm-roberta-large, label_attention",0.9088,0.9034,0.9137,0.9419,0.8756,vi_tri_che=0.821;tien_nghi_che=0.830;tien_nghi_khen=0.841;gia_tri_che=0.849,6410,"ngưỡng 0,5"
 phobert_large_la_e10,"vinai/phobert-large, label_attention",0.8848,0.8789,0.8905,0.9262,0.8434,vi_tri_che=0.770;tien_nghi_che=0.806;tien_nghi_khen=0.813;gia_tri_che=0.814,3973,"ngưỡng 0,5"
+phobert_aq_e5,"vinai/phobert-base-v2, mean",0.894,0.888,0.8997,0.9331,0.855,vi_tri_che=0.796;gia_tri_che=0.808;tien_nghi_che=0.811;tien_nghi_khen=0.821,4416,"ngưỡng 0,5"
+xlmr_large_la_e15_s7,"FacebookAI/xlm-roberta-large, label_attention",0.9081,0.9024,0.9137,0.9424,0.8738,vi_tri_che=0.799;gia_tri_che=0.835;tien_nghi_khen=0.838;tien_nghi_che=0.843,7325,"ngưỡng 0,5"
+phobert_aq_e8,"vinai/phobert-base-v2, mean",0.8952,0.8897,0.9007,0.9345,0.8559,vi_tri_che=0.803;gia_tri_che=0.804;tien_nghi_che=0.815;tien_nghi_khen=0.821,7181,"ngưỡng 0,5"
+xlmr_large_mean_e15,"FacebookAI/xlm-roberta-large, mean",0.9068,0.9011,0.9122,0.9424,0.8712,vi_tri_che=0.812;tien_nghi_che=0.827;gia_tri_che=0.839;tien_nghi_khen=0.850,7144,"ngưỡng 0,5"
+phobert_la_e10_aug,"vinai/phobert-base-v2, label_attention",0.9015,0.8961,0.9069,0.9383,0.8647,gia_tri_che=0.814;vi_tri_che=0.823;tien_nghi_che=0.832;tien_nghi_khen=0.833,1550,"ngưỡng 0,5"
+phobert_aq_e5_aug,"vinai/phobert-base-v2, mean",0.8993,0.8937,0.9049,0.9361,0.8625,vi_tri_che=0.806;gia_tri_che=0.819;tien_nghi_khen=0.827;tien_nghi_che=0.829,6187,"ngưỡng 0,5"
+xlmr_large_la_e15_aug,"FacebookAI/xlm-roberta-large, label_attention",0.912,0.9063,0.9173,0.9469,0.8772,vi_tri_che=0.821;tien_nghi_che=0.838;gia_tri_che=0.843;tien_nghi_khen=0.848,10243,"ngưỡng 0,5"
+phobert_la_e10_aug12,"vinai/phobert-base-v2, label_attention",0.9041,0.8986,0.9095,0.9408,0.8674,vi_tri_che=0.811;gia_tri_che=0.828;tien_nghi_khen=0.837;tien_nghi_che=0.843,2080,"ngưỡng 0,5"
+mdeberta_la_e10_aug,"microsoft/mdeberta-v3-base, label_attention",0.8892,0.8832,0.8952,0.9322,0.8463,vi_tri_che=0.782;gia_tri_che=0.795;tien_nghi_che=0.806;tien_nghi_khen=0.827,4029,"ngưỡng 0,5"
+ens_09,"ens_06 + bản toàn bộ dữ liệu (test 50/50)",0.9187,,,,,,,"nested CV (ngưỡng từ OOF 5 fold); submissions/05_ens6_full"
+phobert_la_e10_aug12_fgm,configs/phobert_la_e10_aug12_fgm.yaml,0.9052,,,,,,,FGM eps1; nested; P>aug12 0.85
+phobert_la_e10_aug12_kd03,configs/phobert_la_e10_aug12_kd03.yaml,0.9027,,,,,,,distill alpha0.3 teacher pairs; loại
+phobert_la_e10_aug12_kd05,configs/phobert_la_e10_aug12_kd05.yaml,0.9013,,,,,,,distill alpha0.5; loại
+xlmr_large_la_e15_aug12,configs/xlmr_large_la_e15_aug12.yaml,0.9113,,,,,,,aug v12; ens06+này 0.9202 P0.94; chưa có weights
+e5_large_la_e15_aug,configs/e5_large_la_e15_aug.yaml,0.9042,,,,,,,multilingual-e5-large; loại
+bge_m3_la_e15_aug,configs/bge_m3_la_e15_aug.yaml,0.9009,,,,,,,BAAI/bge-m3; đơn yếu; ens06+bge+xaug12 0.9212 P0.99; chưa có weights

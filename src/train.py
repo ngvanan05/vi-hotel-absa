@@ -3,6 +3,7 @@
 Không in text của train hay test ra màn hình hoặc file.
 """
 import csv
+import itertools
 import json
 import platform
 import random
@@ -10,13 +11,14 @@ import resource
 import time
 
 import numpy as np
+import pandas as pd
 import torch
 import transformers
 from safetensors.torch import save_file
 from torch.optim import AdamW
 from transformers import get_linear_schedule_with_warmup
 
-from .constants import ASPECTS, COLS, EXPERIMENTS_CSV, RUNS_DIR, SEED, TRAIN_CSV, check_runs_dir
+from .constants import ASPECTS, COLS, DATA_DIR, EXPERIMENTS_CSV, RUNS_DIR, SEED, TRAIN_CSV, check_runs_dir
 from .data import labels, load_folds, load_test, load_train
 from .evaluate import score_oof, shifted_scores, to_binary, weak_labels
 from .models.transformer import AbsaModel, load_tokenizer
@@ -163,15 +165,21 @@ def predict_ids(model, tok, ids, device, batch_size, dtype, n_cols=len(COLS)):
     return probs
 
 
-def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
+def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=None, extra_fold=None):
     set_seed(cfg.get("seed", SEED) + fold_id)
     tr, va = np.where(fold != fold_id)[0], np.where(fold == fold_id)[0]
-    y = labels(df).astype(np.float32).reshape(len(df) * n_units(cfg), -1)  # dạng câu hỏi: (n*7, 3)
-    key = (cfg["backbone"], cfg["max_len"], cfg.get("segment", False), len(df), bool(cfg.get("query")))
+    # Dữ liệu thêm (du_lieu_them.csv) nối sau dữ liệu gốc; chỉ vào train khi câu gốc của nó không thuộc fold đang đánh giá
+    n_extra = 0 if extra is None else len(extra)
+    y_all = labels(df) if extra is None else np.concatenate([labels(df), labels(extra)])
+    y = y_all.astype(np.float32).reshape((len(df) + n_extra) * n_units(cfg), -1)  # dạng câu hỏi: (n*7, 3)
+    key = (cfg["backbone"], cfg["max_len"], cfg.get("segment", False), len(df), n_extra, bool(cfg.get("query")), str(cfg.get("extra")))
     if key not in _IDS_CACHE:
-        _IDS_CACHE[key] = encode_units(tok, df["text"].tolist(), cfg)
+        texts = df["text"].tolist() + ([] if extra is None else extra["text"].tolist())
+        _IDS_CACHE[key] = encode_units(tok, texts, cfg)
     ids = _IDS_CACHE[key]
     lengths = np.array([len(x) for x in ids])
+    if n_extra:
+        tr = np.concatenate([tr, len(df) + np.where(extra_fold != fold_id)[0]])
     tr_rows, va_rows = tr, va
     tr, va = unit_index(tr_rows, cfg), unit_index(va_rows, cfg)
 
@@ -185,7 +193,23 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
     else:
         criterion = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 
+    if cfg.get("distill"):
+        # Học nhãn mềm: đích = (1 - alpha) * nhãn gốc + alpha * xác suất của model thầy. Nhãn mềm của fold đang
+        # đánh giá được sinh từ các model thầy không thấy fold đó (xem run_teacher_pairs), nên CV không rò rỉ.
+        assert not cfg.get("query") and fold_id >= 0, "distill chỉ hỗ trợ dạng thường và chế độ 5 fold"
+        soft = np.load(RUNS_DIR / cfg["distill"]["teacher"] / "soft.npy")[fold_id]
+        assert soft.shape == y.shape, f"soft {soft.shape} khác nhãn {y.shape}: thầy và trò phải dùng cùng file dữ liệu thêm"
+        alpha = cfg["distill"]["alpha"]
+        has = ~np.isnan(soft[:, 0])
+        missing = np.setdiff1d(tr, np.where(has)[0])
+        assert len(missing) == 0, f"{len(missing)} dòng train thiếu nhãn mềm"
+        y = y.copy()
+        y[has] = (1 - alpha) * y[has] + alpha * soft[has]
+
     model = AbsaModel(cfg["backbone"], cfg["head"], vocab_size=len(tok), dropout=cfg["dropout"], n_out=n_out(cfg)).to(device)
+    fgm_eps = cfg.get("fgm", 0.0)  # FGM: nhiễu đối kháng trên embedding từ, cộng thêm 1 lượt forward/backward mỗi batch
+    emb = model.encoder.get_input_embeddings().weight if fgm_eps else None
+    fixed = len(va_rows) == 0 or cfg.get("fixed_epochs", False)  # không chọn epoch theo validation
     steps_per_epoch = int(np.ceil(len(tr) / cfg["batch_size"] / cfg["grad_accum"]))
     total = steps_per_epoch * cfg["epochs"]
     opt = AdamW(model.param_groups(cfg["lr_encoder"], cfg["lr_head"], cfg["weight_decay"], cfg.get("llrd", 1.0)))
@@ -212,6 +236,16 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
             loss = criterion(logits.float(), target) / cfg["grad_accum"]
             (scaler.scale(loss) if scaler else loss).backward()
             loss_sum += loss.item() * cfg["grad_accum"]
+            if fgm_eps and emb.grad is not None:
+                norm = torch.norm(emb.grad.float())
+                if torch.isfinite(norm) and norm > 0:  # với GradScaler, grad bị nhân hệ số nhưng hướng không đổi
+                    r = (fgm_eps * emb.grad.float() / norm).to(emb.dtype)
+                    emb.data.add_(r)
+                    with torch.amp.autocast("cuda", dtype=dtype, enabled=dtype is not None):
+                        logits_adv = model(input_ids, mask)
+                    loss_adv = criterion(logits_adv.float(), target) / cfg["grad_accum"]
+                    (scaler.scale(loss_adv) if scaler else loss_adv).backward()
+                    emb.data.sub_(r)
             if (b + 1) % cfg["grad_accum"] == 0 or b + 1 == len(batches):
                 if scaler:
                     scaler.unscale_(opt)
@@ -225,6 +259,15 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
                 opt.zero_grad(set_to_none=True)
                 if ema:
                     ema.update(model)
+        if fixed:  # train toàn bộ dữ liệu hoặc số epoch cố định: không đánh giá giữa chừng, giữ trọng số epoch cuối
+            secs = time.time() - t0
+            rows.append({"fold": fold_id, "epoch": epoch + 1, "loss": round(loss_sum / len(batches), 4), "absa_f1": float("nan"), "seconds": round(secs, 1)})
+            print(f"toàn bộ dữ liệu, epoch {epoch + 1}: loss {rows[-1]['loss']:.4f} | {secs:.0f}s", flush=True)
+            state = model.state_dict()
+            if ema:  # dùng trọng số EMA nhưng không ghi đè trọng số đang train
+                state = {**state, **ema.shadow}
+            best_state = {k: v.detach().cpu().clone().contiguous() for k, v in state.items()}
+            continue
         backup = ema.swap_in(model) if ema else None
         probs = to_cols(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, dtype, n_out(cfg)), cfg)
         va_df = df.iloc[va_rows].reset_index(drop=True)
@@ -245,6 +288,12 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
                 break
 
     model.load_state_dict(best_state)
+    extra_va, extra_pred = np.zeros(0, dtype=int), np.zeros((0, len(COLS)), dtype=np.float32)
+    if fixed and len(va_rows):  # model thầy: dự đoán phần để ra (gốc + dữ liệu thêm thuộc các fold đó) sau epoch cuối
+        best_probs = to_cols(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, None, n_out(cfg)), cfg)
+        if n_extra:
+            extra_va = len(df) + np.where(extra_fold == fold_id)[0]
+            extra_pred = to_cols(predict_ids(model, tok, [ids[j] for j in unit_index(extra_va, cfg)], device, cfg["batch_size"] * 2, None, n_out(cfg)), cfg)
     t0 = time.time()
     # float32 để máy khác chạy lại vẫn ra cùng nhãn (AMP khác nhau giữa các GPU)
     test_probs = to_cols(predict_ids(model, tok, test_ids, device, cfg["batch_size"] * 2, None, n_out(cfg)), cfg)
@@ -253,14 +302,16 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device):
         (run_dir / "weights").mkdir(parents=True, exist_ok=True)
         save_file(best_state, run_dir / "weights" / f"fold{fold_id}.safetensors")
 
+    if best_probs is None:
+        best_probs = np.zeros((0, len(COLS)), dtype=np.float32)
     info = {
-        "fold": fold_id, "best_f1": best, "best_epoch": max(rows, key=lambda r: r["absa_f1"])["epoch"],
+        "fold": fold_id, "best_f1": best, "best_epoch": cfg["epochs"] if fixed else max(rows, key=lambda r: r["absa_f1"])["epoch"],
         "train_seconds": sum(r["seconds"] for r in rows), "test_infer_seconds": infer_secs,
         "peak_vram_gb": torch.cuda.max_memory_allocated() / 1024**3 if device == "cuda" else 0.0,
         "peak_ram_gb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024**2,
         "log": rows,
     }
-    np.savez(run_dir / f"fold{fold_id}.npz", va=va_rows, oof=best_probs, test=test_probs)
+    np.savez(run_dir / f"fold{fold_id}.npz", va=va_rows, oof=best_probs, test=test_probs, extra_va=extra_va, extra_pred=extra_pred)
     (run_dir / f"fold{fold_id}.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
     print(f"fold {fold_id}: tốt nhất {best:.4f} (epoch {info['best_epoch']}) | {info['train_seconds'] / 60:.1f} phút | "
           f"VRAM đỉnh {info['peak_vram_gb']:.2f} GB | RAM đỉnh {info['peak_ram_gb']:.2f} GB", flush=True)
@@ -319,6 +370,62 @@ def assemble(cfg, run_dir, df, n_test, n_folds):
     return report
 
 
+def load_extra(cfg, df, fold):
+    """Đọc file dữ liệu thêm (cfg['extra'], trong DATA_DIR; một tên file hoặc danh sách). Mỗi dòng có source_id:
+    - id câu gốc trong train (câu viết lại): fold của câu thêm = fold của câu gốc, để không rò rỉ sang validation;
+    - "tong_hop" (câu sinh từ mô tả nhãn, không có câu gốc): fold -1, luôn nằm ở phần train của mọi fold."""
+    if not cfg.get("extra"):
+        return None, None
+    names = cfg["extra"] if isinstance(cfg["extra"], list) else [cfg["extra"]]
+    parts = []
+    for name in names:
+        part = pd.read_csv(DATA_DIR / name)
+        missing = [c for c in ["id", "source_id", "text"] + COLS if c not in part.columns]
+        if missing:
+            raise SystemExit(f"{name} thiếu cột: {missing}")
+        parts.append(part[["id", "source_id", "text"] + COLS])
+    extra = pd.concat(parts, ignore_index=True)
+    fold_of = dict(zip(df["id"], fold))
+    synth = extra["source_id"] == "tong_hop"
+    known = extra["source_id"].isin(fold_of) | synth
+    if not known.all():
+        print(f"Bỏ {int((~known).sum())} dòng dữ liệu thêm có source_id không thuộc train đang dùng", flush=True)
+        extra, synth = extra[known].reset_index(drop=True), synth[known].reset_index(drop=True)
+    extra_fold = np.where(synth, -1, extra["source_id"].map(fold_of).fillna(-1)).astype(int)
+    print(f"Dữ liệu thêm: {len(extra)} dòng từ {names} ({int(synth.sum())} câu tổng hợp)", flush=True)
+    return extra, extra_fold
+
+
+def run_teacher_pairs(cfg, df, fold, extra, extra_fold, test_ids, tok, run_dir, device):
+    """Sinh nhãn mềm cho distillation mà không rò rỉ: với mỗi cặp fold (a, b), train trên 3 fold còn lại với số epoch
+    cố định rồi dự đoán a và b. Khi đánh giá fold ngoài k, nhãn mềm của dòng thuộc fold j lấy từ model cặp (k, j),
+    vốn không thấy nhãn của k lẫn j. 5 fold cần 10 lần train. Kết quả: soft.npy shape (n_fold, n + n_extra, 21), NaN ở
+    những dòng không có nhãn mềm (chính fold k)."""
+    n_folds = len(set(fold))
+    n_extra = 0 if extra is None else len(extra)
+    soft = np.full((n_folds, len(df) + n_extra, len(COLS)), np.nan, dtype=np.float32)
+    fold_all = np.concatenate([fold, extra_fold]) if n_extra else fold
+    for a, b in itertools.combinations(range(n_folds), 2):
+        out = run_dir / f"pair{a}{b}.npz"
+        if not out.exists():
+            f2 = np.where(np.isin(fold, [a, b]), 0, 1)
+            ef2 = None if extra is None else np.where(np.isin(extra_fold, [a, b]), 0, 1)
+            pcfg = {**cfg, "fixed_epochs": True, "save_weights": False, "seed": cfg.get("seed", SEED) + 10 * a + b}
+            print(f"Model thầy cặp ({a}, {b})", flush=True)
+            train_fold(pcfg, 0, df, f2, test_ids, tok, run_dir, device, extra, ef2)
+            (run_dir / "fold0.npz").rename(out)
+            (run_dir / "fold0.json").rename(run_dir / f"pair{a}{b}.json")
+        d = np.load(out)
+        rows = np.concatenate([d["va"], d["extra_va"]])
+        pred = np.concatenate([d["oof"], d["extra_pred"]])
+        for k, j in ((a, b), (b, a)):
+            sel = fold_all[rows] == j
+            soft[k, rows[sel]] = pred[sel]
+    np.save(run_dir / "soft.npy", soft)
+    print(f"Đã ghi {run_dir / 'soft.npy'} {soft.shape}", flush=True)
+    return None
+
+
 def run(cfg, folds=None, limit=None):
     """limit chỉ để chạy thử: dùng ít dữ liệu, ghi vào <name>_smoke, không ghi experiments.csv."""
     check_runs_dir()
@@ -341,8 +448,23 @@ def run(cfg, folds=None, limit=None):
         keep = np.random.default_rng(SEED).permutation(len(df))[:limit]
         df, fold = df.iloc[keep].reset_index(drop=True), fold[keep]
         test_texts = test_texts[:32]
+    extra, extra_fold = load_extra(cfg, df, fold)
     tok = load_tokenizer(cfg["backbone"])
     test_ids = encode_units(tok, test_texts, cfg)
+
+    if cfg.get("teacher_pairs"):
+        return run_teacher_pairs(cfg, df, fold, extra, extra_fold, test_ids, tok, run_dir, device)
+
+    if cfg.get("full"):
+        # Train 1 model trên toàn bộ train (+ toàn bộ dữ liệu thêm), số epoch cố định lấy từ cfg; không có OOF
+        all_fold = np.zeros_like(fold)
+        ef = None if extra is None else np.zeros(len(extra), dtype=int)
+        info = train_fold(cfg, -1, df, all_fold, test_ids, tok, run_dir, device, extra, ef)
+        d = np.load(run_dir / "fold-1.npz")
+        np.save(run_dir / "test_probs.npy", d["test"])
+        (run_dir / "weights" / "fold-1.safetensors").rename(run_dir / "weights" / "full.safetensors") if (run_dir / "weights" / "fold-1.safetensors").exists() else None
+        print(f"Xong train toàn bộ dữ liệu: {info['train_seconds'] / 60:.1f} phút", flush=True)
+        return None
 
     n_folds = len(set(fold))
     todo = sorted(set(fold)) if folds is None else folds
@@ -351,7 +473,7 @@ def run(cfg, folds=None, limit=None):
         if (run_dir / f"fold{k}.json").exists() and not limit:
             print(f"fold {k}: đã có kết quả, bỏ qua", flush=True)
             continue
-        train_fold(cfg, k, df, fold, test_ids, tok, run_dir, device)
+        train_fold(cfg, k, df, fold, test_ids, tok, run_dir, device, extra, extra_fold)
 
     done = all((run_dir / f"fold{k}.json").exists() for k in range(n_folds))
     if done and not limit:

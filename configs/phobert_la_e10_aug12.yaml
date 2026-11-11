@@ -1,0 +1,16 @@
+name: phobert_la_e10_aug12
+backbone: vinai/phobert-base-v2
+head: label_attention
+max_len: 256
+batch_size: 16
+grad_accum: 1
+epochs: 10
+patience: 3
+lr_encoder: 2.0e-5
+lr_head: 1.0e-3
+warmup: 0.1
+weight_decay: 0.01
+dropout: 0.1
+seed: 42
+segment: true
+extra: du_lieu_them_v12.csv

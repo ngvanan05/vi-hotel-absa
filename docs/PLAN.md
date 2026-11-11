@@ -1,7 +1,67 @@
 # Plan chiến thuật ABSA Hackathon
 
-Nhóm KPW2.18, nhóm trưởng làm một mình. Cập nhật: 2026-11-10.
+Nhóm KPW2.18, nhóm trưởng làm một mình. Cập nhật: 2026-11-11.
 Hạn nộp: khoảng 23:59 ngày 29/11 (bộ đếm trên trang chấm lúc 07:44 ngày 10/11 còn 19 ngày 16:15).
+
+## 0. Plan hiện hành: đẩy kết quả (11/11–20/11)
+
+Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
+
+### Hiện trạng
+
+- Bản đại diện: `submissions/05_ens6_full/` (ens_09). **Public 0,9210**, nested CV 0,9187, tái lập 0 ô lệch.
+- CV khớp public cả 3 lần nộp (lệch dưới 0,003), nên dự đoán private khoảng 0,915–0,92.
+- Ensemble bão hòa quanh 0,918 khi thêm model hoặc seed cùng loại. Dữ liệu viết lại giúp model đơn (+0,005) nhưng ensemble chỉ +0,0014.
+- Nút thắt: (1) nhiễu nhãn (38% lỗi là ca mọi model cùng tự tin sai; review gần trùng chỉ cùng nhãn 91–94%); (2) các model trong ensemble quá giống nhau.
+
+### Mục tiêu và dự đoán thật
+
+| Mức CV | Xác suất ước lượng |
+|---|---|
+| 0,921–0,927 (kỳ vọng) | khoảng 60% |
+| ≥ 0,93 | khoảng 10–15% |
+| ≥ 0,94 | dưới 5% |
+
+Không hứa 0,94: mỗi hướng còn lại chỉ thêm +0,002–0,01 và các mức tăng chồng lấn nhau.
+
+### Hạ tầng: 2 tài khoản chạy song song
+
+- Mỗi tài khoản chạy 1 notebook với 2 GPU T4, mỗi GPU một hàng đợi config (`kaggle/run_train.py`). Hai tài khoản chạy cùng lúc = **4 GPU**, thời gian chờ mỗi đợt giảm khoảng một nửa.
+- Quota tính riêng từng tài khoản (khoảng 30 giờ/tuần). Tài khoản 1 tuần này còn khoảng 9 giờ; tài khoản 2 còn trọn 30 giờ.
+- Chia việc: tài khoản 1 chạy model XLM-R large (nặng); tài khoản 2 chạy PhoBERT (nhẹ, nhiều thí nghiệm nhỏ).
+- Laptop: viết code đợt sau, kiểm tra tái lập, viết notebook và báo cáo trong lúc chờ GPU.
+
+### Lộ trình
+
+| Đợt | Thời gian | Tài khoản 1 (andrew1805) | Tài khoản 2 (kgvanan) | Laptop / Claude |
+|---|---|---|---|---|
+| 1 | 11–12/11 (khoảng 4 giờ) | GPU 0: `multilingual-e5-large` LA + aug; GPU 1: `bge-m3` LA + aug (backbone mới để ensemble đa dạng hơn) | GPU 0: PhoBERT LA + aug12 + **FGM**; GPU 1: **distillation** PhoBERT (nested: mỗi fold ngoài, model thầy học 4 fold trong để sinh nhãn mềm, rồi model trò học nhãn trộn) | Code FGM + distillation; viết 300–500 câu tổng hợp cho quy ước ngầm (chỉ từ mô tả quy ước, không dùng review thật); bắt đầu notebook nộp |
+| 2 | 13–15/11 | Train lại các model XLM-R large của ens_06 với kỹ thuật thắng ở đợt 1 + aug12 | PhoBERT với kỹ thuật thắng; thử dữ liệu tổng hợp (có/không, ghép cặp) | Ensemble trên OOF, chọn cấu hình |
+| 3 | 16–18/11 | Bản train toàn bộ dữ liệu cho các model trong ensemble cuối | (như tài khoản 1, chia đôi danh sách) | Tải weights, verify 0 ô lệch, tạo bản nộp |
+| — | 20/11 | **Đóng băng**: không thử kỹ thuật mới | | |
+| — | 20–28/11 | | | Báo cáo, `HUONG_DAN.md`, `cau_hinh_may.md`, zip |
+
+### Quy tắc giữ/bỏ và nộp
+
+- Quyết bằng đủ 5 fold + bootstrap ghép cặp, giữ khi P ≥ 0,9. Fold 0 chỉ để kiểm tra chạy được (sai số một fold khoảng ±0,01, lớn hơn mức tăng cần đo).
+- **Nộp lần 4** chỉ khi nested CV ≥ 0,9225 (hơn ens_09 ít nhất +0,0035) và tái lập 0 ô lệch. Đã dùng 3 lượt; bằng điểm thì nhóm nộp ít hơn xếp trên.
+- Distillation: CV đo bằng thầy PhoBERT nested (không rò rỉ). Bản cuối có thể dùng OOF của ensemble làm thầy; ghi rõ trong báo cáo.
+
+### Tái lập
+
+- Seed cố định, lưu weights `.safetensors`, `thresholds.json`, `du_lieu_them.csv`, file nhãn mềm (nếu dùng distillation).
+- Kiểm tra: suy luận lại trên laptop bằng float32, so với Kaggle: phải 0 ô lệch (bản 05 đã đạt).
+- Thời gian khi thầy chạy `TRAIN=False`: chỉ suy luận 732 review, khoảng 10–15 phút trên GPU (9 run mất khoảng 6 phút trên RTX 4050), 1–2 giờ nếu chỉ có CPU. Train lại từ đầu (`TRAIN=True`) khoảng 30–40 giờ GPU, không bit-exact trên phần cứng khác (CV lệch khoảng ±0,002); weights mới là bằng chứng tái lập.
+
+### Đã loại
+
+| Hướng | Lý do |
+|---|---|
+| Qwen/Llama + LoRA | Đề dòng 110 nêu tên Qwen, Llama và cấm đưa text test vào LLM: rủi ro 0 điểm cả nhóm |
+| XLM-R XL (3,5 tỷ tham số) | Suy luận float32 cần khoảng 14 GB VRAM: laptop không verify được, máy thầy có thể không chạy nổi |
+| Pseudo-label test, dữ liệu ngoài | Chưa được thầy cho phép |
+| Viết lại toàn bộ 4.688 review | Ensemble gần như không tăng (+0,001–0,002), tốn nhiều token; để cuối nếu còn thời gian |
+| ASL, LLRD, EMA, pos_weight chê, PhoBERT-large, mDeBERTa, stacking, thêm seed | Đã thử, không tăng |
 
 ## 1. Mục tiêu và nguyên tắc
 
@@ -58,6 +118,62 @@ Chỉ nộp lại khi nested CV hơn bản đã nộp từ khoảng 0,01 trở l
 
 **Vấn đề dung lượng:** lưu weights ở fp16 làm lệch xác suất so với Kaggle, nên nếu dùng thì phải coi bản suy luận lại từ weights fp16 là chuẩn và chạy lại verify. Phương án khác: dọn cache Hugging Face, hoặc chỉ giữ weights của các model nằm trong bản nộp.
 
+## 3d. Lộ trình làm giàu dữ liệu và chốt bản cuối (cập nhật 10/11 chiều)
+
+**Hiện trạng:** nộp lần 2 (13:57 10/11) bản `submissions/04_ens6/` (ens_04, 6 model): **public 0,9199**, nested CV 0,9173; đây là bản đại diện. Ensemble đã bão hòa quanh 0,917 khi chỉ thêm model hoặc seed, nên hướng tiếp theo là làm giàu dữ liệu train.
+
+### Giai đoạn 1: làm giàu dữ liệu (10–13/11)
+
+| # | Việc | Ai | GPU | Trạng thái |
+|---|---|---|---|---|
+| 1.1 | Code đọc `du_lieu_them.csv`: câu thêm chỉ vào train của fold, mang fold của câu gốc | Claude | Không | **Xong** (kiểm tra 5 fold: 0 câu rò rỉ) |
+| 1.2 | C: viết lại 1.636 review có nhãn yếu (8 agent Sonnet, prompt `data/aug/prompt.md`) | Claude | Không | **Xong 1.636/1.636**; đang kiểm tra 2 lớp |
+| 1.3 | A: viết khoảng 300 review mới cho các quy ước ngầm (khách sạn nhỏ, ồn ngoài đường, chỗ đậu xe…) | Claude | Không | Chưa làm |
+| 1.4 | Duyệt khoảng 30 câu mẫu (chất lượng, nhãn) | Nhóm trưởng | Không | Chờ 1.2 |
+| 1.5 | Train PhoBERT label attention có và không có dữ liệu thêm, so sánh ghép cặp | Claude | Khoảng 1 giờ | Chờ 1.4 |
+
+Kiểm tra 2 lớp (`scripts/build_extra.py`): (1) hình thức: đủ dòng, không trùng câu gốc, giữ `[TEN]`/`[SO]`…, độ dài 0,5–2 lần, giữ có dấu/không dấu; (2) ý nghĩa: PhoBERT LA và XLM-R large dự đoán câu gốc và câu viết lại, loại câu có nhãn khen/chê đảo chiều rõ. Nhãn câu viết lại chép từ câu gốc bằng code. Bỏ `train_2572`, `train_4125`, `train_4666` (còn sót thông tin nhận dạng; `train_4666` do agent phát hiện, cần báo thầy).
+
+**Mốc:** nếu CV tăng thật (P ≥ 0,9), sang giai đoạn 2 với dữ liệu mới. Nếu không, bỏ dữ liệu thêm nhưng vẫn ghi vào báo cáo là đã thử.
+
+### Giai đoạn 2: train lại ensemble (13–17/11)
+
+| # | Việc | GPU |
+|---|---|---|
+| 2.1 | Nếu 1.5 tốt: mở rộng C ra toàn bộ 4.688 review | Không |
+| 2.2 | Train lại 6 model của ens_04 trên dữ liệu tốt nhất | Khoảng 8–10 giờ |
+| 2.3 | Thêm model khác loại: mDeBERTa-v3 hoặc ViDeBERTa | Khoảng 2–3 giờ |
+| 2.4 | B: biến đổi bằng code (ghép review, bỏ dấu, teencode) nếu còn thời gian | Khoảng 2 giờ |
+| 2.5 | Ensemble mới, kiểm tra tái lập; nộp lần 3 nếu hơn ens_04 rõ | Không |
+
+Khối lượng GPU lớn: dùng thêm tài khoản Kaggle của thành viên khác (không tạo tài khoản mới cho cùng một người).
+
+### Giai đoạn 3: tinh chỉnh cuối (17–20/11)
+
+| # | Việc | GPU |
+|---|---|---|
+| 3.1 | Train các model được chọn trên toàn bộ train, trộn với bản 5 fold; kiểm qua public | Khoảng 4–6 giờ |
+| 3.2 | **Đóng băng ngày 20/11:** chọn bản cuối theo CV; bản có public cao nhất phải tái lập được | Không |
+
+### Giai đoạn 4: báo cáo và nộp thầy (20–28/11)
+
+- Notebook và tài liệu: `submission.ipynb` (`TRAIN=False`), bảng so sánh mô hình, chỉ số tin cậy (thêm phép đo nhãn của các cặp review gần trùng), chi phí, phân tích lỗi, `HUONG_DAN.md`, `cau_hinh_may.md`.
+- Dữ liệu thêm: nộp `du_lieu_them.csv` kèm công cụ và prompt, cùng báo cáo hiệu quả của nó.
+- Kiểm tra cuối: chạy lại trên thư mục sạch, đối chiếu với `submission.csv`.
+- Weights: đưa lên Drive cá nhân, chia sẻ link cho thầy.
+- Đóng gói: nộp `KPW2.18.zip` sau khi trang chấm đóng.
+
+### Dọn dẹp cuối cùng
+
+Xóa các dataset trên Kaggle (theo cam kết) và đổi Kaggle token.
+
+### Giới hạn vẫn giữ
+
+- Không đưa text test vào LLM.
+- Không pseudo-label nếu thầy chưa cho phép.
+- Không sửa nhãn train hàng loạt.
+- Chỉ nộp bản đã kiểm tra tái lập.
+
 ## 3b. Hiện trạng cũ (9/11, giữ để tham khảo)
 
 | Mô hình | CV | CI95 | F1 khen | F1 chê | Thời gian |
@@ -81,9 +197,10 @@ Chỉ nộp lại khi nested CV hơn bản đã nộp từ khoảng 0,01 trở l
 
 - **Train:** toàn bộ trên Kaggle, notebook `andrew1805/absa-kpw218-train`, dataset `absa-kpw218-data` và `absa-kpw218-code`, đều private.
 - **Thao tác:** dùng Kaggle CLI (`.venv/bin/kaggle`). Claude không mở trang Kaggle bằng trình duyệt, vì trang dataset hiện bản xem trước dữ liệu test.
+- **Tài khoản Kaggle thứ 2 (thêm 2026-11-11):** `kgvanan`, nhóm trưởng xác nhận hợp lệ. Token nằm ở `~/.kaggle/access_token_2` (chmod 600, ngoài repo, không ghi vào file nào khác); gọi bằng `scripts/kaggle2 <lệnh kaggle>`. Tài khoản 1 (`andrew1805`) vẫn dùng `.venv/bin/kaggle`. Dùng khi quota `andrew1805` gần hết, hoặc để chạy song song 2 notebook (mỗi tài khoản có quota và số phiên GPU riêng). Muốn chạy trên acc 2 thì phải tạo lại dataset `absa-kpw218-data` và `absa-kpw218-code` (private) ở `kgvanan` bằng `scripts/kaggle_prepare.sh kgvanan`; cùng quy tắc dữ liệu như acc 1 (private, không chia sẻ, xóa khi xong). Token này từng lộ trong chat: thu hồi và đổi token khi xong.
 - **Laptop:** viết code, kiểm tra suy luận lại, tạo `submission.csv`.
 - **Quota:** khoảng 30 giờ GPU/tuần theo trí nhớ, cần xem số thật. Hết quota thì rút gọn thí nghiệm.
-- **GitHub:** repo đang public theo quyết định của nhóm trưởng và chưa có commit. Không push khi chưa được yêu cầu. Nếu push, nhóm khác đọc được code và quy ước.
+- **GitHub:** repo đã chuyển private. Không push khi chưa được yêu cầu.
 
 ## 4. Lộ trình chi tiết
 
@@ -268,7 +385,8 @@ Sau mỗi lần nộp: ghi điểm public vào `NOTE.md`.
 - Tìm lại review gốc trên Internet; dùng điểm sao; sao chép bài nhóm khác.
 - Đưa dữ liệu lên GitHub, hoặc notebook có output chứa review. Dataset và notebook Kaggle chỉ để private, không chia sẻ ngoài nhóm.
 - Gửi text `train.csv` cho LLM khi thầy chưa cho phép rõ, trừ ví dụ sai trên OOF cho phân tích lỗi mà bạn đã cho phép.
-- Dùng dữ liệu ngoài, pseudo-label, dò tỷ lệ nhãn từ test, fine-tune Llama hay Qwen khi chưa hỏi thầy.
+- Dùng dữ liệu ngoài, pseudo-label, dò tỷ lệ nhãn từ test khi chưa hỏi thầy.
+- Dùng LLM (Qwen, Llama…) làm mô hình dự đoán test, kể cả bản tự fine-tune: đề dòng 110 cấm đưa text test vào LLM.
 - Chọn ngưỡng, trọng số hay epoch dựa trên test.
 
 Tham khảo: `CLAUDE.md` mục 3, `docs/quy_uoc_nhan.md`, `DeBai_ABSA_Hackathon_2026.md`.
