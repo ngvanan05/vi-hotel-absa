@@ -18,6 +18,18 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 (Opus 5.5): pilot LLM ≤ 8B fine-tune QLoRA — đang chạy (user: chạy thử, kết quả tốt thì hỏi thầy)
+
+> Đúng luật thầy 19/11: model mã nguồn mở ≤ 8B, tự fine-tune, suy luận T4 16 GB (4-bit), nộp LoRA adapter, không API.
+> Cách dùng như XLM-R: lấy hidden state + head label attention, không prompt, không sinh chữ. Encoder 4-bit NF4 đóng băng,
+> LoRA r16 trên q/k/v/o/gate/up/down, fp16 + GradScaler, aug, 4 epoch, patience 2. Chạy thử Qwen2.5-0.5B trên laptop:
+> cả đường đi chạy, 168 lớp LoRA, file lưu chỉ LoRA + head (33,6 MB bản 0,5B).
+> Kaggle: `andrew1805/train27` = Qwen2.5-7B, `huynhtun812/train17` = SeaLLMs-v3-7B (tiếng Đông Nam Á, có tiếng Việt);
+> mỗi kernel fold 0 (GPU 0) + fold 1 (GPU 1). Cổng đi tiếp 5 fold: F1 fold ngang XLM-R large (~0,918 ngưỡng 0,5) hoặc
+> tương quan OOF với ensemble thấp (< ~0,88). Code: `load_4bit`, `folds` trong config; LoRA nhận `.layers.N.`.
+> Song song: `scripts/fetch_pack.sh` (tải + đóng gói weights từng run cho tái lập bản 21), `pack_weights.py` giữ token
+> mức mệnh đề cho R4. Weights R4 PhoBERT đã tải về `dl_tmp/w/train23`, chưa đóng gói.
+
 ### 20/11 (Opus 5.5): nộp #29–#30 → 0,9257 (R4 ViSoBERT) / 0,9300 (R4 PhoBERT + câu tổng hợp). Đại diện vẫn 21 (0,9335)
 
 > Thêm R4 thứ ba (ViSoBERT) làm public giảm (0,9257) dù đa dạng — cùng kết luận với #26–#28: phần R4 đã đủ ở

@@ -28,12 +28,22 @@ cache = {}
 
 
 def kept_ids(cfg):
-    key = (cfg["backbone"], cfg["max_len"], bool(cfg.get("segment")), bool(cfg.get("query")), str(cfg.get("query_style")))
+    key = (cfg["backbone"], cfg["max_len"], bool(cfg.get("segment")), bool(cfg.get("query")), str(cfg.get("query_style")),
+           bool(cfg.get("clause")), str(cfg.get("clause_split")), cfg.get("clause_min_words"))
     if key not in cache:
         tok = load_tokenizer(cfg["backbone"])
         ids = set(tok.all_special_ids) | {i for i in (tok.pad_token_id, tok.bos_token_id, tok.eos_token_id, tok.unk_token_id) if i is not None}
         for seq in encode_units(tok, texts, cfg):
             ids.update(int(i) for i in seq)
+        if cfg.get("clause"):
+            # R4: mã hóa từng mệnh đề riêng có thể ra token khác (đầu mệnh đề) → giữ thêm id của mọi mệnh đề train + test
+            from src.clause import _SPLIT, _SPLIT_SENT, build_units
+            from src.clause import encode_units as clause_units
+
+            pat = _SPLIT_SENT if cfg.get("clause_split") == "sentence" else _SPLIT
+            units, owner, _ = build_units(texts, cfg.get("clause_min_words", 3), pat)
+            for seq in clause_units(tok, units, owner, texts, cfg):
+                ids.update(int(i) for i in seq)
         cache[key] = ids
     return cache[key]
 
