@@ -1,0 +1,16 @@
+name: phobert_la_e10_aug_abd_w_full
+backbone: vinai/phobert-base-v2
+head: label_attention
+max_len: 256
+batch_size: 16
+grad_accum: 1
+epochs: 8  # như phobert_la_e10_aug_full
+lr_encoder: 2.0e-05
+lr_head: 0.001
+warmup: 0.1
+weight_decay: 0.01
+dropout: 0.1
+seed: 42
+segment: true
+extra: [du_lieu_them.csv, du_lieu_them_tonghop_abd.csv]
+full: true

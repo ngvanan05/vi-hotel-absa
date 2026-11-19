@@ -10,7 +10,10 @@ import sys
 import tarfile
 import threading
 
-CONFIGS = ["configs/visobert_mean_e10.yaml"]  # đổi danh sách này khi đổi thí nghiệm
+CONFIGS = [  # đợt D1b-2 (16/11): R1 nhãn sửa tay — mỗi GPU 1 run
+    "configs/phobert_la_e10_aug_r1.yaml",               # cổng đơn: so _r5b 0,9019 (cùng norm_v2)
+    "configs/xlmr_large_la_e15_aug_synthABD_w_r1.yaml", # thay thành viên mạnh nhất ens_10 nếu qua cổng
+]
 PACKAGES = ["transformers==5.22.2", "underthesea==9.5.0", "iterative-stratification==0.1.9", "sentencepiece", "protobuf", "safetensors", "pyyaml"]
 
 

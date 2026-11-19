@@ -14,3 +14,4 @@ Ghi chú:
 - Dữ liệu thêm: các run `_aug` dùng `du_lieu_them.csv` bản 1.593 dòng (trước khi bỏ thêm 6 dòng nhận dạng); bản `_full` dùng bản 1.587 dòng.
 - Khác bản 04 ở 64/10.248 ô nhãn chính; tỷ lệ dương 0,2064 so với 0,2052.
 - Tái lập: 9 run mới verify laptop GPU float32 đều 0 ô lệch; dựng lại cả bản nộp từ xác suất suy luận trên laptop: 0 ô lệch.
+- **Lần nộp #6 (23:21:39 12/11/2026): file sinh lại bằng `scripts/reproduce.py` từ gói weights gọn `pack05` (giống hệt từng byte) → public 0,9210, khớp lần #3.** Bản đại diện vẫn là lần #3 (cùng điểm lấy lần sớm hơn).

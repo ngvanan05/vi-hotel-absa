@@ -1,0 +1,23 @@
+{
+  "nhan_vien_nhac": 0.5,
+  "nhan_vien_khen": 0.465,
+  "nhan_vien_che": 0.745,
+  "sach_se_nhac": 0.5,
+  "sach_se_khen": 0.645,
+  "sach_se_che": 0.795,
+  "vi_tri_nhac": 0.5,
+  "vi_tri_khen": 0.615,
+  "vi_tri_che": 0.83,
+  "phong_nhac": 0.5,
+  "phong_khen": 0.575,
+  "phong_che": 0.61,
+  "gia_tri_nhac": 0.5,
+  "gia_tri_khen": 0.75,
+  "gia_tri_che": 0.87,
+  "an_uong_nhac": 0.5,
+  "an_uong_khen": 0.725,
+  "an_uong_che": 0.745,
+  "tien_nghi_nhac": 0.5,
+  "tien_nghi_khen": 0.735,
+  "tien_nghi_che": 0.73
+}

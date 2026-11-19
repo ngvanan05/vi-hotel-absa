@@ -5,6 +5,7 @@ Không in text của train hay test ra màn hình hoặc file.
 import csv
 import itertools
 import json
+import math
 import platform
 import random
 import resource
@@ -17,12 +18,16 @@ import transformers
 from safetensors.torch import save_file
 from torch.optim import AdamW
 from transformers import get_linear_schedule_with_warmup
+from transformers.modeling_layers import GradientCheckpointingLayer
 
-from .constants import ASPECTS, COLS, DATA_DIR, EXPERIMENTS_CSV, RUNS_DIR, SEED, TRAIN_CSV, check_runs_dir
-from .data import labels, load_folds, load_test, load_train
+from sklearn.metrics import roc_auc_score
+
+from .constants import ASPECTS, COLS, DATA_DIR, EXPERIMENTS_CSV, MAIN_LABELS, RUNS_DIR, SEED, TRAIN_CSV, check_runs_dir
+from .data import apply_relabel, labels, load_folds, load_relabel, load_test, load_train
+from .evidence import build_targets, dense_batch
 from .evaluate import score_oof, shifted_scores, to_binary, weak_labels
 from .models.transformer import AbsaModel, load_tokenizer
-from .preprocess import normalize, word_segment
+from .preprocess import normalize, teencode, word_segment
 
 FIELDS = ["run_name", "config", "cv_absa_f1", "ci_low", "ci_high", "f1_khen", "f1_che", "weak_labels", "train_time", "note"]
 
@@ -74,8 +79,10 @@ def set_seed(seed):
     torch.backends.cudnn.benchmark = False
 
 
-def encode(tok, texts, max_len, segment=False):
-    texts = [normalize(t) for t in texts]
+def encode(tok, texts, max_len, segment=False, teen=False, norm_v2=False):
+    texts = [normalize(t, norm_v2) for t in texts]
+    if teen:
+        texts = [teencode(t) for t in texts]
     if segment:
         texts = [word_segment(t) for t in texts]
     return tok(texts, truncation=True, max_length=max_len, padding=False)["input_ids"]
@@ -91,6 +98,17 @@ QUERIES = {
     "an_uong": "ăn uống: bữa sáng, nhà hàng, đồ ăn, đồ uống",
     "tien_nghi": "tiện nghi khách sạn: hồ bơi, spa, gym, khuôn viên, wifi, bãi đỗ xe, thang máy, sảnh, đưa đón",
 }
+# v2 (query_style: v2): thêm ranh giới giữa các khía cạnh, lấy từ docs/quy_uoc_nhan.md (không lấy từ dữ liệu).
+# Giữ QUERIES v1 nguyên vẹn để các run aq cũ tái lập được.
+QUERIES_V2 = {
+    "nhan_vien": "nhân viên: thái độ, tốc độ phục vụ, lễ tân, bảo vệ, dọn phòng, nhận trả phòng, xử lý sự cố, hóa đơn, dịch vụ nói chung",
+    "sach_se": "sạch sẽ: độ sạch phòng, phòng tắm, ga gối, hồ bơi sạch hay bẩn, mùi hôi, ẩm mốc, côn trùng",
+    "vi_tri": "vị trí: gần xa biển, trung tâm, điểm tham quan, đi lại, khu vực xung quanh, ồn từ đường hoặc bên ngoài",
+    "phong": "phòng: rộng hẹp, nội thất, giường, phòng tắm, điều hòa, tivi, tủ lạnh, view, cách âm, ồn trong phòng, giấc ngủ",
+    "gia_tri": "giá trị: giá cả, đáng tiền hay không, đắt rẻ, phụ thu, tính tiền sai",
+    "an_uong": "ăn uống: bữa sáng, nhà hàng, bar, món ăn, đồ uống, thực đơn",
+    "tien_nghi": "tiện nghi chung của khách sạn, không phải đồ trong phòng: hồ bơi, spa, gym, khuôn viên, sảnh, thang máy, wifi, bãi đỗ xe, đưa đón, tour, cơ sở vật chất",
+}
 
 
 def n_units(cfg):
@@ -99,15 +117,25 @@ def n_units(cfg):
 
 
 def n_out(cfg):
-    return 3 if cfg.get("query") else len(COLS)
+    if cfg.get("query"):
+        return 3
+    return len(ASPECTS) * 5 if cfg.get("multiclass5") else len(COLS)
+
+
+def sm_groups(cfg):
+    """multiclass5 (R3): logit là 7 nhóm softmax 5 lớp {không nhắc, trung tính, khen, chê, cả hai}; 0 = sigmoid."""
+    return 5 if cfg.get("multiclass5") else 0
 
 
 def encode_units(tok, texts, cfg):
     """Danh sách input_ids theo thứ tự review rồi khía cạnh (i*7+k) ở dạng câu hỏi."""
     if not cfg.get("query"):
-        return encode(tok, texts, cfg["max_len"], cfg.get("segment", False))
-    texts = [normalize(t) for t in texts]
-    queries = [normalize(QUERIES[a]) for a in ASPECTS]
+        return encode(tok, texts, cfg["max_len"], cfg.get("segment", False), cfg.get("teencode", False), cfg.get("norm_v2", False))
+    texts = [normalize(t, cfg.get("norm_v2", False)) for t in texts]
+    if cfg.get("teencode"):
+        texts = [teencode(t) for t in texts]
+    qs = QUERIES_V2 if cfg.get("query_style") == "v2" else QUERIES
+    queries = [normalize(qs[a]) for a in ASPECTS]
     if cfg.get("segment", False):
         texts = [word_segment(t) for t in texts]
         queries = [word_segment(q) for q in queries]
@@ -117,8 +145,26 @@ def encode_units(tok, texts, cfg):
 
 
 def to_cols(probs, cfg):
-    """(n*7, 3) → (n, 21) ở dạng câu hỏi; giữ nguyên nếu thường. Thứ tự khớp COLS."""
-    return probs.reshape(-1, len(COLS)) if cfg.get("query") else probs
+    """Đưa đầu ra model về (n, 21) xác suất theo thứ tự COLS.
+
+    - query: (n*7, 3) → (n, 21).
+    - multiclass5 (R3): (n, 35) softmax → nhac = 1 − p(không nhắc), khen = p(khen) + p(cả hai), che = p(chê) + p(cả hai).
+    - cond_nhac (R2): khen/chê là xác suất có điều kiện → nhân p(nhac) để thành xác suất biên;
+      áp ở đây nên oof.npy/test_probs.npy và mọi thứ hạ nguồn (ngưỡng, ensemble) dùng như cũ."""
+    if cfg.get("query"):
+        return probs.reshape(-1, len(COLS))
+    if cfg.get("multiclass5"):
+        p = probs.reshape(len(probs), len(ASPECTS), 5)
+        out = np.empty((len(probs), len(COLS)), dtype=np.float32)
+        out[:, 0::3] = 1 - p[:, :, 0]
+        out[:, 1::3] = p[:, :, 2] + p[:, :, 4]
+        out[:, 2::3] = p[:, :, 3] + p[:, :, 4]
+        probs = out
+    if cfg.get("cond_nhac"):
+        probs = probs.copy()
+        probs[:, 1::3] *= probs[:, 0::3]
+        probs[:, 2::3] *= probs[:, 0::3]
+    return probs
 
 
 def unit_index(rows, cfg):
@@ -143,6 +189,28 @@ def length_batches(lengths, batch_size, rng):
     return batches
 
 
+def concat_epoch(ids, y, lengths, pool, p, sep, max_len, rng):
+    """Bản ids/nhãn cho 1 epoch: mỗi review trong pool, với xác suất p, được nối thêm 1 review khác trong pool.
+
+    Ghép ở mức token: <s> A </s> + "." + B </s> → <s> A . B </s>, cắt ở max_len (giữ token kết thúc). Nhãn = OR.
+    Không sửa ids/y gốc (đang được cache).
+    """
+    pick = pool[rng.random(len(pool)) < p]
+    if len(pick) == 0 or len(pool) < 2:
+        return ids, y, lengths
+    partner = pool[rng.integers(0, len(pool), len(pick))]
+    same = partner == pick
+    partner[same] = pool[(np.searchsorted(pool, pick[same]) + 1) % len(pool)]  # pool đã sắp xếp tăng
+    out_ids, out_y, out_len = list(ids), y.copy(), lengths.copy()
+    for a, b in zip(pick.tolist(), partner.tolist()):  # luôn lấy B từ bản gốc, không lấy bản đã ghép
+        x = ids[a][:-1] + sep + ids[b][1:]
+        if len(x) > max_len:
+            x = x[: max_len - 1] + ids[a][-1:]
+        out_ids[a], out_len[a] = x, len(x)
+        out_y[a] = np.maximum(y[a], y[b])
+    return out_ids, out_y, out_len
+
+
 def amp_setup(device):
     if device != "cuda":
         return None, None
@@ -152,7 +220,8 @@ def amp_setup(device):
 
 
 @torch.no_grad()
-def predict_ids(model, tok, ids, device, batch_size, dtype, n_cols=len(COLS)):
+def predict_ids(model, tok, ids, device, batch_size, dtype, n_cols=len(COLS), groups=0):
+    """groups > 0: logit chia thành các nhóm softmax `groups` lớp (multiclass5); 0: sigmoid độc lập."""
     model.eval()
     order = np.argsort([-len(x) for x in ids], kind="stable")
     probs = np.zeros((len(ids), n_cols), dtype=np.float32)
@@ -161,7 +230,12 @@ def predict_ids(model, tok, ids, device, batch_size, dtype, n_cols=len(COLS)):
         input_ids, mask = collate(tok, [ids[j] for j in idx], device)
         with torch.amp.autocast("cuda", dtype=dtype, enabled=dtype is not None):
             logits = model(input_ids, mask)
-        probs[idx] = torch.sigmoid(logits.float()).cpu().numpy()
+        logits = logits.float()
+        if groups:
+            p = logits.reshape(len(idx), -1, groups).softmax(-1).flatten(1)
+        else:
+            p = torch.sigmoid(logits)
+        probs[idx] = p.cpu().numpy()
     return probs
 
 
@@ -171,8 +245,15 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
     # Dữ liệu thêm (du_lieu_them.csv) nối sau dữ liệu gốc; chỉ vào train khi câu gốc của nó không thuộc fold đang đánh giá
     n_extra = 0 if extra is None else len(extra)
     y_all = labels(df) if extra is None else np.concatenate([labels(df), labels(extra)])
+    if cfg.get("relabel"):
+        # R1: sửa nhãn CHỈ cho loss (câu viết lại sửa theo source_id); mọi đánh giá (early stopping, OOF) vẫn dùng
+        # nhãn gốc của df, nên CV so sánh được với mọi run khác
+        fixes = load_relabel(cfg["relabel"] if isinstance(cfg["relabel"], str) else "nhan_sua.csv")
+        ids_all = df["id"].tolist() + ([] if extra is None else extra["source_id"].tolist())
+        n_fix = apply_relabel(y_all, ids_all, fixes)
+        print(f"fold {fold_id}: nhãn sửa (R1): {len(fixes)} ô trong file, áp vào {n_fix} ô (gốc + viết lại)", flush=True)
     y = y_all.astype(np.float32).reshape((len(df) + n_extra) * n_units(cfg), -1)  # dạng câu hỏi: (n*7, 3)
-    key = (cfg["backbone"], cfg["max_len"], cfg.get("segment", False), len(df), n_extra, bool(cfg.get("query")), str(cfg.get("extra")))
+    key = (cfg["backbone"], cfg["max_len"], cfg.get("segment", False), len(df), n_extra, bool(cfg.get("query")), str(cfg.get("query_style")), str(cfg.get("extra")), bool(cfg.get("teencode")), bool(cfg.get("norm_v2")))
     if key not in _IDS_CACHE:
         texts = df["text"].tolist() + ([] if extra is None else extra["text"].tolist())
         _IDS_CACHE[key] = encode_units(tok, texts, cfg)
@@ -181,15 +262,58 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
     if n_extra:
         tr = np.concatenate([tr, len(df) + np.where(extra_fold != fold_id)[0]])
     tr_rows, va_rows = tr, va
+    # S2b — loss phụ gán thẻ token từ đoạn bằng chứng (chỉ dòng train gốc có đánh dấu; dòng validation không vào batch train)
+    aux_w = cfg.get("aux_span_weight", 0.0)
+    if aux_w:
+        assert not cfg.get("query") and not cfg.get("concat_p"), "aux_span_weight chưa hỗ trợ dạng câu hỏi hoặc ghép review"
+        if ("ev",) + key not in _IDS_CACHE:
+            _IDS_CACHE[("ev",) + key] = build_targets(df, len(ids), ids, tok, DATA_DIR / cfg.get("evidence", "du_lieu_them_bang_chung.csv"))
+        ev_pos, ev_mask, ev_stats = _IDS_CACHE[("ev",) + key]
+        print(f"fold {fold_id}: loss phụ bằng chứng w={aux_w} | {ev_stats} | dòng train có loss phụ {int(ev_mask[tr].any(1).sum())}", flush=True)
     tr, va = unit_index(tr_rows, cfg), unit_index(va_rows, cfg)
 
+    cond, mc5 = bool(cfg.get("cond_nhac")), bool(cfg.get("multiclass5"))
+    if cond or mc5:
+        assert not cfg.get("query") and not cfg.get("distill") and not aux_w and cfg.get("loss", "bce") == "bce", \
+            "cond_nhac/multiclass5 chưa hỗ trợ dạng câu hỏi, distill, loss phụ bằng chứng hay ASL"
+    assert not (cond and mc5), "cond_nhac và multiclass5 loại trừ nhau"
     pos = y[tr].sum(0).clip(min=1)
-    pw = np.sqrt((len(tr) - pos) / pos)
-    che = [2] if cfg.get("query") else [j for j, c in enumerate(COLS) if c.endswith("_che")]
-    pw[che] *= cfg.get("che_pos_weight_scale", 1.0)
+    tot = np.full(y.shape[1], float(len(tr)))
+    if cond:
+        # R2: loss khen/chê chỉ tính trên dòng có nhắc khía cạnh → pos_weight cũng tính trong tập đó
+        tot[1::3] = tot[2::3] = y[tr][:, 0::3].sum(0).clip(min=1)
+    pw = np.sqrt((tot - pos).clip(min=0) / pos)
+    che = [2] if cfg.get("query") else [j for j, c in enumerate(COLS[: y.shape[1]]) if c.endswith("_che")]
+    if not mc5:
+        pw[che] *= cfg.get("che_pos_weight_scale", 1.0)
+    if cfg.get("pos_weight", "sqrt") == "none":  # R5: thử bỏ pos_weight (ngưỡng riêng đã lo lệch lớp)
+        pw = np.ones_like(pw)
     pos_weight = torch.tensor(pw, device=device, dtype=torch.float32)
     if cfg.get("loss", "bce") == "asl":
         criterion = AsymmetricLoss(cfg.get("asl_gamma_neg", 4.0), cfg.get("asl_gamma_pos", 0.0), cfg.get("asl_clip", 0.05))
+    elif mc5:
+        # R3: mỗi khía cạnh 1 softmax 5 lớp {0 không nhắc, 1 trung tính, 2 khen, 3 chê, 4 cả hai},
+        # trọng số lớp 1/sqrt(tần suất) tính trên phần train của fold
+        y3 = y[tr].reshape(-1, len(ASPECTS), 3)
+        cls_tr = ((y3[:, :, 0] > 0.5) * (1 + (y3[:, :, 1] > 0.5) + 2 * (y3[:, :, 2] > 0.5))).astype(int)
+        cnt = np.stack([(cls_tr == c).sum(0) for c in range(5)], axis=1).clip(min=1)  # (7, 5)
+        w_mc = torch.tensor(np.sqrt(len(cls_tr) / (5.0 * cnt)), device=device, dtype=torch.float32)
+
+        def criterion(logits, target):
+            lp = torch.log_softmax(logits.reshape(len(logits), len(ASPECTS), 5), -1)
+            t3 = target.reshape(len(target), len(ASPECTS), 3)
+            cls = ((t3[:, :, 0] > 0.5) * (1 + (t3[:, :, 1] > 0.5) + 2 * (t3[:, :, 2] > 0.5))).long()
+            w = w_mc.unsqueeze(0).expand(len(cls), -1, -1).gather(2, cls.unsqueeze(-1)).squeeze(-1)
+            nll = -lp.gather(2, cls.unsqueeze(-1)).squeeze(-1)
+            return (w * nll).sum() / w.sum().clamp(min=1)
+    elif cond:
+        # R2: head khen/chê chỉ học trên dòng có nhắc khía cạnh (mask theo nhãn nhac của đích,
+        # nên hoạt động cả khi ghép review); head nhac học như cũ trên mọi dòng
+        def criterion(logits, target):
+            bce = torch.nn.functional.binary_cross_entropy_with_logits(logits, target, pos_weight=pos_weight, reduction="none")
+            w = torch.ones_like(target)
+            w[:, 1::3] = w[:, 2::3] = target[:, 0::3]
+            return (bce * w).sum() / w.sum().clamp(min=1)
     else:
         criterion = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 
@@ -206,7 +330,17 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
         y = y.copy()
         y[has] = (1 - alpha) * y[has] + alpha * soft[has]
 
-    model = AbsaModel(cfg["backbone"], cfg["head"], vocab_size=len(tok), dropout=cfg["dropout"], n_out=n_out(cfg)).to(device)
+    lora = cfg.get("lora")
+    fp16_base = bool(cfg.get("base_fp16")) and device == "cuda"  # encoder đóng băng giữ ở fp16 (XLM-R XL ~7 GB)
+    model = AbsaModel(cfg["backbone"], cfg["head"], vocab_size=len(tok), dropout=cfg["dropout"], n_out=n_out(cfg), lora=lora,
+                      revision=cfg.get("revision"), base_dtype=torch.float16 if fp16_base else torch.float32,
+                      n_token_out=len(MAIN_LABELS) if aux_w else 0, load_4bit=bool(cfg.get("load_4bit"))).to(device)
+    # Gradient checkpointing chỉ bật cho batch dài (> ckpt_tokens token; 0 = mọi batch): batch ngắn chạy nhanh hơn,
+    # batch dài không hết VRAM
+    ckpt_layers, ckpt_tokens = [], cfg.get("ckpt_tokens", 0)
+    if cfg.get("grad_ckpt"):
+        model.encoder.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        ckpt_layers = [m for m in model.encoder.modules() if isinstance(m, GradientCheckpointingLayer)]
     fgm_eps = cfg.get("fgm", 0.0)  # FGM: nhiễu đối kháng trên embedding từ, cộng thêm 1 lượt forward/backward mỗi batch
     emb = model.encoder.get_input_embeddings().weight if fgm_eps else None
     fixed = len(va_rows) == 0 or cfg.get("fixed_epochs", False)  # không chọn epoch theo validation
@@ -216,26 +350,61 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
     ema = Ema(model, cfg["ema"]) if cfg.get("ema") else None
     sched = get_linear_schedule_with_warmup(opt, int(total * cfg["warmup"]), total)
     dtype, scaler = amp_setup(device)
+    if fp16_base:  # trọng số gốc fp16 thì tính bằng fp16 (bf16 sẽ ép kiểu trọng số mỗi lượt và mất chính xác)
+        dtype, scaler = torch.float16, torch.amp.GradScaler("cuda")
+    infer_dtype = dtype if fp16_base else None  # suy luận test: float32, trừ khi trọng số gốc chỉ có ở fp16
     rng = np.random.default_rng(cfg.get("seed", SEED) + fold_id)
+    # S1 — ghép review khi train: với xác suất concat_p, review gốc ngắn (≤ concat_max_words từ) trong phần train được nối
+    # thêm 1 review gốc ngắn khác cũng thuộc phần train, nhãn = OR. Chỉ lúc train; câu viết lại/tổng hợp không ghép.
+    concat_p = cfg.get("concat_p", 0.0)
+    if concat_p:
+        assert not cfg.get("query"), "concat_p chỉ hỗ trợ dạng thường"
+        n_words = df["text"].str.split().str.len().to_numpy()
+        cat_pool = tr_rows[(tr_rows < len(df)) & (n_words[np.minimum(tr_rows, len(df) - 1)] <= cfg.get("concat_max_words", 60))]
+        cat_sep = tok(".", add_special_tokens=False)["input_ids"]
+        print(f"fold {fold_id}: ghép review p={concat_p}, {len(cat_pool)} review đủ ngắn", flush=True)
 
-    best, best_state, best_probs, stale, rows = -1.0, None, None, 0, []
+    best, best_state, best_probs, stale, rows, n_bad, best_epoch = -1.0, None, None, 0, [], 0, 0
     if device == "cuda":
         torch.cuda.reset_peak_memory_stats()
     for epoch in range(cfg["epochs"]):
         t0 = time.time()
         model.train()
         loss_sum = 0.0
-        batches = length_batches(lengths[tr], cfg["batch_size"], rng)
+        ep_ids, ep_y, ep_len = ids, y, lengths
+        if concat_p:
+            ep_ids, ep_y, ep_len = concat_epoch(ids, y, lengths, cat_pool, concat_p, cat_sep, cfg["max_len"],
+                                                np.random.default_rng([cfg.get("seed", SEED), fold_id + 1, epoch]))
+        batches = length_batches(ep_len[tr], cfg["batch_size"], rng)
         opt.zero_grad(set_to_none=True)
         for b, rel in enumerate(batches):
             idx = tr[rel]
-            input_ids, mask = collate(tok, [ids[j] for j in idx], device)
-            target = torch.from_numpy(y[idx]).to(device)
+            input_ids, mask = collate(tok, [ep_ids[j] for j in idx], device)
+            target = torch.from_numpy(ep_y[idx]).to(device)
+            if ckpt_layers and ckpt_tokens:
+                on = input_ids.numel() > ckpt_tokens
+                for m in ckpt_layers:
+                    m.gradient_checkpointing = on
             with torch.amp.autocast("cuda", dtype=dtype, enabled=dtype is not None):
-                logits = model(input_ids, mask)
-            loss = criterion(logits.float(), target) / cfg["grad_accum"]
+                if aux_w:
+                    logits, tok_logits = model(input_ids, mask, return_tokens=True)
+                else:
+                    logits = model(input_ids, mask)
+            loss = criterion(logits.float(), target)
+            if aux_w:
+                tgt, chm = dense_batch(ev_pos, ev_mask, idx, input_ids.shape[1])
+                valid = mask.unsqueeze(-1).bool() & torch.from_numpy(chm).to(device).unsqueeze(1)
+                bce = torch.nn.functional.binary_cross_entropy_with_logits(tok_logits.float(), torch.from_numpy(tgt).to(device), reduction="none")
+                loss = loss + aux_w * (bce * valid).sum() / valid.sum().clamp(min=1)
+            loss = loss / cfg["grad_accum"]
             (scaler.scale(loss) if scaler else loss).backward()
-            loss_sum += loss.item() * cfg["grad_accum"]
+            loss_value = loss.item()
+            if math.isfinite(loss_value):
+                loss_sum += loss_value * cfg["grad_accum"]
+            else:  # GradScaler tự bỏ bước có grad NaN; NaN lặp lại = tràn số fp16 thật trong forward → dừng, không phí quota
+                n_bad += 1
+                if n_bad > 20:
+                    raise RuntimeError(f"fold {fold_id}: loss không hữu hạn ở {n_bad} batch (tràn số fp16?)")
             if fgm_eps and emb.grad is not None:
                 norm = torch.norm(emb.grad.float())
                 if torch.isfinite(norm) and norm > 0:  # với GradScaler, grad bị nhân hệ số nhưng hướng không đổi
@@ -263,22 +432,31 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
             secs = time.time() - t0
             rows.append({"fold": fold_id, "epoch": epoch + 1, "loss": round(loss_sum / len(batches), 4), "absa_f1": float("nan"), "seconds": round(secs, 1)})
             print(f"toàn bộ dữ liệu, epoch {epoch + 1}: loss {rows[-1]['loss']:.4f} | {secs:.0f}s", flush=True)
-            state = model.state_dict()
+            state = model.trainable_state()
             if ema:  # dùng trọng số EMA nhưng không ghi đè trọng số đang train
                 state = {**state, **ema.shadow}
             best_state = {k: v.detach().cpu().clone().contiguous() for k, v in state.items()}
             continue
         backup = ema.swap_in(model) if ema else None
-        probs = to_cols(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, dtype, n_out(cfg)), cfg)
+        probs = to_cols(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, dtype, n_out(cfg), sm_groups(cfg)), cfg)
         va_df = df.iloc[va_rows].reset_index(drop=True)
         f1 = score_oof(va_df, to_binary(probs), n_boot=1)["ABSA_F1"]
+        # R5: chọn epoch theo mean ROC-AUC 14 nhãn (không phụ thuộc ngưỡng) thay vì F1@0,5,
+        # vì đánh giá cuối dùng ngưỡng tối ưu riêng từng nhãn chứ không phải 0,5
+        sel, sel_name = f1, "ABSA-F1"
+        if cfg.get("es_metric") == "auc":
+            y_va = labels(va_df)
+            main = [COLS.index(c) for c in MAIN_LABELS]
+            aucs = [roc_auc_score(y_va[:, j], probs[:, j]) for j in main if 0 < y_va[:, j].sum() < len(y_va)]
+            sel, sel_name = float(np.mean(aucs)), "AUC"
         secs = time.time() - t0
         rows.append({"fold": fold_id, "epoch": epoch + 1, "loss": round(loss_sum / len(batches), 4), "absa_f1": round(f1, 4), "seconds": round(secs, 1)})
-        print(f"fold {fold_id} epoch {epoch + 1}: loss {rows[-1]['loss']:.4f} | ABSA-F1 {f1:.4f} | {secs:.0f}s", flush=True)
-        improved = f1 > best
+        print(f"fold {fold_id} epoch {epoch + 1}: loss {rows[-1]['loss']:.4f} | ABSA-F1 {f1:.4f}"
+              + (f" | AUC {sel:.4f}" if sel_name == "AUC" else "") + f" | {secs:.0f}s", flush=True)
+        improved = sel > best
         if improved:
-            best, best_probs, stale = f1, probs, 0
-            best_state = {k: v.detach().cpu().clone().contiguous() for k, v in model.state_dict().items()}
+            best, best_probs, stale, best_epoch = sel, probs, 0, epoch + 1
+            best_state = {k: v.detach().cpu().clone().contiguous() for k, v in model.trainable_state().items()}
         if backup is not None:
             model.load_state_dict(backup)  # trả lại trọng số đang train sau khi đánh giá bằng EMA
         if not improved:
@@ -287,25 +465,27 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
                 print(f"fold {fold_id}: dừng sớm ở epoch {epoch + 1}", flush=True)
                 break
 
-    model.load_state_dict(best_state)
+    res = model.load_state_dict(best_state, strict=not lora)  # LoRA: best_state chỉ có phần được học
+    assert not res.unexpected_keys, res.unexpected_keys
     extra_va, extra_pred = np.zeros(0, dtype=int), np.zeros((0, len(COLS)), dtype=np.float32)
     if fixed and len(va_rows):  # model thầy: dự đoán phần để ra (gốc + dữ liệu thêm thuộc các fold đó) sau epoch cuối
-        best_probs = to_cols(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, None, n_out(cfg)), cfg)
+        best_probs = to_cols(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, infer_dtype, n_out(cfg), sm_groups(cfg)), cfg)
         if n_extra:
             extra_va = len(df) + np.where(extra_fold == fold_id)[0]
-            extra_pred = to_cols(predict_ids(model, tok, [ids[j] for j in unit_index(extra_va, cfg)], device, cfg["batch_size"] * 2, None, n_out(cfg)), cfg)
+            extra_pred = to_cols(predict_ids(model, tok, [ids[j] for j in unit_index(extra_va, cfg)], device, cfg["batch_size"] * 2, infer_dtype, n_out(cfg), sm_groups(cfg)), cfg)
     t0 = time.time()
-    # float32 để máy khác chạy lại vẫn ra cùng nhãn (AMP khác nhau giữa các GPU)
-    test_probs = to_cols(predict_ids(model, tok, test_ids, device, cfg["batch_size"] * 2, None, n_out(cfg)), cfg)
+    # float32 để máy khác chạy lại vẫn ra cùng nhãn (AMP khác nhau giữa các GPU); encoder fp16 (XL) thì dùng fp16
+    test_probs = to_cols(predict_ids(model, tok, test_ids, device, cfg["batch_size"] * 2, infer_dtype, n_out(cfg), sm_groups(cfg)), cfg)
     infer_secs = time.time() - t0
     if cfg.get("save_weights", True):  # thí nghiệm thăm dò có thể tắt để tiết kiệm dung lượng output
         (run_dir / "weights").mkdir(parents=True, exist_ok=True)
-        save_file(best_state, run_dir / "weights" / f"fold{fold_id}.safetensors")
+        # đầu ra mức token (S2b) chỉ dùng lúc train: bỏ khỏi weights để predict.py dùng model như cũ
+        save_file({k: v for k, v in best_state.items() if not k.startswith("token_head.")}, run_dir / "weights" / f"fold{fold_id}.safetensors")
 
     if best_probs is None:
         best_probs = np.zeros((0, len(COLS)), dtype=np.float32)
     info = {
-        "fold": fold_id, "best_f1": best, "best_epoch": cfg["epochs"] if fixed else max(rows, key=lambda r: r["absa_f1"])["epoch"],
+        "fold": fold_id, "best_f1": best, "best_epoch": cfg["epochs"] if fixed else best_epoch,
         "train_seconds": sum(r["seconds"] for r in rows), "test_infer_seconds": infer_secs,
         "peak_vram_gb": torch.cuda.max_memory_allocated() / 1024**3 if device == "cuda" else 0.0,
         "peak_ram_gb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024**2,
@@ -448,8 +628,16 @@ def run(cfg, folds=None, limit=None):
         keep = np.random.default_rng(SEED).permutation(len(df))[:limit]
         df, fold = df.iloc[keep].reset_index(drop=True), fold[keep]
         test_texts = test_texts[:32]
+    if cfg.get("clause"):  # R4: model mức mệnh đề (src/clause.py), không dùng dữ liệu thêm
+        from .clause import run_clause
+
+        return run_clause(cfg, run_dir, df, fold, test_texts, folds, limit)
     extra, extra_fold = load_extra(cfg, df, fold)
-    tok = load_tokenizer(cfg["backbone"])
+    if cfg["backbone"].startswith("tapt:"):
+        from .tapt import ensure_tapt
+
+        ensure_tapt(cfg, device)
+    tok = load_tokenizer(cfg["backbone"], cfg.get("revision"))
     test_ids = encode_units(tok, test_texts, cfg)
 
     if cfg.get("teacher_pairs"):
@@ -467,6 +655,7 @@ def run(cfg, folds=None, limit=None):
         return None
 
     n_folds = len(set(fold))
+    folds = folds if folds is not None else cfg.get("folds")  # config "folds: [0]": chạy thử 1 fold trên Kaggle
     todo = sorted(set(fold)) if folds is None else folds
     for k in todo:
         k = int(k)

@@ -1,0 +1,35 @@
+{
+  "runs": [
+    "phobert_la_e10_aug",
+    "xlmr_large_mean_e10",
+    "xlmr_large_la_e10",
+    "xlmr_large_la_e15_aug_synthABD_w",
+    "xlmr_large_la_e15_s7",
+    "xlmr_large_aq2_e5_aug_w"
+  ],
+  "w_full": 0.5,
+  "thresholds": {
+    "nhan_vien_nhac": 0.5,
+    "nhan_vien_khen": 0.455,
+    "nhan_vien_che": 0.78,
+    "sach_se_nhac": 0.5,
+    "sach_se_khen": 0.635,
+    "sach_se_che": 0.805,
+    "vi_tri_nhac": 0.5,
+    "vi_tri_khen": 0.61,
+    "vi_tri_che": 0.88,
+    "phong_nhac": 0.5,
+    "phong_khen": 0.605,
+    "phong_che": 0.65,
+    "gia_tri_nhac": 0.5,
+    "gia_tri_khen": 0.775,
+    "gia_tri_che": 0.865,
+    "an_uong_nhac": 0.5,
+    "an_uong_khen": 0.73,
+    "an_uong_che": 0.775,
+    "tien_nghi_nhac": 0.5,
+    "tien_nghi_khen": 0.725,
+    "tien_nghi_che": 0.755
+  },
+  "ghi_chu": "Bản 08 (ens_10 + ngưỡng chê ×0,7, public 0,9260, lần nộp #11). Mỗi run có bản <tên>_full. Ngưỡng: src/threshold.fit với che_weight 0,7 trên OOF ens_10."
+}

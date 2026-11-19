@@ -14,4 +14,3 @@ dropout: 0.1
 seed: 42
 segment: false
 extra: du_lieu_them.csv
-save_weights: false

@@ -1,0 +1,16 @@
+name: visobert_la_e15_aug
+backbone: uitnlp/visobert
+head: label_attention
+max_len: 320  # tokenizer ViSoBERT ~1,85 token/từ (PhoBERT 1,2): 256 cắt 2,7% review
+batch_size: 16
+grad_accum: 1
+epochs: 15  # lần chạy 9/11 (mean, 5 epoch) vẫn đang tăng ở epoch 5
+patience: 3
+lr_encoder: 3.0e-5
+lr_head: 1.0e-3
+warmup: 0.1
+weight_decay: 0.01
+dropout: 0.1
+seed: 42
+segment: false
+extra: du_lieu_them.csv

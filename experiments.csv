@@ -25,10 +25,73 @@ phobert_aq_e5_aug,"vinai/phobert-base-v2, mean",0.8993,0.8937,0.9049,0.9361,0.86
 xlmr_large_la_e15_aug,"FacebookAI/xlm-roberta-large, label_attention",0.912,0.9063,0.9173,0.9469,0.8772,vi_tri_che=0.821;tien_nghi_che=0.838;gia_tri_che=0.843;tien_nghi_khen=0.848,10243,"ngưỡng 0,5"
 phobert_la_e10_aug12,"vinai/phobert-base-v2, label_attention",0.9041,0.8986,0.9095,0.9408,0.8674,vi_tri_che=0.811;gia_tri_che=0.828;tien_nghi_khen=0.837;tien_nghi_che=0.843,2080,"ngưỡng 0,5"
 mdeberta_la_e10_aug,"microsoft/mdeberta-v3-base, label_attention",0.8892,0.8832,0.8952,0.9322,0.8463,vi_tri_che=0.782;gia_tri_che=0.795;tien_nghi_che=0.806;tien_nghi_khen=0.827,4029,"ngưỡng 0,5"
-ens_09,"ens_06 + bản toàn bộ dữ liệu (test 50/50)",0.9187,,,,,,,"nested CV (ngưỡng từ OOF 5 fold); submissions/05_ens6_full"
+ens_09,ens_06 + bản toàn bộ dữ liệu (test 50/50),0.9187,,,,,,,nested CV (ngưỡng từ OOF 5 fold); submissions/05_ens6_full
 phobert_la_e10_aug12_fgm,configs/phobert_la_e10_aug12_fgm.yaml,0.9052,,,,,,,FGM eps1; nested; P>aug12 0.85
 phobert_la_e10_aug12_kd03,configs/phobert_la_e10_aug12_kd03.yaml,0.9027,,,,,,,distill alpha0.3 teacher pairs; loại
 phobert_la_e10_aug12_kd05,configs/phobert_la_e10_aug12_kd05.yaml,0.9013,,,,,,,distill alpha0.5; loại
 xlmr_large_la_e15_aug12,configs/xlmr_large_la_e15_aug12.yaml,0.9113,,,,,,,aug v12; ens06+này 0.9202 P0.94; chưa có weights
 e5_large_la_e15_aug,configs/e5_large_la_e15_aug.yaml,0.9042,,,,,,,multilingual-e5-large; loại
 bge_m3_la_e15_aug,configs/bge_m3_la_e15_aug.yaml,0.9009,,,,,,,BAAI/bge-m3; đơn yếu; ens06+bge+xaug12 0.9212 P0.99; chưa có weights
+phobert_la_e10_aug12_synth,configs/phobert_la_e10_aug12_synth.yaml,0.9067,,,,,,,+456 câu tổng hợp; seed42 P0.97
+phobert_la_e10_aug12_synth_s7,configs/phobert_la_e10_aug12_synth_s7.yaml,0.9036,,,,,,,tổng hợp seed7; bản gốc s7 0.9039
+phobert_la_e10_aug12_s7,configs/phobert_la_e10_aug12_s7.yaml,0.9039,,,,,,,bản gốc seed 7
+ens_aspect_w_caruana,scratchpad aspect_w.py,0.9212,,,,,,,trọng số theo khía cạnh co 0.5 nested; = trộn đều (P 0.45); giữ trộn đều
+bge_m3_la_e15_aug_v2,configs/bge_m3_la_e15_aug.yaml,0.8992,,,,,,,chạy lại có weights (acc3)
+xlmr_large_la_e15_aug_s13,configs/xlmr_large_la_e15_aug_s13.yaml,0.9105,,,,,,,seed 13 có weights; làm ens giảm
+xlmr_large_la_e15_aug12_v2,configs/xlmr_large_la_e15_aug12.yaml,0.9128,,,,,,,chạy lại có weights (train14)
+cafebert_la_e15_aug,configs/cafebert_la_e15_aug.yaml,0.9076,,,,,,,uitnlp/CafeBERT; làm ens giảm (0.9183 vs 0.9201); loại
+xlmr_large_la_e15_aug_seg,configs/xlmr_large_la_e15_aug_seg.yaml,0.9080,,,,,,,XLM-R trên text tách từ; ens +0.0005 P0.76
+phobert_aq2_e5_aug,configs/phobert_aq2_e5_aug.yaml,0.8955,,,,,,,câu hỏi v2 có ranh giới; kém v1; loại
+xlmr_large_la_e15_aug_synth,configs/xlmr_large_la_e15_aug_synth.yaml,0.9116,,,,,,,+456 câu tổng hợp trên XLM-R; = không synth; ens giảm
+xlmr_large_aq2_e5_aug,configs/xlmr_large_aq2_e5_aug.yaml,0.9062,,,,,,,"XLM-R aq câu hỏi v2; ens 8 model +này 0.9210 P0.91; giữ, chạy lại có weights"
+xlmr_large_la_e15_aug_synthABD,configs/xlmr_large_la_e15_aug_synthABD.yaml,0.9144,,,,,,,+333 câu tổng hợp A/B/D; model đơn tốt nhất; ens không tăng
+xlmr_large_tapt_la_e15_aug,configs/xlmr_large_tapt_la_e15_aug.yaml,0.9121,0.9077,0.918,0.944,0.882,vi_tri_che=0.832;tien_nghi_khen=0.840;tien_nghi_che=0.847;gia_tri_che=0.854,9291,"nested; TAPT 4 epoch MLM 1,72→1,39 (70 phút); không hơn XLM-R aug (P 0,62), ens +tapt 0,9206 P 0,79 → loại"
+xlmr_large_aq2_e5_aug_w,configs/xlmr_large_aq2_e5_aug_w.yaml,0.9080,0.9044,0.9151,,,,27792,"nested; chạy lại aq2 có weights (0,5: 0,9098); ens base8 +aq2w 0,9206 P 0,72"
+xlmr_large_la_e15_aug_synthABD_w,configs/xlmr_large_la_e15_aug_synthABD_w.yaml,0.9150,0.9100,0.9203,,,,10680,"ngưỡng 0,5; chạy lại synthABD có weights; ens thay aug 0,9207 P 0,76, +aq2w 0,9210 P 0,83"
+phobert_la_e10_aug_abd_w,configs/phobert_la_e10_aug_abd_w.yaml,0.9015,0.8968,0.9082,,,,1758,"nested; G1 PhoBERT + A/B/D: đơn +0,0012 (P 0,73); thay PhoBERT LA trong ens_10: 0,9206 (P 0,13) → G1 thua, dừng G2"
+visobert_la_e15_aug,configs/visobert_la_e15_aug.yaml,0.8275,0.8205,0.8347,,,,1902,"ngưỡng 0,5; chạy lại ViSoBERT công bằng (LA, aug, e15, lr 3e-5, max_len 320): train loss xuống 0,02 nhưng F1 kẹt 0,81–0,84 (PhoBERT 0,90); ens bản 05 +visobert 0,9174 (P 0,11) → loại hẳn"
+xlmr_xl_lora_la_e8_abd,"facebook/xlm-roberta-xl LoRA r16, label_attention",,,,,,,5918,"pilot fold 0-1 (acc4 train8); F1 0,5: 0,9147/0,9195 (TB 0,9171 vs large 0,9179); ens_10+XL +0,0016 (P 0,90) trên fold 0-1 < mốc 0,004; ~6 phút/epoch/fold T4, VRAM 10,1 GB → dừng XL"
+phobert_la_e10_aug_cat,"vinai/phobert-base-v2, label_attention",0.9074,0.902,0.9129,0.9423,0.8725,vi_tri_che=0.825;gia_tri_che=0.832;tien_nghi_khen=0.839;tien_nghi_che=0.855,1625,"ngưỡng 0,5"
+phobert_la_e10_aug_cat15,"vinai/phobert-base-v2, label_attention",0.9061,0.9007,0.9116,0.9421,0.8702,gia_tri_che=0.818;vi_tri_che=0.835;tien_nghi_che=0.840;tien_nghi_khen=0.844,1597,"ngưỡng 0,5"
+phobert_la_e10_aug_span,"vinai/phobert-base-v2, label_attention",0.9016,0.8964,0.9071,0.938,0.8653,vi_tri_che=0.815;gia_tri_che=0.823;tien_nghi_che=0.832;tien_nghi_khen=0.836,1740,"ngưỡng 0,5"
+phobert_la_e10_aug_teen_eval,"vinai/phobert-base-v2, label_attention, teencode",0.8998,,,,,,,"nested; teencode (assets/teencode.json) vs gốc 0,8995 (P 0,53), chạy lại y hệt 0,9012; ens 05 0,9187 = gốc (P 0,52); ens_10 0,9200 vs 0,9216 (rerun 0,9197) → không giúp"
+xlmr_large_la_e15_aug_teen_eval,"FacebookAI/xlm-roberta-large, label_attention, teencode",0.9099,,,,,,9798,"nested; vs gốc 0,9101 (P 0,44); ens 05 thay 0,9179 (P 0,24), thay cả PhoBERT 0,9184, thêm 0,9185; ens_10 thêm 0,9199, thay synthABD_w 0,9205 → teencode không giúp, loại"
+phobert_la_e10_aug_r5,"vinai/phobert-base-v2, label_attention",0.8957,0.8904,0.9013,0.9368,0.8546,vi_tri_che=0.801;tien_nghi_che=0.812;gia_tri_che=0.813;tien_nghi_khen=0.838,1347,"ngưỡng 0,5"
+phobert_la_e10_aug_r2,"vinai/phobert-base-v2, label_attention",0.8977,0.8921,0.9034,0.9372,0.8583,gia_tri_che=0.803;vi_tri_che=0.809;tien_nghi_che=0.820;tien_nghi_khen=0.836,1359,"ngưỡng 0,5"
+phobert_la_e10_aug_r5pw,"vinai/phobert-base-v2, label_attention",0.895,0.8892,0.901,0.9365,0.8536,vi_tri_che=0.797;tien_nghi_che=0.816;gia_tri_che=0.821;tien_nghi_khen=0.833,1354,"ngưỡng 0,5"
+phobert_la_e10_aug_r3,"vinai/phobert-base-v2, label_attention",0.8989,0.8934,0.9046,0.9377,0.8602,gia_tri_che=0.789;vi_tri_che=0.820;tien_nghi_che=0.829;tien_nghi_khen=0.830,1638,"ngưỡng 0,5"
+phobert_la_e10_aug_r5_eval,"vinai/phobert-base-v2, label_attention",0.8952,,,,,,,"nested; R5 = norm_v2 + es_metric auc. HỒI QUY: vs nền phobert_la_e10_aug 0,9003 → −0,0051 (P 0,002). Nguyên nhân: es AUC chọn epoch quá sớm (fold3 ep5 vs nền ep10, fold4 ep3 vs ep9) vì AUC phẳng trước khi F1 nhãn hiếm còn tăng → BỎ es_metric auc. norm_v2 chưa tách (xem r5b)"
+phobert_la_e10_aug_r2_eval,"vinai/phobert-base-v2, label_attention",0.8971,,,,,,,"nested; cond_nhac (mask loss khen/chê theo nhac, suy luận p=p_nhac*p_cond). vs mốc cùng điều kiện r5 +0,0019 (P 0,82) → trượt cổng đơn; ens_10 thêm 0,9207 (P 0,18) → trượt. Chạy lại không es_auc: r2b"
+phobert_la_e10_aug_r3_eval,"vinai/phobert-base-v2, label_attention",0.8991,,,,,,,"nested; multiclass5 softmax 5 lớp/khía cạnh {không,trung tính,khen,chê,cả hai}. vs mốc r5 +0,0039 (P 0,977) → QUA cổng đơn; nhưng ens_10 thêm 0,9192 (P 0,00), thay PhoBERT 0,9195 (P 0,02) → trượt cổng ensemble. Chạy lại không es_auc: r3b"
+phobert_la_e10_aug_r5pw_eval,"vinai/phobert-base-v2, label_attention",0.8941,,,,,,,"nested; pos_weight: none (bỏ sqrt(neg/pos)). vs mốc r5 −0,0011 (P 0,28), vs nền −0,0062 → LOẠI, pos_weight vẫn cần dù đã có ngưỡng riêng"
+phobert_la_e10_aug_r3b,"vinai/phobert-base-v2, label_attention",0.9008,0.8957,0.9063,0.9389,0.8627,gia_tri_che=0.814;vi_tri_che=0.823;tien_nghi_che=0.826;tien_nghi_khen=0.840,1583,"ngưỡng 0,5"
+phobert_la_e10_aug_r5b,"vinai/phobert-base-v2, label_attention",0.9038,0.8983,0.9093,0.9409,0.8667,tien_nghi_che=0.819;gia_tri_che=0.830;vi_tri_che=0.832;tien_nghi_khen=0.845,1620,"ngưỡng 0,5"
+phobert_la_e10_aug_r2b,"vinai/phobert-base-v2, label_attention",0.9013,0.8961,0.9067,0.939,0.8636,gia_tri_che=0.809;vi_tri_che=0.818;tien_nghi_che=0.828;tien_nghi_khen=0.837,1515,"ngưỡng 0,5"
+phobert_la_e10_aug_r5b_eval,"vinai/phobert-base-v2, label_attention",0.9019,,,,,,,"nested; CHỈ norm_v2 (gộp lặp bỏ chữ số + chuẩn dấu cũ/mới), early stop F1 như nền. vs nền 0,9003: +0,0016 (P 0,81) → dưới cổng +0,003 nhưng KHÔNG hại; so với _r5 (cùng norm_v2 + es_auc) 0,8952 → xác nhận es_auc là thủ phạm −0,0067. ens_10: thay 0,9206, thêm 0,9206 (P 0,11) → trượt. GIỮ norm_v2 vì sửa bug thật, dùng làm mốc cho _r1"
+phobert_la_e10_aug_r2b_eval,"vinai/phobert-base-v2, label_attention",0.8994,,,,,,,"nested; cond_nhac + norm_v2, es F1. vs nền −0,0009 (P 0,33); vs mốc cùng điều kiện r5b −0,0025; ens_10 thêm 0,9204 (P 0,10) → **R2 LOẠI**, mask loss theo nhac không giúp"
+phobert_la_e10_aug_r3b_eval,"vinai/phobert-base-v2, label_attention",0.8990,,,,,,,"nested; multiclass5 + norm_v2, es F1. vs nền −0,0013 (P 0,25); vs mốc r5b −0,0029; ens_10 thêm 0,9201 (P 0,03) → **R3 LOẠI**. Lưu ý: đợt trước _r3 'qua cổng' (+0,0039 vs _r5) là ẢO — chỉ vì mốc _r5 bị es_auc làm yếu bất thường; so công bằng thì softmax 5 lớp KÉM sigmoid"
+phobert_la_e10_aug_r1,"vinai/phobert-base-v2, label_attention",0.904,0.8988,0.9095,0.9369,0.8711,vi_tri_che=0.833;tien_nghi_khen=0.836;tien_nghi_che=0.839;gia_tri_che=0.840,1542,"ngưỡng 0,5"
+xlmr_large_la_e15_aug_synthABD_w_r1,"FacebookAI/xlm-roberta-large, label_attention",0.9116,0.9064,0.9166,0.9425,0.8807,tien_nghi_che=0.832;vi_tri_che=0.835;tien_nghi_khen=0.841;gia_tri_che=0.858,8287,"ngưỡng 0,5"
+phobert_la_e10_aug_r1_eval,R1 relabel,0.9019,,,,,,,"nested; R1 nhãn sửa tay (193 ô đổi thật/178 review; 212 ô trong file → 300 ô gồm câu viết lại) + norm_v2. vs mốc _r5b 0,9019: +0,0000 (P 0,46) → TRƯỢT. Chấm trên nhãn gốc"
+xlmr_large_la_e15_aug_synthABD_w_r1_eval,R1 relabel,0.9099,,,,,,,"nested; R1 + norm_v2 trên thành viên mạnh nhất ens_10. vs bản gốc 0,9148: −0,0049 (P 0,006); ens_10 thay 0,9195 (P 0,01), thêm 0,9210 (P 0,25), thay cả PhoBERT 0,9187 → TRƯỢT. Lưu ý gộp 2 thay đổi (relabel + norm_v2) nên chưa tách được phần giảm. Chẩn đoán: ở 193 ô sửa, model train nhãn GỐC đã đoán đúng theo nhãn sửa 95–100% (OOF) → lọc ô theo 'model cãi nhãn' chỉ chọn ra ô model vốn đã biết, sửa chúng không thêm thông tin mới"
+xlmr_large_la_e15_aug_synthABD_w_320,configs/xlmr_large_la_e15_aug_synthABD_w_320.yaml,0.9124,,,,,,9798,"nested; max_len 320 seed 42: KÉM bản 256 (0,9150) −0,0026 → 320 không giúp, giả thuyết cắt cụt không trả tiền"
+xlmr_large_la_e15_aug_320,configs/xlmr_large_la_e15_aug_320.yaml,0.9086,,,,,,9600,"nested; max_len 320 seed 42 vs 256 ~0,9101 → kém nhẹ"
+xlmr_large_la_e15_aug_synthABD_w_s13_320,configs/xlmr_large_la_e15_aug_synthABD_w_s13_320.yaml,0.9104,,,,,,9700,"nested; seed 13 + 320; ens: mọi tổ hợp thêm run 320 vào ens_10 đều ≤ base 0,9216 (P ≤ 0,42)"
+ens_13,runs/ens_13/config.json,0.9214,,,,,,,"= ens_10 + aug12_v2 + synthABD_w_320 (8 model); bản nộp 13_ens8_aug12v2_320"
+ens_14,runs/ens_14/config.json,0.9213,,,,,,,"= ens_10 + 3 run 320 (9 model); bản nộp 14_ens9_tripple320"
+xlmr_large_la_e15_aug_synthABD_w_s7_320,configs/xlmr_large_la_e15_aug_synthABD_w_s7_320.yaml,0.9139,,,,,,,"nested; chạy lại (train22, 1 run/kernel); đơn tốt nhất trong 6 run 320; ens_10 +này 0,9221 (P 0,75)"
+xlmr_large_la_e15_aug_s21_320,configs/xlmr_large_la_e15_aug_s21_320.yaml,0.9098,,,,,,,"nested; chạy lại (train11)"
+xlmr_large_la_e15_aug12_320,configs/xlmr_large_la_e15_aug12_320.yaml,0.9092,,,,,,,"nested; chạy lại (train13)"
+ens_15,runs/ens_15/config.json,0.9230,,,,,,,"= ens_10 + 3 seed synthABD_w_320 (42/7/13) + aug12_v2 (10 model); P(> ens_10) 0,92; CV CAO NHẤT TỪ TRƯỚC; chọn trong 8 tổ hợp → có thiên lệch chọn nhẹ"
+ens_16,runs/ens_16/config.json,0.9225,,,,,,,"= ens_10 + synthABD_w_s7_320 + synthABD_w_320 (8 model); P 0,83"
+phobert_la_e10_clause,"R4 mệnh đề trơn (src/clause.py), max_len 128",0.8560,,,,,,4572,"nested; ngưỡng 0,5: 0,8418. Đơn yếu (PhoBERT thường 0,9003); tương quan OOF với phobert_la_e10_aug 0,859 (đa dạng nhất từ trước). ens_10 +này 0,9203 (P 0,08); ens_15 +này 0,9237 (P 0,87) → dưới cổng"
+phobert_la_e10_clause_ctx,"R4 cặp mệnh đề + review, max_len 256",0.8735,,,,,,6468,"nested; ngưỡng 0,5: 0,8614. ens_10 +này 0,9204 (P 0,11); ens_15 +này 0,9219 (P 0,08); cả 2 R4: giảm → LOẠI"
+ens_17,runs/ens_17/config.json,0.9237,,,,,,,"= ens_15 + phobert_la_e10_clause (11 model); P(> ens_15) 0,87 < cổng 0,9; chọn 1 trong 6 tổ hợp; bản nộp 18_ens11_clause (chưa nộp)"
+phobert_la_e10_clause_s7,"R4 mệnh đề trơn seed 7",0.8663,,,,,,4908,"nested; ngưỡng 0,5: 0,8506"
+phobert_la_e10_clause_s13,"R4 mệnh đề trơn seed 13",0.8582,,,,,,4320,"nested; ngưỡng 0,5: 0,8425. ens_17 + 2 seed PhoBERT mệnh đề: 0,9209 (P 0,00) → R4 nặng hơn trong trộn đều làm giảm, đúng như thử trọng số ×2/×3"
+xlmr_large_la_e10_clause_s7,"R4 mệnh đề trơn XLM-R large, max_len 128",0.8897,,,,,,20976,"nested; ngưỡng 0,5: 0,8888 (mạnh hơn PhoBERT mệnh đề +0,03) nhưng tương quan với synthABD_w 0,907 (PhoBERT mệnh đề 0,860). ens_17 +này 0,9232 (P 0,23), thay PhoBERT mệnh đề 0,9227 (P 0,06), +cả 3 R4 0,9216 → không vào. Bản seed 42 (acc3) lỗi: dataset acc3 thiếu du_lieu_them_bang_chung.csv"
+phobert_la_e10_sent,"R4 cắt theo CÂU (clause_split: sentence), max_len 192",0.8556,,,,,,,"nested; 2,74 câu/review. Tương quan với XLM-R synthABD_w 0,887 (mệnh đề 0,860). ens_17 +này 0,9216 (P 0,01), thay PhoBERT mệnh đề 0,9223 → LOẠI"
+phobert_la_e10_sent_s7,"R4 cắt theo câu seed 7",0.8571,,,,,,,"nested; ens_17 +này 0,9228 (P 0,08); +cả 2 seed 0,9196"
+xlmr_large_la_e10_clause,"R4 mệnh đề XLM-R large seed 42 (chạy lại acc3)",0.8903,,,,,,20910,"nested; trung bình với seed 7 (xlmr_large_la_e10_clause_avg2) 0,8932. ens_17 +s42 0,9224, +avg2 0,9232 (P 0,23), thay PhoBERT mệnh đề bằng avg2 0,9236 (P 0,37) → không hơn"
+phobert_la_e10_clause_syn,"R4 PhoBERT mệnh đề + 789 câu tổng hợp (clause_extra)",0.8605,,,,,,5004,"nested; ngưỡng 0,5: 0,8441. Tương quan với R4 PhoBERT gốc 0,966 (gần trùng). Thay R4 PhoBERT trong bản 21: OOF 0,9221 (base 0,9232) → bản nộp 27_ens12_syn_che07"
+visobert_la_e10_clause,"R4 ViSoBERT mệnh đề, max_len 160",0.8450,,,,,,3888,"nested; ngưỡng 0,5: 0,8474. Tương quan 0,860 với cả XLM-R synthABD_w và R4 PhoBERT (đa dạng như R4 PhoBERT ban đầu). Thêm vào bản 21: OOF 0,9223 → bản nộp 26_ens13_viso_che07"

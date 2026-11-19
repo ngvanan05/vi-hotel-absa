@@ -123,3 +123,64 @@ Distillation, e5, FGM: loại hoặc không giúp ensemble. Hướng còn hiệu
 - Laptop dừng theo yêu cầu user, chuyển hết sang Kaggle (quota acc1 còn 5h13 lúc 07:51).
 - train14 (acc1, đẩy ~07:58): GPU0 xlmr_large_la_e15_aug12 có lưu weights; GPU1 xlmr_large_la_e15_aug12_full (9 epoch) → bge_m3_la_e15_aug_full (12 epoch). Để dùng ens +bge+xaug12 (nested 0,9212).
 - train15 (acc1, đẩy ~08:15): GPU0 phobert_la_e10_aug12_synth; GPU1 phobert_la_e10_aug12_synth_s7 → phobert_la_e10_aug12_s7. So synth với không synth trên 2 seed.
+- Tài khoản Kaggle 3 `huynhtun812` (Huỳnh Bá Thức, thành viên nhóm; `scripts/kaggle3`, token ở `~/.kaggle/access_token_3`): có internet. Tạo dataset private data + code (403 khi không đăng nhập). Đẩy ~09:10:
+  - acc3 train1: GPU0 bge_m3_la_e15_aug có lưu weights; GPU1 xlmr_large_la_e15_aug_s13_full (11 epoch).
+  - acc3 train2: xlmr_large_la_e15_aug_s13 (5 fold, lưu weights).
+
+### Kết quả train15: dữ liệu tổng hợp (456 câu) với PhoBERT aug12
+| Seed | Không tổng hợp | Có tổng hợp | P(có > không) |
+|---|---|---|---|
+| 42 | 0,9033 | 0,9067 | 0,97 |
+| 7 | 0,9039 | 0,9036 | 0,40 |
+Trung bình 2 seed: +0,0016. Theo nhãn (trung bình 2 seed): vi_tri_che +0,010, sach_se_che +0,007, tien_nghi_khen +0,006, nhan_vien_che +0,005; **tien_nghi_che −0,008**; gia_tri_che +0,000.
+Kết luận: tích cực nhẹ nhưng không ổn định giữa 2 seed → **chưa giữ** theo quy tắc. Có thể thử lại sau khi xem nhãn tien_nghi_che của bộ C (nghi do quy ước hồ bơi/thiết bị khác cách gán của train).
+
+### Đề xuất từ Fable 5 → đợt 3 (chuẩn bị 11/11 ~09:50)
+Nhận định chấp nhận: nhiễu chủ yếu là quy ước gán của người chấm ở ca ranh giới → học "hàm gán nhãn", không kéo model khỏi nhãn (khớp việc distillation âm). Đòn bẩy: đa dạng ensemble rẻ, đưa quy ước vào input, TAPT.
+Code mới (đã chạy thử trên laptop bằng model nhỏ):
+- `query_style: v2` (`src/train.py` QUERIES_V2): câu hỏi aq có ranh giới giữa khía cạnh (từ `docs/quy_uoc_nhan.md`), tối đa 46 token. v1 giữ nguyên để run cũ tái lập.
+- `src/tapt.py` + backbone `tapt:<tên>`: MLM tiếp trên text train + câu viết lại (không text test, không nhãn), chỉ tính logit ở vị trí che. Checkpoint ở runs/<tên>/model.
+Configs (tài khoản Thức, tự đẩy khi train1/train2 xong):
+- train3: cafebert_la_e15_aug (uitnlp/CafeBERT, có weights) | xlmr_large_la_e15_aug_seg (XLM-R trên text đã tách từ, thăm dò)
+- train4: xlmr_large_aq2_e5_aug (XLM-R aq + câu hỏi v2, thăm dò, ~7 giờ) | xlmr_large_tapt_la_e15_aug (TAPT 4 epoch rồi fine-tune, thăm dò)
+Không làm: loss chống nhiễu (GCE, co-teaching), sửa nhãn train. Q4 ngưỡng: giữ nested; có thể thử làm mượt ngưỡng bằng trung vị bootstrap cho nhãn ít mẫu (rẻ, làm trên laptop).
+- Làm mượt ngưỡng bằng trung vị 100 bootstrap (nested): ens6 0,9185 vs 0,9187; ens6+bge+xaug12 0,9214 vs 0,9212 → không khác, giữ cách cũ.
+- Tài khoản 4 `anhxuntrn` (Anh Xuân, `scripts/kaggle4`, token `~/.kaggle/access_token_4`): có internet, dataset private. 10:05 11/11 đẩy train3 (CafeBERT | XLM-R tách từ) và train4 (XLM-R aq v2 | TAPT) lên đây thay vì chờ tài khoản Thức.
+- 11/11 ~10h15: user quyết không dùng pseudo-label (không hỏi thầy). Đã xóa trên kgvanan: dataset absa-kpw218-data, absa-kpw218-code, notebook absa-kpw218-train12 (kiểm tra lại: không còn dataset/notebook).
+- Trọng số ensemble theo khía cạnh (Fable 5 đề xuất kiểm tra): 8 model, mỗi khía cạnh chọn tham lam kiểu Caruana (15 bước, 5 bag 80%) trên 4 fold, co 50% về đều, ngưỡng tối ưu lại trên 4 fold, áp vào fold còn lại. Nested 0,9212 = trộn đều 0,9212; P(trọng số > đều) 0,45; hiệu CI95 [−0,0016; +0,0014]. Trọng số dao động giữa các fold (std ~0,04 trên mức 0,125) → tín hiệu "model nào hợp khía cạnh nào" chủ yếu là nhiễu. Kết luận: giữ trộn đều. Dòng này dùng cho báo cáo phần so sánh phương pháp.
+- 11h 11/11 train14 xong. xlmr_large_la_e15_aug12 chạy lại (lưu ở runs/xlmr_large_la_e15_aug12_v2): OOF khác bản cũ (GPU không xác định từng bit), nested 0,9128 vs 0,9113. Ensemble: ens6+bge+v2 0,9203 (P 0,95) | ens6+bge+cũ 0,9212 | ens6+bge+cả hai 0,9211. Bài học: chênh ensemble ±0,001 là nhiễu; mốc nộp 0,9225 vẫn hợp lý.
+- 12h30 11/11: acc3 train1/2 xong. bge_m3 chạy lại (runs/bge_m3_la_e15_aug_v2) 0,8992; xlmr_large_la_e15_aug_s13 0,9105. Ensemble có weights tốt nhất: 6 cũ + bge v2 + XLM-R aug12 v2 = 0,9201 (P 0,87 so với 0,9187). Thêm s13 làm giảm (0,9195). Ensemble bão hòa ~0,920.
+- 12h55 11/11: acc3 train5 = [cafebert_la_e15_aug_full → xlmr_large_la_e15_aug_synth] | [phobert_aq2_e5_aug]. Tận dụng tài khoản Thức đang rảnh.
+- 13h50 11/11 acc4 train3 xong. cafebert_la_e15_aug nested 0,9076 (best epoch 8–11), xlmr_large_la_e15_aug_seg 0,9080. Ensemble (base 8 model có weights = 0,9201): +CafeBERT 0,9183 (P 0,02) — làm giảm; +tách từ 0,9206 (P 0,76); +cả hai 0,9207. CafeBERT loại; cafebert full trong train5 thành thừa (~1 giờ quota). Thêm `scripts/ens_eval.py` (so tập ensemble nested + bootstrap).
+- 14h–15h 11/11 (Fable 5.1) chẩn đoán sâu trên OOF ensemble 8 model: FP nhãn yếu 56–89% là "khía cạnh không được nhắc"; tien_nghi ↔ phong lẫn nhau; quy ước thật ở tien_nghi là xác suất (thiết bị trong phòng → tien_nghi 28–41%, "tiện nghi" → tien_nghi 54%/phong 75%); 31% ô sai là cả 8 model cùng sai; cắt 256 token không đáng kể (0,8%); cổng nhac và kNN không giúp (P ≤ 0,3); test chỉ 0,3% gần trùng train. Ghi vào PLAN mục 0. Tạo `du_lieu_them_tonghop_abd.csv` (bỏ bộ C) + config `xlmr_large_la_e15_aug_synthABD`.
+- 17h10 11/11 acc3 train5 xong: phobert_aq2_e5_aug 0,8955 (v1 0,8976, P 0,13); xlmr_large_la_e15_aug_synth 0,9116 (= không synth). Ensemble: +aq2 0,9188, +synth 0,9189, +aq2+synth+seg 0,9201 (= base). Cả hai loại. Còn chờ train4 (TAPT, XLM-R aq v2).
+- 17h20 11/11: đẩy acc3 train6 = xlmr_large_la_e15_aug_synthABD (333 câu tổng hợp A/B/D, bỏ C). Xong ~20h30.
+- 18h50 11/11 acc4 train4 xong. xlmr_large_aq2_e5_aug (XLM-R aq câu hỏi v2) đơn 0,9062 nhưng ensemble 8 model +aq2 = **0,9210 (P 0,91)** → giữ. TAPT hết VRAM T4 ở backward MLM (XLM-R large + Adam đầy đủ ~13,7 GB) → sửa src/tapt.py: đóng băng embedding từ (lm_head dùng chung), gradient checkpointing, AdamW chỉ trên tham số train. Laptop không thử được (hết RAM 6 GB khi nạp XLM-R base); đã chạy thử đúng trên model nhỏ.
+- 19h05: đẩy acc4 train5 = TAPT bản sửa (~23h); acc3 train7 = xlmr_large_aq2_e5_aug_w (5 fold có weights) | xlmr_large_aq2_e5_aug_w_full (~03h 12/11).
+- 21h 11/11: đo phương án lưu weights trên 6 model bản 05 (36 file, laptop): fp16 cho 5 fold + full = 0 ô lệch (29 GB thay vì 59 GB); chỉ full fp16 = 32 ô lệch (4,7 GB); 2 fold + full fp16 = 25 ô (15 GB). Ghi vào PLAN mục Dung lượng weights.
+- 20h 11/11 acc3 train6 xong: xlmr_large_la_e15_aug_synthABD đơn 0,9144 (tốt nhất mọi model đơn; P 0,92 so với XLM-R aug; vi_tri_che +0,022) nhưng ensemble: thêm 0,9201 (P 0,51), thay XLM-R aug 0,9211 (P 0,89), thay + aq2 0,9201. Ensemble bão hòa 0,920–0,921 dù model đơn tốt lên.
+- 22h05 11/11: soạn acc3 train8 (synthABD có weights + full 10 epoch), chưa đẩy, chờ user duyệt. Chạy ngầm `/mnt/dual/vi-hotel-absa/overnight_1112.sh` (log `overnight_1112.log`): chờ train5/train7(/train8) → tải OOF → compare + ens_eval tự động.
+- 22h10: user duyệt, đẩy acc3 train8 (cập nhật dataset code trước). Trạng thái QUEUED lúc đẩy.
+- 23h00: acc4 train5 TAPT xong. Đơn nested 0,9121 (XLM-R aug 0,9116, P 0,62). Ens base 0,9201: +tapt 0,9206 (P 0,79), thay aug 0,9197, +aq2 0,9210 (P 0,91), +aq2+tapt 0,9204, abd+aq2+tapt 0,9198 → loại TAPT. Script đêm đang chờ train7/train8.
+- 07h50 12/11: máy tắt lúc ~23h36 nên script đêm dừng; chạy lại morning_1112.sh. train7 aq2w nested 0,9080 (7,7 giờ GPU); train8 synthABD_w 0,9150. Ens tốt nhất abdw+aq2w 0,9210 (P 0,83) < mốc 0,9225 → giữ bản 05.
+- ~10h 12/11: user duyệt. Đẩy acc4 train6 (PhoBERT LA + A/B/D có weights + full; cập nhật dataset data thêm tonghop_abd + code). Tạo ens_10 + submissions/06_ens6_abd_aq2w (nested 0,9216, khác 05 70 ô, hợp lệ). Tải weights synthABD_w/aq2w về fp16 (fetch_06.sh) — mạng Kaggle ~0,5 MB/s, ước 12–14 giờ.
+- 08h50 12/11: máy khởi động lại → chạy lại fetch_06.sh (tốc độ giờ ~2 MB/s). acc4 train6 G1 PhoBERT+ABD: đơn 0,9015 (P 0,73 vs 0,9003); thay trong ens_10 → 0,9206 (P 0,13) → thua, dừng G2/GPU.
+- 10h40 12/11: fetch_06 xong 10h02; verify ensemble bản 06 bằng fp16 laptop: 0/10.248 ô lệch (từng run: synthABD_w 3 ô, aq2w 1 ô, full 0). Cắt từ vựng: XLM-R 2,24 GB → 0,57 GB, PhoBERT → 0,17 GB, dự đoán giống hệt từng bit (3 file). Bản 06 sẵn sàng, chờ user nộp.
+- 10h36 12/11: user nộp lần 4 = bản 06 → public 0,9208 (05: 0,9210). Bản 05 vẫn đại diện. Dừng GPU, chuyển sang tái lập bản 05.
+- 12/11 chiều: tạo submissions/07_ens4_greedy (ens_11, 4 model tham lam, CV 0,9218, khác 05 63 ô); weights aug12_v2 lấy từ k14out (OOF trùng v2), đổi fp16; verify ensemble 0 ô lệch. Ổ /mnt/dual còn ~1,9 GB.
+- 14h28 12/11: user nộp lần 5 = bản 07 → public 0,9180. Giữ bản 05 (0,9210). Dừng nộp thử.
+- 15h 12/11: user duyệt, xóa weights (chỉ thư mục weights/, giữ oof/test_probs/config/log): xlmr_large_la_e15, phobert_la_e10, phobert_aq_e5 (bản 02/04), k12out fgm/kd03/kd05, k14out bge_m3 full, k14out aug12 fp32 (đã có fp16). Ổ /mnt/dual còn 38 GB.
+- 16h 12/11: kiểm đề xuất Fable bản 3: thang full OK, 52 ô sát ngưỡng ±0,01; sub08 (ens_10 + chê×0,7) giảm trên OOF → không nộp. Chốt dừng tối ưu, bản 05 là bản cuối.
+- 12/11 chiều: đóng gói bản 05 (pack_weights → /mnt/dual/vi-hotel-absa/pack05) xong 4/12 run (phobert_la_e10_aug(+full) 0,85+0,17 GB, xlmr_large_mean_e10(+full) 2,87+0,57 GB); user bảo dừng, tối làm tiếp. Viết xong scripts/reproduce.py + submissions/05_ens6_full/ensemble.json, chưa chạy.
+- 23h17 12/11: đóng gói bản 05 xong (/mnt/dual/vi-hotel-absa/pack05, 16 GB, 36 file); reproduce.py từ gói → submission.csv giống hệt từng byte bản 05 (0/10.248 ô). Suy luận 6,5 phút trên RTX 4050. md5: submissions/05_ens6_full/weights_md5.txt.
+- 23h21 12/11: user nộp lần 6 = file tái lập từ pack05 → public 0,9210 (khớp lần 3). Tổng 6 lần nộp.
+- ~23h40 12/11: phân tích ranh giới khía cạnh: ensemble AUC 0,93–0,99 trong nhóm từ khóa ranh giới; thêm đặc trưng từ ngữ không tăng → không còn tín hiệu chưa khai thác.
+- ~0h 13/11: đẩy acc4 train7 = visobert_la_e15_aug (chạy lại ViSoBERT công bằng sau khi tìm tài liệu).
+- 0h25 13/11: ViSoBERT LA aug e15: CV 0,8275, ens 05 +visobert 0,9174 (P 0,11) → loại. Hết hướng.
+
+## Đêm 12→13/11: pilot XLM-R XL + LoRA (acc4 train8)
+
+- 01:59 đẩy `anhxuntrn/absa-kpw218-train8` (user duyệt): `configs/xlmr_xl_lora_la_e8_abd.yaml`, fold 0 (GPU0) + fold 1 (GPU1).
+- 02:01 chạy `/mnt/dual/vi-hotel-absa/overnight_1113.sh` (log `overnight_1113.log`): chờ xong → tải kết quả (không weights) → `scripts/xl_pilot_eval.py`.
+- Đạt khi: trung bình F1 (0,5) fold 0–1 ≥ mốc large 0,918 + 0,005 **và** ens_10 + XL ≥ ens_10 + 0,004 trên fold 0–1. Không đạt → dừng XL.
+- 03:03 xong: KHÔNG ĐẠT (XL 0,9171 vs large 0,9179; ens +0,0016 P 0,90). Dừng XL, không đẩy giai đoạn 2.

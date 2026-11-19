@@ -1,8 +1,11 @@
 """Nạp dữ liệu và tạo fold. Mọi mô hình dùng chung data/folds.csv."""
+from collections import defaultdict
+
+import numpy as np
 import pandas as pd
 from iterstrat.ml_stratifiers import MultilabelStratifiedKFold
 
-from .constants import COLS, FOLDS_CSV, MAIN_LABELS, SEED, TEST_CSV, TRAIN_CSV
+from .constants import COLS, DATA_DIR, FOLDS_CSV, MAIN_LABELS, SEED, TEST_CSV, TRAIN_CSV
 
 
 def load_train():
@@ -34,3 +37,37 @@ def load_folds(df):
 def labels(df):
     """Ma trận nhãn (n, 21) theo đúng thứ tự COLS."""
     return df[COLS].to_numpy(int)
+
+
+def load_relabel(name="nhan_sua.csv"):
+    """R1 (PLAN_R1_R5): các ô nhãn train được user gán lại. File data/nhan_sua.csv: id, cot, y_moi
+    (chỉ dòng có sửa; sinh từ data/nhan_nghi_ngo.csv của scripts/flag_nhan.py). Khai báo trong báo cáo."""
+    df = pd.read_csv(DATA_DIR / name)
+    df = df.dropna(subset=["y_moi"]).copy()
+    df["y_moi"] = df["y_moi"].astype(int)
+    bad = df[~df["cot"].isin(COLS) | ~df["y_moi"].isin([0, 1])]
+    if len(bad):
+        raise SystemExit(f"{name}: {len(bad)} dòng có cột/giá trị không hợp lệ, vd {bad.iloc[0].to_dict()}")
+    dup = df.duplicated(["id", "cot"], keep=False)
+    if dup.any():
+        raise SystemExit(f"{name}: {int(dup.sum())} dòng trùng (id, cot)")
+    return df[["id", "cot", "y_moi"]]
+
+
+def apply_relabel(y, ids, fixes):
+    """Sửa y (n, 21) tại chỗ theo fixes, cho mọi dòng có id khớp (dữ liệu thêm khớp theo source_id,
+    một id gốc có thể ứng nhiều dòng viết lại). Xong áp luật nhac = max(nhac, khen, che). Trả về số ô đã sửa.
+
+    CHỈ dùng cho nhãn huấn luyện: mọi phép đánh giá vẫn chấm trên nhãn gốc (xem train_fold)."""
+    rows = defaultdict(list)
+    for k, i in enumerate(ids):
+        rows[i].append(k)
+    col = {c: j for j, c in enumerate(COLS)}
+    n = 0
+    for _, r in fixes.iterrows():
+        for k in rows.get(r["id"], ()):
+            y[k, col[r["cot"]]] = r["y_moi"]
+            n += 1
+    y3 = y.reshape(len(y), -1, 3)
+    y3[:, :, 0] = np.maximum(y3[:, :, 0], np.maximum(y3[:, :, 1], y3[:, :, 2]))
+    return n

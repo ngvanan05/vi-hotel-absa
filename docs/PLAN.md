@@ -5,41 +5,446 @@ Hạn nộp: khoảng 23:59 ngày 29/11 (bộ đếm trên trang chấm lúc 07:
 
 ## 0. Plan hiện hành: đẩy kết quả (11/11–20/11)
 
+> **Nhật ký kết quả đầy đủ: `docs/KET_QUA.md`** (4 lần nộp + F1 từng khía cạnh public, số mẫu dương suy ra, 58 run, các lần ghép ensemble, kết luận). Sinh lại bảng: `python scripts/ket_qua.py`.
+
 Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 
-### Hiện trạng
+### 18/11 00:55 (Opus 5.5): mở rộng R4 — 3 kernel đang chạy
 
-- Bản đại diện: `submissions/05_ens6_full/` (ens_09). **Public 0,9210**, nested CV 0,9187, tái lập 0 ô lệch.
-- CV khớp public cả 3 lần nộp (lệch dưới 0,003), nên dự đoán private khoảng 0,915–0,92.
-- Ensemble bão hòa quanh 0,918 khi thêm model hoặc seed cùng loại. Dữ liệu viết lại giúp model đơn (+0,005) nhưng ensemble chỉ +0,0014.
-- Nút thắt: (1) nhiễu nhãn (38% lỗi là ca mọi model cùng tự tin sai; review gần trùng chỉ cùng nhãn 91–94%); (2) các model trong ensemble quá giống nhau.
+> Phân tích OOF: thêm R4 vào ens_15 giảm 22 ô sai ở review ≥ 3 khía cạnh (đúng mục tiêu thiết kế), +9 ở review
+> < 3 khía cạnh. Tăng trọng số R4 (×2, ×3) làm CV giảm (0,9225 / 0,9215) → R4 hiện quá yếu; đòn bẩy là làm R4 mạnh hơn.
+> Đẩy 18/11: `andrew1805/train24` (PhoBERT clause seed 7 + 13, ~80 phút) · `huynhtun812/train14`
+> (`xlmr_large_la_e10_clause` seed 42) · `anhxuntrn/train14` (`xlmr_large_la_e10_clause_s7`), XLM-R mỗi kernel
+> 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
+> (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
+
+### 19/11 22:30 (Opus 5.5): R4 với backbone khác + câu tổng hợp — đang train (không dùng LLM)
+
+> Bài học từ public: thứ tăng điểm là model KHÁC kiểu sai mà không quá yếu (R4 PhoBERT tương quan 0,860 → +; thêm R4
+> XLM-R → 0,9335). Mở rộng theo đúng hướng đó, chỉ dùng encoder cỡ nhỏ (không LLM, không vướng luật):
+> - `andrew1805/train26`: `phobert_la_e10_clause_syn` = R4 PhoBERT + 789 câu tổng hợp làm đơn vị nguyên câu (config mới
+>   `clause_extra`, luôn ở phần train; nhắm vi_tri_che, gia_tri_che).
+> - `huynhtun812/train16`: `visobert_la_e10_clause` (ViSoBERT: học trước trên mạng xã hội, quen teencode), max_len 160.
+> - `anhxuntrn/train15`: `mdeberta_la_e10_clause` (kiến trúc DeBERTa, khác họ RoBERTa), max_len 128.
+> Khi về: chấm nested + tương quan, ghép vào bản 21 (chê ×0,7) → dựng file nộp.
+
+### 19/11 16:45 (Opus 5.5): nộp #26–#28 (tăng phần R4) → 0,9322 / 0,9307 / 0,9270. Đại diện vẫn 21 (0,9335)
+
+> Thêm R4 cắt câu (23) 0,9322; R4 PhoBERT trung bình 3 seed (24) 0,9307; cả hai (25) 0,9270. 8/8 bản có R4 ≥ 0,9251
+> → hiệu ứng R4 trên test là thật; nhưng tăng thêm phần R4 không lên nữa (bão hòa ở 1 R4 PhoBERT + 1 R4 XLM-R).
+> Các bản chênh nhau ở 1–3 ô nhãn hiếm (gia_tri_che, tien_nghi_khen) — đã về vùng nhiễu. DỪNG nộp tổ hợp ensemble.
+
+### 19/11 16:40 (Opus 5.5): nộp #23–#25 → `21_ens12_Xavg_che07` PUBLIC 0,9335, BẢN ĐẠI DIỆN MỚI
+
+> #23 `20_ens11_Xavg_che07` 0,9288 · #24 `21_ens12_Xavg_che07` **0,9335** · #25 `22_ens12_sent_che07` 0,9282.
+> Tín hiệu mạnh nhất từ trước: 5 bản có R4 public trung bình **0,9293** (thấp nhất 0,9251); 14 bản không R4 (từ lần 3)
+> trung bình 0,9196, chỉ 1 bản vượt 0,9251. Trên OOF R4 gần như không tăng CV → R4 giúp trên test nhiều hơn OOF cho thấy
+> (OOF chấm trên nhãn train vốn lấy dư chê, test khác phân bố). Hướng tiếp: tăng phần R4 trong ensemble.
+> Dựng 3 bản (chê ×0,7, chưa nộp): `23_ens13_R4x3_che07` (bản 21 + R4 cắt câu 2 seed; CV 0,9216; khác 21: 19 ô),
+> `24_ens12_cl3_Xavg_che07` (R4 PhoBERT mệnh đề trung bình 3 seed thay 1 seed; 0,9226; 26 ô),
+> `25_ens13_cl3_Xavg_sent_che07` (cả hai; 0,9216; 23 ô).
+> Bản 21 cần thêm weights 2 run XLM-R mệnh đề (acc3 train15, acc4 train14) → tổng 6 thành viên chỉ có trên Kaggle.
+
+### 19/11 (Opus 5.5): THẦY CẬP NHẬT LUẬT — đọc trước mọi việc khác
+
+> - Top 3 kết quả cao nhất tính đến **07h00 thứ Sáu 04/12/2026** được miễn thi cuối kỳ phần thực hành (Top1 10đ, Top2 9đ,
+>   Top3 8đ). Điểm Hackathon = 20% TP3. → Mốc đóng băng 20/11 không còn cần thiết; còn ~2 tuần. Chưa rõ xếp theo public hay private.
+> - **Được dùng model mã nguồn mở ≤ 8B (9B) tham số, bắt buộc tự fine-tune.** Suy luận phải chạy được trên GPU T4 16 GB.
+>   → Gỡ quyết định cũ "không fine-tune LLM sinh (Qwen/Llama)". Hướng mới: LoRA 7–9B làm bộ phân loại.
+> - Bắt buộc nộp code train, code suy luận, weights/LoRA (Drive/HF) để kiểm chứng. Thầy nhắc "không dùng thủ thuật" → kết quả
+>   top sẽ bị kiểm tra kỹ; tái lập bản đại diện thành việc bắt buộc.
+> - Cấm API thương mại (GPT, Gemini, Claude…) "dưới mọi hình thức (Zero-shot, Few-shot, Prompting) để dự đoán trên tập test
+>   hoặc gán nhãn thay cho việc tự huấn luyện mô hình". So với đề gốc mục 8 (đọc lại 19/11): đề vẫn cho dùng LLM làm sạch/làm
+>   giàu dữ liệu TRAIN (kèm du_lieu_them.csv + prompt); luật mới nhắm việc dùng API làm bộ dự đoán, không nêu thu hồi quyền đó.
+>   Rủi ro thấp hơn đánh giá ban đầu, nhưng cụm "dưới mọi hình thức" mơ hồ → khai báo rõ các file do Claude tạo
+>   (viết lại, tổng hợp, đoạn bằng chứng, đề xuất sửa nhãn) và nên hỏi thầy xác nhận. Dự phòng không dùng dữ liệu Claude: bản 04.
+
+### 19/11 17:00 (Opus 5.5): phân tích vì sao bản 19 nhảy lên 0,9308 + 3 lượt nộp mới
+
+> Giả lập 3.000 bộ 220 review từ OOF (giảm review có chê xuống ×0,67 cho giống test): độ lệch chuẩn điểm 1 bản 0,0134;
+> chênh giữa 2 bản gần giống nhau chỉ có độ lệch chuẩn 0,002–0,007. Chênh thật trên public: thêm R4 +0,0114 (giả lập kỳ
+> vọng +0,0007, P ≈ 0), chê ×0,7 +0,0057 (kỳ vọng −0,0001, P ≈ 0) → vượt nhiễu. R4/chê ×0,7 đổi số ô trên test ≈ OOF
+> (0,30% vs 0,23%; 0,25% vs 0,29%) nhưng trên public các ô đổi gần như đều đúng, trên OOF chỉ nửa đúng.
+> Giả thuyết "nhãn test sạch hơn train" kiểm bằng CV trên nhãn sửa tay R1 (212 ô): Spearman với public −0,14 (CV gốc −0,16)
+> → không phân biệt được; nhãn sửa chỉ là ô mọi model đã đúng. Trên 15 lần nộp, CV và public gần như không tương quan.
+> Dựng 3 bản cùng công thức chê ×0,7, CV ngang bản 19, chưa nộp: `20_ens11_Xavg_che07` (thay R4 PhoBERT bằng R4 XLM-R
+> 2 seed; CV 0,9219; khác 19: 27 ô), `21_ens12_Xavg_che07` (thêm R4 XLM-R; 0,9221; 11 ô), `22_ens12_sent_che07` (thêm R4 cắt câu; 0,9210; 21 ô).
+
+### 19/11 16:30 (Opus 5.5): cắt theo câu + XLM-R mệnh đề seed 42 — KHÔNG cải thiện. Giữ 19_ens11_clause_che07
+
+> Cắt theo câu (PhoBERT, 2 seed): nested 0,8556 / 0,8571; tương quan với XLM-R thường 0,887 (mệnh đề 0,860) → kém đa dạng
+> hơn mà không mạnh hơn; mọi cách thêm/thay vào ens_17 ≤ 0,9228. XLM-R mệnh đề seed 42: 0,8903; trung bình 2 seed 0,8932;
+> thêm vào ens_17 0,9232, thay PhoBERT mệnh đề 0,9236 (P 0,37) — hòa, không đáng đổi.
+> Kết luận R4: điểm cộng đến từ đúng một thành viên PhoBERT mệnh đề (đơn yếu nhưng khác nhất). Mạnh hơn (XLM-R) hay chia
+> khác (câu) đều làm nó giống các model khác hơn → mất tác dụng. Không còn hướng nào có căn cứ trong tầm thời gian còn lại.
+
+### 18/11 09:05 (Opus 5.5): chạy lại XLM-R mệnh đề seed 42 + thử R4 cắt theo CÂU — đang train
+
+> acc3 (`huynhtun812`): đã version dataset dữ liệu kèm `du_lieu_them_bang_chung.csv` + `nhan_sua.csv` (kiểm đủ 11 file),
+> đẩy `train15` = `xlmr_large_la_e10_clause` (seed 42, ~6 giờ). Khi về: thử XLM-R mệnh đề trung bình 2 seed (42 + 7).
+> acc1 (`andrew1805`): `train25` = `phobert_la_e10_sent` + `_sent_s7` — config mới `clause_split: sentence` (chỉ cắt ở
+> .!?; và xuống dòng, không cắt ở dấu phẩy; 2,74 câu/review, 34% review chỉ 1 câu; max_len 192). Lý do: R4 ăn điểm nhờ KHÁC
+> các model khác; cắt theo câu là mức chia khác (giữa mệnh đề và cả review) → có thể ra kiểu sai khác nữa. ~60 phút.
+
+### 18/11 08:50 (Opus 5.5): mở rộng R4 — KHÔNG cải thiện. Giữ bản đại diện 19_ens11_clause_che07 (public 0,9308)
+
+> Phân tích OOF trước khi chạy: R4 bớt 22 ô sai ở review ≥ 3 khía cạnh, thêm 9 ô ở review < 3 khía cạnh; tăng trọng số
+> R4 làm CV giảm. Đã chạy (Kaggle): PhoBERT mệnh đề seed 7/13 (nested 0,8663/0,8582), XLM-R large mệnh đề seed 7
+> (nested **0,8897**, 5,8 giờ). XLM-R mệnh đề seed 42 trên acc3 LỖI: dataset acc3 thiếu `du_lieu_them_bang_chung.csv`.
+> So ens_17 (0,9237): +XLM-R mệnh đề 0,9232 (P 0,23); thay PhoBERT mệnh đề bằng XLM-R 0,9227; +2 seed PhoBERT 0,9209;
+> +tất cả 0,9216. Giải thích: R4 có ích nhờ KHÁC (PhoBERT mệnh đề tương quan 0,860 với XLM-R thường); XLM-R mệnh đề
+> mạnh hơn nhưng giống các thành viên khác hơn (0,907) nên không thêm thông tin; thêm seed PhoBERT = tăng trọng số R4 → giảm.
+> Không dựng bản nộp mới (mọi biến thể CV thấp hơn bản đại diện).
+
+### 18/11 00:40 (Opus 5.5): nộp #22 `19_ens11_clause_che07` → PUBLIC 0,9308 — BẢN ĐẠI DIỆN MỚI
+
+> Vượt bản 08 (0,9260) +0,0048 và nhóm dẫn đầu (0,9263). = ens_17 (CV nested cao nhất 0,9235–0,9237) + chê ×0,7.
+> Lần đầu bản CV cao nhất cũng là bản public cao nhất. Tăng ở chê: phong_che 0,960, an_uong_che 0,979, tien_nghi_che 0,846.
+> VIỆC PHẢI GIỮ: weights của 3 run `*_synthABD_w*_320` (Kaggle train21/22/12) và `phobert_la_e10_clause` (train23)
+> hiện chỉ nằm trong output kernel Kaggle — là thành viên của bản đại diện; không được xóa các kernel đó.
+
+### 18/11 00:45 (Opus 5.5): nộp #21 `18_ens11_clause` → public 0,9251 (cao thứ 2)
+
+> ens_17 = ens_15 + R4 mệnh đề trơn: CV nested 0,9237 (cao nhất), public 0,9251 (kém 08 0,0009). So bản 15 (0,9137)
+> R4 sửa đúng gia_tri_che và nhan_vien_che trên public → bằng chứng R4 đóng góp thật dù trượt cổng P 0,9.
+> Dựng thêm `submissions/19_ens11_clause_che07/` (ens_17 + chê ×0,7, CV 0,9235; khác 18: 13 ô, khác 08: 46 ô).
+> Nếu bản này vượt 0,9260 thì đại diện sẽ là file có CV cao nhất + hiệu chỉnh lệch chê — tốt hơn 08 cho private.
+
+### 18/11 00:40 (Opus 5.5): R4 XONG — TRƯỢT CỔNG. Hết hướng kỹ thuật trong plan R1–R5
+
+> train23 xong (mệnh đề trơn 76 phút, có ngữ cảnh 108 phút). Nested: `phobert_la_e10_clause` **0,8560**,
+> `_clause_ctx` **0,8735** (PhoBERT thường 0,9003). Đa dạng thật (tương quan OOF với PhoBERT thường 0,859, thấp
+> nhất từng đo) nhưng quá yếu: thêm vào ens_10 0,9203/0,9204 (P ≤ 0,11), cả hai 0,9185. Thêm mệnh đề trơn vào
+> ens_15: **0,9237, P 0,87** (dưới cổng 0,9, lại chọn 1 trong 6 tổ hợp). Dựng `submissions/18_ens11_clause/`
+> (khác 08: 49 ô, khác 15: 31 ô) làm lượt quay tùy chọn, chưa nộp. Nhắc: public đang tương quan ngược CV.
+> **R1–R5 đã thử hết, không hướng nào qua cổng.** Đại diện vẫn 08_ens10_che07 (public 0,9260).
+
+### 17/11 22:20 (Opus 5.5): R4 model mức mệnh đề — code xong, đang train Kaggle (train23)
+
+> `src/clause.py` + `clause: true` trong config (run cũ không đổi). Tách mệnh đề theo dấu câu (không tách số),
+> nhãn mệnh đề từ vị trí cụm bằng chứng S2 (khớp 100%), dự đoán max theo review. 20.828 mệnh đề train (4,4/review),
+> gộp max tái tạo nhãn review 99,9% ô; 60 ô dương không định vị → che khỏi loss; cột nhac không học (= max khen/chê).
+> Không dùng dữ liệu viết lại (không có bằng chứng). Thử laptop fold 0, 3 epoch: F1 0,788 → 0,808 → 0,828 (còn tăng).
+> Kaggle `andrew1805/absa-kpw218-train23`: `phobert_la_e10_clause` (mệnh đề trơn, max_len 128) +
+> `phobert_la_e10_clause_ctx` (cặp mệnh đề + cả review, 256), mỗi GPU 1 run. Cổng: thêm vào ens_10 P ≥ 0,9.
+
+### 17/11 21:45 (Opus 5.5): nộp #18–#20 (bản 17/16/15) → 0,9170 / 0,9151 / 0,9137. PUBLIC NGƯỢC CV
+
+> Bản có CV cao nhất (ens_15, 0,9230) cho public thấp nhất. Đo trên 13 lần nộp: Spearman(public, CV nested) = **−0,71**;
+> với CV mô phỏng test ít chê (×0,67) cũng là −0,75 → mô phỏng lệch phân bố không giải thích được.
+> Truy theo nhãn: chênh 08 (0,9260) vs 15 (0,9137) ~60% nằm ở **gia_tri_che** (8 mẫu dương public): 08 dự đoán
+> 35 ô chê giá trị trên cả test, 15 dự đoán 38 → thêm 2 FP rơi vào public (P 1,000 → 0,778). Phần còn lại ở
+> sach_se_che. Tức là toàn bộ khác biệt public giữa các bản quanh 0,92 = **1–3 review sát ngưỡng**, không đo
+> được chất lượng mô hình. Kết luận: dừng đuổi public bằng tổ hợp ensemble. Đại diện vẫn **08_ens10_che07 (0,9260)**.
+
+### 17/11 tối (Opus 5.5): đợt 320 đủ 6 run → ens_15 CV nested 0,9230, CAO NHẤT TỪ TRƯỚC
+
+> 3 run chạy lại xong (1 run/kernel, không lỗi đĩa): synthABD_w_s7_320 **0,9139**, aug_s21_320 0,9098, aug12_320 0,9092.
+> Ghép (ens_eval, 8 tổ hợp, trộn đều): **ens_15 = ens_10 + 3 seed synthABD_w_320 (42/7/13) + aug12_v2 (10 model)
+> nested 0,9230, P(> ens_10) 0,92, P(> bản 05) 0,997**. Ba seed cùng cấu hình = trung bình seed, đúng loại đa dạng
+> không bị "đơn tăng ensemble không". Lưu ý: chọn 1 trong 8 tổ hợp → CV thật có thể thấp hơn ~0,001.
+> Bản nộp dựng sẵn (chưa nộp): `15_ens10_abd3v` (0,9230) · `16_ens10_abd3v_che07` (chê ×0,7) · `17_ens8_s7A` (0,9225).
+> Không lặp lại cũ: thêm cả 6 run 320 → 0,9215 (run aug/aug12 kéo xuống); thay synthABD_w bằng s7_320 → 0,9188.
+
+### 17/11 (Fable 5): đợt 320 — 3/6 run xong, 3 run chết vì HẾT ĐĨA Kaggle, đã đẩy lại
+
+> Đợt train21/train10/train12 (6 run XLM-R max_len 320, 2 run/kernel): run GPU-1 của cả 3 kernel chết lúc lưu
+> weights fold 4 — **2 run XLM-R/kernel ghi ~21 GB > trần ~19,5 GB /kaggle/working** (bẫy mới, ghi nhớ: XLM-R
+> 15 epoch chỉ 1 run/kernel nếu lưu weights). Đã đẩy lại train22/train11/train13, mỗi kernel 1 config
+> (s7_320, s21_320, aug12_320), đang chạy, theo dõi nền bật.
+> **Kết quả 3 run xong: max_len 320 KHÔNG giúp** — synthABD_w_320 nested 0,9124 (bản 256: 0,9150),
+> aug_320 0,9086 (256: ~0,9101), synthABD_w_s13_320 0,9104. Mọi tổ hợp vào ens_10 ≤ base 0,9216 (P ≤ 0,42).
+> Dù vậy đã dựng 2 lượt quay mới (nộp không giới hạn, downside = 0): `submissions/13_ens8_aug12v2_320/`
+> (ens_13, nested 0,9214) và `submissions/14_ens9_tripple320/` (ens_14, 0,9213). CHƯA NỘP, chờ user.
+> Lưu ý tái lập (chỉ ghi, không làm): run 320 có weights trên Kaggle (chưa tải, ~10 GB/kernel), bản 13/14
+> nếu thành đại diện sẽ cần tải weights về mới tái lập được.
+
+### 16/11 (Fable 5): rà soát sau R1–R5 + USER BÁO NỘP KHÔNG GIỚI HẠN → đổi chiến lược nộp
+
+> Kiểm tra chéo `experiments.csv` ↔ `PLAN_R1_R5.md` ↔ `BAN_GIAO_R1_R5.md`: số liệu khớp, cổng áp đúng,
+> kết quả âm R1–R5 là THẬT. **User xác nhận 16/11: nộp được vô số lần, không lo quota** (bỏ giả định "5–7 lần"
+> ở mục 10). Hệ quả: nộp bản public thấp hơn 0,9210 là VÔ HẠI (bản 05 vẫn đại diện) → bỏ cổng nộp 0,9235,
+> chuyển sang **nộp mọi ứng viên có CV ≥ 05 và có cơ chế hợp lý**, để luật "lấy public cao nhất" tự chọn.
+> Hai hướng 0 GPU: (1) nộp các ensemble CV 0,9216–0,9218 chưa nộp biến thể; (2) hiệu chỉnh ngưỡng/prior
+> cho lệch phân bố chê của test (chê ≈ 0,67× train) — kiểm chứng offline bằng OOF tái lấy mẫu trước.
+> Đã làm 16/11 (0 GPU): dựng `runs/ens_12` = ens_10 + `xlmr_large_la_e15_aug12_v2` (7 model, blend_with_full,
+> tập cố định không dò tập con) → nested **0,9210**, vs bản 05 +0,0023 (P 0,96), vs ens_10 −0,0006 (P hòa);
+> bản nộp `submissions/10_ens7_aug12v2/` đã qua `--kiem-tra`, khác 05: 66 ô, khác 06: 36 ô.
+> **16/11 23:50–23:52 — NỘP #9/#11: `10_ens7_aug12v2` 0,9240, rồi `08_ens10_che07` public 0,9260 → BẢN ĐẠI DIỆN**
+> (chỉ kém nhóm dẫn đầu 0,9263 đúng 0,0003). Phát hiện chiến thuật: ngưỡng chê ×0,7 (+0,0052 so bản 06 cùng ensemble)
+> ăn đúng lệch phân bố "test chê ≈ 0,67× train" — phép giả lập OOF 12/11 từng báo "nhiễu" đã đánh giá thấp nó.
+> ③ #12 `11_ens12_che07` = 0,9240, bảng khía cạnh GIỐNG HỆT #9 → chê ×0,7 trên ens_12 không đổi ô public nào;
+> hiệu +0,0052 của chê ×0,7 bên ens_10 vậy là nằm ở vài ô may rơi vào public, cơ chế lệch chê yếu hơn tưởng.
+> ④ #13 `12_ens10_che05` = 0,9178 (chê ×0,5 quá tay, recall chê rơi) → NHÁNH NGƯỠNG CHÊ ĐÓNG. Tổng kết nhánh:
+> ens_10 chê {1,0: 0,9208 · 0,7: 0,9260 · 0,5: 0,9178}; trên ens_12 chê 0,7 không đổi ô public nào →
+> điểm 0,9260 phần nhiều là vài ô may rơi trúng public; kỳ vọng private 08 ≈ 06 (chỉ khác 13 ô).
+> Việc bắt buộc: pack weights + `reproduce.py` cho bản đại diện (#11 = 12 gói ens_10 + thresholds.json).
+> Đã rõ (user 17/11): lần #8 và #10 do thành viên khác nộp, file ngoài repo. RỦI RO: nếu một lần nộp ngoài repo
+> vượt public bản đại diện thì bản đại diện sẽ là file không tái lập được → notebook không khớp = 0 điểm phần Kết quả.
+> User cần dặn 2 thành viên: KHÔNG nộp thêm, hoặc chỉ nộp file lấy từ submissions/ của repo.
+
+### 15/11 (Fable 5): trả lời 5 câu hỏi `docs/BAO_CAO_QUY_TRINH.md` mục 9 — plan train lại R1–R5 — USER ĐÃ DUYỆT HƯỚNG
+
+> **Plan chi tiết từng ngày, lệnh, cổng, ngân sách GPU: `docs/PLAN_R1_R5.md`** (ghi 15/11, thay bảng S0–S3 cũ làm plan hiện hành).
+
+> **16/11 tối (Opus 5.5) — R1 (làm sạch nhãn, 193 ô user duyệt) TRƯỢT:** PhoBERT `_r1` nested 0,9019 = mốc `_r5b`
+> (P 0,46); XLM-R `_r1` 0,9099 vs 0,9148 (−0,0049); thay vào ens_10 0,9187–0,9195, thêm 0,9210 < base 0,9216.
+> Nguyên nhân: ở 193 ô sửa, model train nhãn gốc đã đoán đúng theo nhãn sửa 95–100% → lọc theo "model cãi nhãn"
+> chỉ chọn ô model đã biết. **Cả R1–R5 đều trượt → giữ bản 05.** Chi tiết `docs/PLAN_R1_R5.md` mục 5.
+
+> **16/11 (Opus 5) — đợt D1b-1 (đã bỏ es_auc): R2 và R3 LOẠI.** `_r5b` (CHỈ norm_v2) nested **0,9019** vs nền 0,9003
+> (+0,0016, P 0,81 → dưới cổng nhưng vô hại, giữ vì sửa bug "500.000"→"50.0"); `_r2b` (cond_nhac) 0,8994 và
+> `_r3b` (multiclass5) 0,8990 đều **kém** nền và kém mốc r5b (−0,0025 / −0,0029); ensemble thêm vào ens_10 đều giảm
+> (0,9201–0,9206 vs base 0,9216). **Kết luận "r3 qua cổng" hôm 15/11 là ảo** — chỉ vì mốc `_r5` khi đó đang bị
+> es_auc làm yếu; so công bằng thì softmax 5 lớp kém sigmoid. Còn lại **R1 (làm sạch nhãn) là hướng duy nhất
+> chưa bị bác bỏ**, đang chờ user duyệt `data/nhan_sua.csv`. Chi tiết: `docs/PLAN_R1_R5.md` mục 5.
+
+> **15/11 tối (Opus 5) — đợt D1a: 4/4 run TRƯỢT cổng.** `_r5` (norm_v2 + early stop AUC) nested 0,8952 =
+> **hồi quy −0,0051 so nền 0,9003** (P 0,002), truy ra do AUC chọn epoch quá sớm (fold3 ep5 vs ep10, fold4 ep3 vs ep9)
+> → bỏ `es_metric: auc` khỏi mọi config. `_r5pw` (pos_weight none) 0,8941 → loại hẳn. `_r2` (cond_nhac) 0,8971 và
+> `_r3` (multiclass5) 0,8991: so mốc cùng điều kiện r5 thì r3 +0,0039 (P 0,977, qua cổng đơn) nhưng **thêm/thay vào
+> ens_10 đều giảm** (0,9192 / 0,9195 so base 0,9216) → lặp lại kịch bản mục 7 báo cáo. Đợt D1b (đã bỏ es_auc):
+> `_r1`, `_r1r2`, `_r2b`, `_r3b`, `_r5b`, chờ `data/nhan_sua.csv` của user. Chi tiết + bảng: `docs/PLAN_R1_R5.md` mục 5.
+
+Kết luận chính (chi tiết trong câu trả lời hội thoại 15/11):
+- **Q1:** khoảng cách 0,9263 − 0,9210 = +0,0053 trên public 220 mẫu nằm trong vùng nhiễu + winner's curse (nhóm kia cũng lấy max qua nhiều lần nộp; sd giữa các bản CV bằng nhau của mình ~0,003). Không coi 0,9263 là mục tiêu; tối ưu CV nested.
+- **Q4:** có dấu hiệu quá khớp OOF khi chọn giữa nhiều biến thể (CV 0,9216–0,9218 public thấp hơn bản 0,9187); chọn thành phần ensemble (nhất là tham lam ens_11) KHÔNG nested, chỉ ngưỡng là nested. Từ giờ: quy tắc cố định trộn đều mọi model khỏe, cổng giữ thay đổi nâng lên ΔCV ≥ +0,003 và P ≥ 0,9, sàn nhiễu ±0,002.
+- **Tiền xử lý:** đo lại 15/11 — text sạch (0 HTML/ký tự điều khiển/trùng lặp; nhac ≥ max(khen,che) đúng 100%; 124 review 0 nhãn = khen chung chung). Không cần bước tiền xử lý mới; chỉ sửa 3 khiếm khuyết đã biết 14/11 khi đã train lại từ đầu: gộp lặp bỏ qua chữ số, chuẩn hóa dấu kiểu cũ/mới, max_len 320 cho XLM-R.
+
+| Bước | Việc | Cơ chế | Kỳ vọng | Kiểm chứng rẻ | GPU |
+|---|---|---|---|---|---|
+| R1 | **Làm sạch nhãn train có mục tiêu** (B10 CLAUDE.md, chưa làm): Claude lọc ô OOF ensemble p>0,9 & y=0 hoặc p<0,1 & y=1, user gán lại ~200–400 ô theo `quy_uoc_nhan.md`, khai báo trong báo cáo | 611 ô cả 6 model cùng sai + near-dup chỉ trùng nhãn 91–94% → phần lớn trần hiện tại là nhiễu nhãn train; giảm nhiễu TRAIN giúp cả khi nhãn eval còn nhiễu. Chỉ sửa lỗi rõ, không đổi quy ước đa số (test do cùng người gán) | +0,003–0,008 CV | PhoBERT LA 5 fold train trên nhãn sạch, **chấm trên nhãn GỐC** | 0,5 h/vòng |
+| R2 | **Train điều kiện nhac → khen/chê**: mask loss khen/chê ở dòng nhac=0; suy luận p = p_nhac · p_khen\|nhac | Khác "cổng nhac" hậu xử lý đã thử (chỉ nhân xác suất đã học): ở đây head khen/chê được HỌC chỉ trên câu có nhắc → bớt gánh phạm vi. Nhắm FP "khía cạnh không được nhắc" (51–86% FP nhãn yếu) | +0,002–0,005 đơn + đổi cấu trúc lỗi (đa dạng) | PhoBERT 5 fold | 0,5 h |
+| R3 | **Softmax 4 lớp/khía cạnh** {không, khen, chê, cả hai} làm model đa dạng | Ràng buộc loại trừ lẫn nhau → cấu trúc lỗi khác hẳn sigmoid; nhắm 40% ô cả-6-cùng-sai | +0,001–0,003 ensemble | PhoBERT 5 fold, cổng: thay vào ens P ≥ 0,9 | 0,5 h |
+| R4 | **Model mức mệnh đề** dùng lại 16.044 cụm bằng chứng S2: tách review theo dấu câu, mệnh đề mang nhãn nếu chứa cụm; dự đoán từng mệnh đề, gộp max | S2 thất bại vì loss phụ chung encoder → lỗi vẫn tương quan; đây đổi CẤU TRÚC suy luận: max-mệnh-đề khớp đúng ngữ nghĩa nhãn "có ≥ 1 lời khen/chê", nhắm 66% ô sai ở review ≥ 3 khía cạnh | đơn có thể ≤, giá trị là đa dạng ensemble | PhoBERT 5 fold | 0,5–1 h |
+| R5 | Sửa 3 khiếm khuyết text 14/11 + early stop theo mean-AUC thay F1@0,5 + thử pos_weight=1 | Tiêu chí dừng hiện lệch với eval ngưỡng tối ưu; pos_weight gần thừa khi đã có ngưỡng riêng | +0,001–0,003 | gộp vào các run R1–R4 | 0 |
+
+Lịch: D0 (15/11, 0 GPU) code R2/R3/R5 + lọc ô nghi ngờ cho R1, user gán lại; D1 chạy 4–5 biến thể PhoBERT (~2–3 h T4); D2–D3 port 1–2 biến thể thắng lên XLM-R large (3 h/model, quota mới 17/11); D3–D4 ráp ensemble + `_full` + tái lập; chỉ nộp nếu CV ≥ 0,9235 và P ≥ 0,9 so bản 05, không thì giữ 05. Kỳ vọng thật: CV 0,922–0,928.
+
+### 13/11 chiều (Fable 5.2): đo thêm trên OOF + plan đề xuất S1–S3 — CHỜ USER DUYỆT
+
+> **13/11 tối: user "duyệt hết" (S1, mở rộng ngoại lệ S2 — đã ghi CLAUDE.md 3.8, S0).** S1 đã đẩy acc4 `train9` (đang xếp hàng). S2a pilot 200 review đạt (phủ 99,8%), 12 lô còn lại đang chạy. S2b code xong, chạy thử qua. Trạng thái chi tiết: bảng cuối `docs/PLAN_S0_S3.md`.
+
+> **14/11 sáng — S1 p=0,3:** PhoBERT đơn nested 0,9060 (gốc 0,8995, P 1,00) nhưng thay trong ens_10 0,9195 (P 0,01) → trượt cổng ensemble (lặp lại kiểu FGM/A-B-D: đơn tăng, ensemble không). p=0,15: đơn 0,9065, thay trong ens_10 0,9202 (P 0,05) → **S1 dừng hẳn**. S2a xong (16.044 cụm, phủ 99,9%). **S2 (loss phụ w=0,3): đơn 0,9010 (P 0,84), thay trong ens_10 0,9201 (P 0,04) → dừng.** Cả S1, S2 trượt → không train thêm. **S0: V4 (nested 0,9214) nộp lần #7 11:12 14/11 → public 0,9175 < 0,9210 → bản 05 vẫn đại diện. Dừng nộp; từ giờ chỉ làm tái lập.** Bốn bản CV 0,9187–0,9218 cho public 0,9175–0,9210: public 220 mẫu không phân biệt được.
+
+> **14/11 trưa — rà soát khâu dữ liệu/tiền xử lý (chỉ đo, 0 GPU):** (1) `normalize` gộp mọi ký tự lặp ≥ 3, kể cả chữ số → giá "500.000" thành "50.0": 22 review train (0,5%; 54,5% có gia_tri_che, gấp 10 lần trung bình), test 1 review. (2) Dấu thanh kiểu cũ/mới lẫn lộn ("hoà"/"hòa"): train 96/134 review, test 16/8. (3) Cắt cụt 256 token: train 38 review (sửa hết lỗi ở đó thì trần CV 0,9248), test 5. Cả 3 đều đúng là khiếm khuyết nhưng ảnh hưởng tới test ≤ vài review; sửa (1)(2) phải train lại mọi model → không làm cho bản nộp, ghi vào báo cáo phần hạn chế.
+
+> **Plan chi tiết từng bước (việc, lệnh, cổng, lịch, ngân sách): `docs/PLAN_S0_S3.md`.** Ứng viên S0 đã chấm CV (gốc 05): V4 = 05 + synthABD_w + aug12_v2 0,9214 (P 0,98); V1 = ens_10 + aug12_v2 0,9210 (P 0,93).
+
+**Đo mới (ens_10, nested, chỉ xác suất + nhãn + số từ; 0 GPU):**
+- **Loại hẳn hậu xử lý:** stacking chéo nhãn (LR trên 21 logit ensemble, có/không độ dài, 6 model × 21) 0,9162–0,9207, P ≤ 0,15; ngưỡng riêng theo nhóm độ dài 0,9198–0,9203, P ≤ 0,03. Không còn gì lấy được từ xác suất đã có.
+- **Lỗi dồn vào review dài, nhiều khía cạnh:** review ≥ 60 từ (17%) chứa 32% ô sai; > 100 từ (6,5%) chứa 16,5%, tỷ lệ FP/ô âm 4,4% so với 0,6% ở review < 15 từ. Review nhắc ≥ 3 khía cạnh (54%) chứa 66% ô sai; số ô sai/review: 0,20 (1 khía cạnh) → 0,58 (5) → 1,43 (7). FP và FN cân nhau ở mọi nhóm độ dài → không phải lệch ngưỡng mà là khó quy ý về đúng khía cạnh.
+- **Đổi bản đại diện 05 → ens_10/ens_11:** bốc 512 mẫu theo phân bố giả lập giống test (raking theo 14 tỷ lệ public): ens_10 − 05 = +0,0025…+0,0033, sd 0,004–0,005, **P(hơn 05) 0,72–0,78**; ens_11 tương đương ens_10 (P 0,5). Trên 220 mẫu public P chỉ 0,64–0,67 → việc 06/07 thua public không bác được CV. (Sửa con số 84% tôi nói trước đó.)
+- Câu viết lại mới phủ 1.587/4.688 review gốc (nhóm có chê 76%, trung vị 38 từ).
+
+**Plan đề xuất (đóng băng 20/11; mọi bước có cổng; chưa làm gì khi user chưa duyệt):**
+
+| Bước | Việc | Cơ chế | Kiểm chứng + cổng | Chi phí |
+|---|---|---|---|---|
+| S1 | **Ghép review khi train** (không LLM): với xác suất ~0,3, nối thêm 1 review ngắn khác cùng phần train của fold, nhãn = OR | Tạo thêm review dài nhiều khía cạnh với nhãn đúng quy ước người gán; nhắm 32% ô sai ở review ≥ 60 từ (train chỉ có 795 review như vậy) | PhoBERT LA aug 5 fold. Qua nếu đơn ≥ 0,9003 + 0,004 **và** thay PhoBERT LA trong ens_10 P ≥ 0,9 | Code ~1 giờ, GPU 0,5 giờ; không thêm file dữ liệu, tái lập bằng seed |
+| S2 | **Đoạn bằng chứng theo khía cạnh** (Claude đánh dấu trên train, nhãn giữ nguyên của người gán) → loss phụ gán thẻ token (7 khía cạnh × khen/chê); bước 2 mới thử head cạnh tranh phạm vi | Thông tin mới duy nhất còn thêm được: từ nào là lý do của nhãn nào. Nhắm lẫn phạm vi (68/113 FP tien_nghi_che có phong_che=1; 66% ô sai ở review ≥ 3 khía cạnh). Suy luận test không đổi | Như S1 | **Cần nhóm trưởng mở rộng ngoại lệ 10/11** (hiện chỉ cho viết lại). Claude đánh dấu ~4.677 review (bỏ 11 id), lưu `data/du_lieu_them_bang_chung.csv` + prompt; GPU 0,5–1 giờ |
+| S3 | Bước nào qua cổng → XLM-R large LA (5 fold có weights + full), **thay** `xlmr_large_la_e10`/`_s7` trong ens_10 | — | Ensemble CV ≥ 0,9235 và P ≥ 0,9 so với ens_10 → verify 0 ô lệch → nộp | ~4 giờ T4/model, quota mới 17/11; bộ nộp không to thêm |
+| S0 | Nếu S1–S2 đều thua: tối đa 2 lần nộp biến thể đã chốt trước theo CV (hợp ens_10 ∪ ens_11) để đổi bản đại diện | Kỳ vọng private +0,002–0,003, P ~0,7 | CV ≥ 0,9216 và P ≥ 0,9 so với 05 | 0 GPU; đóng gói lại nếu thành đại diện |
+
+Kỳ vọng thật: khả năng S1 hoặc S2 qua cổng ~35–40%; nếu qua, CV 0,923–0,926. CV 0,93 vẫn < 10%.
+
+### 14/11: teencode (acc3 train9, acc1 train16)
+
+- `assets/teencode.json` (41 mục, Claude soạn, chọn theo tần suất train), bật bằng `teencode: true` (`src/preprocess.teencode`).
+- **PhoBERT LA aug: không giúp.** Nested đơn 0,8998 vs gốc 0,8995 (P 0,53); **chạy lại y hệt config gốc được 0,9012** → teencode nằm trong nhiễu giữa 2 lần chạy. Ens 05: 0,9187 = gốc (P 0,52). Ens_10: thay PhoBERT bằng teen 0,9200, bằng bản chạy lại 0,9197 (gốc 0,9216).
+- **Phát hiện:** chỉ chạy lại PhoBERT (cùng seed, GPU không tất định) đã làm ens_10 tụt 0,0019 → mức 0,9216 của ens_10 có phần may; dao động ensemble do 1 model khoảng ±0,002, lớn hơn phần lớn các cải tiến đã đo.
+- **XLM-R large aug + teencode (acc1 train16): không giúp.** Đơn nested 0,9099 vs 0,9101 (P 0,44); ens 05 thay 0,9179 (P 0,24), thay cả 2 model 0,9184, thêm 0,9185; ens_10 thêm 0,9199, thay synthABD_w 0,9205. **Loại teencode.** Bản 05 vẫn là bản cuối.
+
+### 13/11: user muốn chạm 0,93 — đo khoảng trống (OOF ens_10 = 0,9216, chỉ xác suất + nhãn)
+
+- 1.533 ô sai trên 14 nhãn; **40% là ô cả 6 model cùng sai**. Muốn 0,93 phải bớt **~11% số ô sai (~165 ô)**, gấp đôi toàn bộ phần tăng ens_04 → ens_10 (bớt ~5%). Nếu chỉ trông vào 4–5 nhãn yếu thì mỗi nhãn phải +2,5–3 điểm F1.
+- Mọi hướng rẻ đã bão hòa (KET_QUA §4). Hướng duy nhất còn đáng thử: **XLM-R XL (3,5 tỷ, encoder cùng họ) + LoRA** — lần tăng lớn nhất từng có là tăng cỡ model (XLM-R base → large +0,021), nhưng PhoBERT-large lại kém base. Kỳ vọng ensemble +0,002–0,006; khả năng CV 0,93 ~10–15%.
+- Pilot đề xuất (chờ user duyệt): code LoRA (peft) 1,5–2 giờ; fold 0 + 1 song song trên 2 T4 acc4 (~2,5–3 giờ quota). Đi tiếp nếu XL đơn ≥ large + 0,005 **và** ensemble trên 2 fold đó +0,004. Không đạt → dừng hẳn, bản 05 là bản cuối.
+- Không làm: nộp nhiều biến thể để "trúng" public (chênh giữa các bản ~0,92 chỉ ±0,003); Qwen/Llama (đề dòng 110).
+- **Code XL xong (13/11 ~2h, user duyệt viết code):** `src/lora.py` (LoRA tự viết, không dùng peft), `AbsaModel(lora=…, revision=…, base_dtype=fp16)`, encoder đóng băng fp16 + vector học thêm cho 4 token `[ten]`…, gradient checkpointing chỉ cho batch > 700 token, dừng sớm nếu loss NaN > 20 batch, lưu weights chỉ phần học (~106 MB/fold), `predict.py` nạp encoder 1 lần + adapter từng fold (fp16 như lúc train). Config `configs/xlmr_xl_lora_la_e8_abd.yaml` (revision ghim `aa5d1202…`, dữ liệu như synthABD_w, LoRA r16 α32 mọi Linear, lr 2e-4, 8 epoch). Kiểm trên laptop bằng XL tí hon: khóa lưu đúng, grad có/không checkpoint lệch 0, suy luận lại khớp lúc train 0,0; đường cũ (PhoBERT pack05) vẫn khớp 0,0.
+- **Đã đẩy 01:59 13/11 (user duyệt "làm đi, treo máy qua đêm"):** code dataset acc4 bản mới (18:58 UTC) + `anhxuntrn/absa-kpw218-train8` (fold 0 GPU0, fold 1 GPU1, tải trước model 13,9 GB, GPU1 trễ 4 phút). Ước tính 9–18 phút/epoch → ~2–3 giờ quota.
+- **Treo máy:** `/mnt/dual/vi-hotel-absa/overnight_1113.sh` (setsid + systemd-inhibit chặn ngủ/gập máy), log `overnight_1113.log`: 10 phút hỏi trạng thái 1 lần → xong thì tải fold*.npz/json + log vào `k4_8` (không tải weights) → chép `runs/xlmr_xl_lora_la_e8_abd` → `scripts/xl_pilot_eval.py` in KẾT LUẬN. Chỉ đọc, **không tự đẩy giai đoạn 2** (cần user duyệt + quota).
+- Hiệu chỉnh mốc: thử `xl_pilot_eval.py` với XLM-R aug12_v2 đóng vai XL → thêm vào ens_10 được +0,0023 trên fold 0–1 (P 0,94) → mốc +0,004 cao hơn rõ mức "thêm 1 model cùng loại".
+- Mốc so sánh (ngưỡng 0,5, epoch tốt nhất): XLM-R large synthABD/synthABD_w fold 0–1 trung bình 0,918 (2 lần chạy cùng config lệch tới 0,009 ở fold 1). XL đạt nếu trung bình fold 0–1 ≥ 0,923 **và** ens_10 + XL trên fold 0–1 (ngưỡng nested chéo 2 fold) hơn ens_10 ≥ 0,004.
+- **KẾT QUẢ PILOT (xong 03:03 13/11): KHÔNG ĐẠT → dừng XL, bản 05 là bản cuối.** F1 (0,5) fold 0/1 = 0,9147/0,9195, TB 0,9171 vs large 0,9179 (−0,0008). Nested 2 fold: XL đơn 0,9146 vs large synthABD_w 0,9119 (+0,0028, P 0,75); ens_10 + XL 0,9198 vs 0,9181 (+0,0016, P 0,90) — thấp hơn cả mức thêm 1 XLM-R large (+0,0023); XL thay synthABD_w −0,0017. Tốc độ ~6 phút/epoch/fold trên T4, VRAM đỉnh 10,1 GB, RAM 20,7 GB, ~1 giờ quota. Fold 1 còn tăng ở epoch 8 nhưng fold 0 đỉnh ở epoch 6; kể cả train thêm cũng khó bù khoảng cách tới +0,004.
+- (Bỏ) Chưa làm (chỉ khi pilot đạt): đóng gói encoder XL đã cắt từ vựng 1 lần + adapter fp32 (không đổi sang fp16) trong `pack_weights.py`/`reproduce.py`.
+
+### Hiện trạng (cập nhật 11/11 ~10h)
+
+- Bản đại diện: `submissions/05_ens6_full/` (ens_09). **Public 0,9210**, nested CV 0,9187, tái lập 0 ô lệch. Đã nộp 3 lần.
+- CV khớp public cả 3 lần nộp (lệch dưới 0,003) → dự đoán private khoảng 0,915–0,92.
+- Tốt nhất trên OOF: ens_06 + bge-m3 + XLM-R aug12 = nested **0,9212** (P 0,99 so với ens_06), đang train lại có weights. Vẫn dưới mốc nộp 0,9225.
+- Cùng ensemble đó theo metric khác: micro-F1 14 nhãn **0,942**, macro 21 nhãn 0,930. Con số "0,94 khóa trước" có thể là micro-F1 (không hỏi thầy).
+- Nhãn yếu (nested, ensemble tốt nhất): tien_nghi_che 0,858 · tien_nghi_khen 0,863 · vi_tri_che 0,831 · gia_tri_che 0,870 · nhan_vien_che 0,893.
+- Nút thắt: nhiễu nhãn theo **quy ước gán ở ca ranh giới** (38% lỗi là ca mọi model cùng tự tin sai; review gần trùng chỉ cùng nhãn 91–94%). Test gán cùng kiểu → học đúng "hàm gán nhãn", không kéo model khỏi nhãn (distillation âm xác nhận điều này).
+
+### Kết quả các đợt (chi tiết `docs/overnight.md`, `experiments.csv`)
+
+| Đợt | Hướng | Kết quả | Quyết định |
+|---|---|---|---|
+| 1 | Distillation α 0,3 / 0,5 | −0,0006 / −0,002 | Loại |
+| 1 | multilingual-e5-large | 0,904, làm ensemble giảm | Loại |
+| 1 | FGM | Model đơn +0,002 (P 0,85), ensemble không tăng | Loại |
+| 1 | bge-m3 | Đơn 0,901, nhưng thêm đa dạng cho ensemble | **Giữ** |
+| 1 | XLM-R aug12 | Đơn 0,9113, ensemble +0,0015 | **Giữ** |
+| 2 | 456 câu tổng hợp (PhoBERT, 2 seed) | +0,0034 / −0,0003; vi_tri_che +0,010, tien_nghi_che −0,008 | Chưa giữ |
+| 2 | Làm mượt ngưỡng bằng trung vị bootstrap | ±0,0002 | Không đổi |
+| 2 | train14: XLM-R aug12 chạy lại có weights (v2) | Đơn 0,9128 (bản cũ 0,9113; train GPU không lặp lại từng bit dù cùng seed). Ensemble ens6+bge+v2 = **0,9203** (P 0,95) so với 0,9212 của bản cũ → mức 0,9212 có phần may; dao động so sánh ensemble ~±0,001 | Dùng v2 (có weights) |
+| 2 | acc3 train1/2: bge-m3 chạy lại có weights (0,8992), XLM-R aug seed 13 (0,9105) | Ensemble 6 cũ + bge v2 + XLM-R v12 v2 = **0,9201** (P 0,87); thêm s13 → 0,9195; chỉ thêm s13 → 0,9175 | **Bão hòa ~0,920**: thêm XLM-R cùng loại không giúp; chỉ còn trông vào model khác loại (CafeBERT, TAPT, aq v2, tách từ) |
+| 3 | acc4 train3: **CafeBERT** (đơn 0,9076), XLM-R trên text tách từ (đơn 0,9080) | Base 8 model có weights 0,9201: +CafeBERT **0,9183 (P 0,02, làm giảm)**; +tách từ 0,9206 (P 0,76); +cả hai 0,9207 | **Loại CafeBERT**; tách từ chưa đạt P ≥ 0,9 |
+| 3 | acc3 train5: PhoBERT aq câu hỏi v2 (đơn 0,8955 vs v1 0,8976) · XLM-R + 456 câu tổng hợp (đơn 0,9116 = không tổng hợp, P 0,51) | Base 0,9201: +aq v2 0,9188 · thay aq v1 0,9183 · +synth 0,9189 · +cả hai+seg 0,9201 | **Loại câu hỏi v2 (PhoBERT), loại câu tổng hợp bộ đầy đủ trên XLM-R** |
+| 3 | acc4 train4: **XLM-R aq câu hỏi v2** (đơn 0,9062, best epoch 5,5,5,4,4) · TAPT lỗi hết VRAM ở bước MLM | Base 0,9201: **+aq2 XLM-R 0,9210 (P 0,91)** · +aq2+seg 0,9191 · aq2 thay PhoBERT aq 0,9203 | **Giữ aq2 XLM-R** (qua mức P ≥ 0,9, dưới mốc nộp); TAPT sửa và chạy lại |
+| 3 | acc3 train7 + train8 (có weights, 12/11 sáng; máy tắt 23h36 nên chấm lại 7h50) | aq2w nested 0,9080 · synthABD_w 0,9150 (0,5). Base 0,9201: +aq2w 0,9206 (P 0,72) · thay aug bằng abdw 0,9207 (P 0,76) · abdw+aq2w **0,9210** (P 0,83) · abd+aq2w+tapt 0,9209 (P 0,88) | **Không đạt mốc 0,9225 → giữ bản 05** |
+| 3 | acc4 train5: **TAPT** XLM-R large (MLM 4 epoch, loss 1,72→1,39, 70 phút) rồi LA e15 aug | Đơn nested 0,9121 vs XLM-R aug 0,9116 (P 0,62). Base 0,9201: +tapt 0,9206 (P 0,79) · thay aug 0,9197 · +aq2+tapt 0,9204 · +aq2 0,9210 (P 0,91, lặp lại) | **Loại TAPT** |
+| 3 | acc3 train6: **XLM-R + 333 câu tổng hợp A/B/D** (bỏ C) | **Model đơn tốt nhất: 0,9144** (XLM-R gốc 0,9116, P 0,92; vi_tri_che +0,022, an_uong_che +0,014, phong_che +0,010). Ensemble: +synthABD 0,9201 (P 0,51); thay XLM-R aug 0,9211 (P 0,89); thay + aq2 0,9201 | Dữ liệu A/B/D giúp model đơn nhưng ensemble không tăng: bão hòa ~0,920–0,921 |
+| 2 | Trọng số theo khía cạnh (Caruana có bagging, co 0,5 về đều, ngưỡng học lại trong nested; ý của Fable 5) | 0,9212 = trộn đều 0,9212, P 0,45, CI95 [−0,0016; +0,0014] | **Giữ trộn đều**; không tinh chỉnh trọng số nữa |
+
+### Đang chạy và lịch đợt 2–3
+
+| Notebook | Nội dung | Xong khoảng |
+|---|---|---|
+| acc1 train14 | XLM-R aug12 5 fold có weights; full XLM-R aug12; full bge-m3 | **Xong 11h**, đang tải weights |
+| acc3 train1 | bge-m3 5 fold có weights; full XLM-R aug s13 | **Xong** |
+| acc3 train2 | XLM-R aug s13 5 fold có weights | **Xong** |
+| acc4 train3 (đẩy 10:05) | **CafeBERT** (`uitnlp/CafeBERT`) có weights; XLM-R trên text đã tách từ (thăm dò) | **Xong 13h50** |
+| acc4 train4 (đẩy 10:05) | XLM-R large dạng câu hỏi + câu hỏi v2 có ranh giới (thăm dò, ~7 giờ); **TAPT** XLM-R (MLM trên text train + câu viết lại, rồi fine-tune; thăm dò) | khoảng 17h |
+| acc3 train5 (đẩy 12h55) | CafeBERT full (thừa) → XLM-R + 456 câu tổng hợp; PhoBERT aq câu hỏi v2 | **Xong 17h, không giúp** |
+| acc3 train6 (đẩy 17h20) | XLM-R + câu tổng hợp A/B/D (bỏ C) | **Xong 20h**: đơn 0,9144, ens không tăng |
+| acc4 train4 (đẩy 10h05) | XLM-R aq v2; TAPT | **Xong 18h50**: aq2 giữ, TAPT OOM |
+| acc4 train5 (đẩy 19h05) | TAPT bản sửa | **Xong 23h: loại** (đơn 0,9121 vs 0,9116 P 0,62; ens +tapt 0,9206 P 0,79) |
+| acc3 train7 (đẩy 19h05) | XLM-R aq v2 có weights + full | **Xong** (7,7 giờ): nested 0,9080; ens +aq2w 0,9206 (P 0,72) |
+| acc3 train8 (đẩy 22h10, user duyệt) | XLM-R + synthABD có weights (5 fold) + full (10 epoch = trung vị best epoch) — `dist/acc3/kernel8` đã soạn | **Xong**: 0,9150 (ngưỡng 0,5); ens thay aug 0,9207 (P 0,76), +aq2w 0,9210 (P 0,83) |
+
+**Treo máy đêm 11→12/11:** `/mnt/dual/vi-hotel-absa/overnight_1112.sh` chạy ngầm (setsid, log `overnight_1112.log`): chờ train5 → tải OOF/test_probs (không tải weights) vào `k4_5` + `runs/` → compare + ens_eval; chờ train7 → `k3_7` → ens_eval (+aq2w, +tapt, thay aug bằng synthABD); nếu có train8 → `k3_8` → ens_eval. Chỉ đọc từ Kaggle. Sáng 12/11: đọc log, quyết định theo mốc 0,9225.
+
+Các bước sau đó: xem **PLAN HIỆN HÀNH** bên dưới.
+
+### Chẩn đoán sâu (Fable 5.1, 11/11 14h–15h, trên OOF ensemble 8 model có weights = 0,9201)
+
+- **Lỗi FP ở nhãn yếu chủ yếu là lỗi phạm vi khía cạnh, không phải khen/chê:** FP mà nhãn thật nói khía cạnh KHÔNG được nhắc: tien_nghi_khen 78/102, tien_nghi_che 85/113, gia_tri_che 39/44, sach_se_che 41/55, vi_tri_che 30/54. 68/113 FP tien_nghi_che có phong_che=1 (lẫn tien_nghi ↔ phong).
+- **Quy ước thật của người gán ở tien_nghi là xác suất, không phải luật** (tỷ lệ nhãn thật khi review chứa từ): "tiện nghi" (n=474) → phong_nhac 75%, tien_nghi_nhac chỉ 54%; điều hòa/máy lạnh/tivi/tủ lạnh/nước nóng → phong 92–100% nhưng tien_nghi_nhac vẫn 28–41%; "cơ sở vật chất" → cả hai ~70%; wifi/thang máy → tien_nghi 96–99% (rõ). ⇒ trên một lớp review lớn, nhãn tien_nghi gần như tung đồng xu → không model nào vượt được. Giải thích vì sao bộ câu tổng hợp C (viết theo luật "thiết bị trong phòng → chỉ phong") làm tien_nghi_che giảm: nó cãi lại quy ước thật.
+- **Nền nhiễu:** 491/1565 ô sai (31%) là ô cả 8 model đều sai; oracle 8 model 0,975 nhưng mọi cách trộn (đều, majority, stacking, trọng số) đều không khai thác được → phần bất đồng giữa model là nhiễu, không có hệ thống.
+- **Không phải do cắt chuỗi:** chỉ 0,8% review > 256 token (57 ô sai). Review > 60 từ (17%) chiếm 32% ô sai vì nhiều khía cạnh, không vì bị cắt.
+- **Đã thử, không giúp (nested, 0 GPU):** giải mã có cổng nhac (α 0,5–4, ngưỡng 2 chiều): P ≤ 0,23 · kNN theo TF-IDF ký tự (cứng/mềm): P ≤ 0,30, test chỉ 0,3% review gần trùng train.
+- **Kết luận:** 0,94 ABSA-F1 macro nằm ngoài tầm với các cách hợp lệ; trần thực tế ≈ 0,925–0,93.
+
+### PLAN HIỆN HÀNH (ghi 11/11 17h30, đọc mục này trước nếu quên)
+
+**Tình hình:** bản đã nộp 05 = public 0,9210 (CV 0,9187). Ensemble tốt nhất có weights = 8 model, CV 0,9201 (chưa đủ nộp). Trần hợp lệ ≈ 0,925–0,93; 0,94 không đạt được (xem Chẩn đoán sâu). Mốc nộp lần 4: **CV ≥ 0,9225 và verify 0 ô lệch**.
+
+8 model gốc (có weights): phobert_la_e10_aug, xlmr_large_mean_e10, xlmr_large_la_e10, xlmr_large_la_e15_aug, xlmr_large_la_e15_s7, phobert_aq_e5_aug, bge_m3_la_e15_aug_v2, xlmr_large_la_e15_aug12_v2. So tập mới: `python scripts/ens_eval.py base=<8 run> "ten:+run_moi"`.
+
+| Bước | Việc | Trạng thái / thời điểm | Điều kiện đi tiếp |
+|---|---|---|---|
+| 1 | ~~Chấm TAPT, XLM-R aq v2 (acc4 train4)~~ | **Xong 18h50**: aq2 XLM-R giữ (ens 0,9210, P 0,91); TAPT hết VRAM | — |
+| 1b | ~~**TAPT bản sửa**~~ (xong 23h, loại) (đóng băng embedding từ + gradient checkpointing) `xlmr_large_tapt_la_e15_aug`, acc4 train5 | Đẩy 19h05, xong ~23h; `scripts/kaggle4 kernels output anhxuntrn/absa-kpw218-train5` | Giữ nếu ens +run P ≥ 0,9 |
+| 1c | **XLM-R aq v2 có weights** `xlmr_large_aq2_e5_aug_w` (5 fold, GPU0) + bản full `xlmr_large_aq2_e5_aug_w_full` (GPU1), acc3 train7 | Đẩy 19h05, xong ~03h 12/11 (5 fold × 5 epoch × ~19 phút) | Chạy lại nên kiểm tra lại ens (lệch ±0,001) |
+| 2 | ~~Chấm XLM-R + câu tổng hợp A/B/D (acc3 train6)~~ | **Xong 20h**: đơn 0,9144 (tốt nhất), ensemble không tăng (P ≤ 0,89) | — |
+| 3 | ~~Hướng thắng → train lại có weights~~ Xong 12/11 sáng: TAPT loại, aq2w +0,0005, synthABD_w thay aug +0,0006; abdw+aq2w 0,9210 (P 0,83) < 0,9225 | **Giữ bản 05.** Hướng còn lại duy nhất: xem "Nhiễu private và đề xuất cuối" (G1 → G2 → G3) | — |
+| 4 | ~~G1 go/no-go PhoBERT + A/B/D~~ **thua** (ens 0,9206, P 0,13) | 12/11 | — |
+| 5 | ~~G2~~ hủy. Thay bằng: verify bản 06 ứng viên (ens_10, 0,9216) → 0 ô lệch → **user quyết nộp lần 4** | 12/11 | 0 ô lệch |
+| 6 | Sau đó **dừng GPU**, dồn sức tái lập (cắt từ vựng, reproduce.py). Bản cuối = 05 hoặc 06 (cái nào public cao hơn) | 12–19/11 | — |
+
+### Nhiễu private và đề xuất cuối (12/11 8h, Fable 5.1) — ĐỌC TRƯỚC KHI LÀM GÌ VỀ ĐIỂM
+
+**Cơ sở:**
+- Nhiễu lấy mẫu 512 mẫu private: **std 0,0074, CI95 ±0,0145** (bốc 512 từ OOF 400 lần, ensemble 8 model). Bản abdw+aq2w so với base: +0,0011, P 0,62 trên 512 mẫu. ⇒ mọi cải thiện còn lại (+0,001–0,003) nhỏ hơn nhiễu 5–10 lần; thứ hạng quanh 0,92 phần lớn là may rủi. Ưu tiên bảo vệ 6 điểm tái lập/báo cáo.
+- Nhãn hiếm trong private: vi_tri_che ~23 dương (F1 0,831), gia_tri_che ~22 (0,863): sai 1 review lệch 2–4% F1 nhãn = 0,2–0,3% macro → đòn bẩy cao nhất. tien_nghi_khen/che (0,860/0,858) là nhiễu quy ước, không chữa được.
+- Bằng chứng duy nhất còn dùng được: câu tổng hợp A/B/D làm **model đơn** +0,003 (P 0,92), nhưng mới chỉ 1/8 model được học → thay 1 model trong ensemble chỉ +0,0006. Giả thuyết: cả ensemble cùng học thì được +0,001–0,003.
+- Không thêm model nữa: mỗi model +0,0005–0,001 (P < 0,9) đổi lấy +6 GB weights cho thầy.
+
+**Kế hoạch chi tiết (3 bước, có điểm dừng):**
+
+| Bước | Việc | Lệnh / file | Chi phí | Điều kiện đi tiếp |
+|---|---|---|---|---|
+| G1 | **Go/no-go**: PhoBERT LA aug + A/B/D, 5 fold, không lưu weights | Tạo `configs/phobert_la_e10_aug_abd.yaml` = `phobert_la_e10_aug.yaml` + `extra: [du_lieu_them.csv, du_lieu_them_tonghop_abd.csv]`, `save_weights: false`. Đẩy acc4 (Xuân, còn ~9 giờ): `dist/acc4/kernel6`, 1 config. Chấm: `ens_eval.py base=<8> "abd_pho:-phobert_la_e10_aug,+phobert_la_e10_aug_abd" "abd_pho_xlmr:-phobert_la_e10_aug,+phobert_la_e10_aug_abd,-xlmr_large_la_e15_aug,+xlmr_large_la_e15_aug_synthABD_w"` | ~1 giờ GPU; xong ~2 giờ sau khi đẩy | Thay cả 2 model: **P ≥ 0,9 và CV ≥ 0,9215** → G2. Không đạt → **dừng GPU, bản 05 là bản cuối**, sang phần tái lập |
+| G1b | Song song, không GPU: **đợt câu tổng hợp 2**, chỉ 2 bộ A2 (vi_tri_che) và B2 (gia_tri_che), ~150 câu/bộ, prompt như `docs/prompt_tong_hop.md` nhưng thêm ví dụ mẫu dạng "chê nhẹ/góp ý" và tình huống chưa có trong đợt 1 (đặt phòng qua app bị tính thêm, giá mùa cao điểm, taxi/grab khó gọi, đường đang sửa, xa sân bay…). Lọc bằng `scripts/build_synth.py` (dedup, TF-IDF ≥ 0,8, model bất đồng). Gộp với đợt 1 thành `du_lieu_them_tonghop_abd2.csv` | Tôi sinh + lọc, ~1–2 giờ | Chỉ dùng nếu G1 đạt. Đo riêng: XLM-R synthABD vs synthABD2 (5 fold, 3 giờ GPU) — giữ nếu vi_tri_che/gia_tri_che tăng và CV không giảm |
+| G2 | **Train lại các model còn lại với A/B/D (hoặc ABD2), có weights + full**, thay thế đúng vị trí trong ensemble 8 model: bge_m3_la_e15_aug, xlmr_large_mean_e10, xlmr_large_la_e10, xlmr_large_la_e15_s7, xlmr_large_la_e15_aug12, phobert_aq_e5_aug (aq2w đã có) | Mỗi model 2 config (`_abd_w`, `_abd_w_full`; epoch full = trung vị best epoch). Thứ tự ưu tiên theo đòn bẩy: PhoBERT LA (1,5 giờ) → bge-m3 (3,5 giờ) → XLM-R mean (3 giờ) → XLM-R la e10 (3 giờ) → s7 (3,5 giờ) → aug12 (3,5 giờ). Dừng giữa chừng được: ensemble "một phần ABD" vẫn hợp lệ | ~18 giờ GPU, quota tuần mới (~17/11) trên 3 tài khoản, chạy song song 2 notebook/tài khoản → ~1 ngày | Sau mỗi model: `ens_eval.py` thay model đó. Tổng ensemble **CV ≥ 0,9225, P ≥ 0,9 so với base 0,9201** → G3 |
+| G3 | Tải weights fp16 (đã cắt từ vựng nếu xong), `scripts/verify.py` từng run → 0 ô lệch; `submissions/06_abd/`; **user nộp lần 4** | Như quy trình bản 05 | 1 buổi | Public ≥ 0,9210 thì 06 là bản đại diện; thấp hơn thì bản 05 vẫn đại diện (không mất gì ngoài 1 lượt nộp) |
+
+**Mốc:** G1 đẩy ngay khi user duyệt (12/11); quyết định G1 cùng ngày. G2 từ 17/11 (quota mới), xong ≤ 19/11. **20/11 đóng băng** dù đang ở đâu. Kỳ vọng thực tế nếu G2 thắng: CV 0,922–0,923; 0,93 không với tới.
+
+**Không làm nữa (đã có bằng chứng):** thêm model (TAPT, aq2, seg…), seed, backbone mới, mẹo train, stacking/trọng số, kNN, cổng nhac, chưng cất, pseudo-label, sửa nhãn train, bộ C.
+
+### Đang làm 12/11 (user duyệt "làm đi, train GPU luôn")
+
+| Việc | Trạng thái |
+|---|---|
+| **Bản 06 ứng viên** `submissions/06_ens6_abd_aq2w/` (ens_10 = 05 với synthABD_w thay XLM-R aug, aq2w thay PhoBERT aq) | **Đã nộp lần 4 (10h36 12/11): public 0,9208** < 0,9210 của bản 05 → **bản 05 vẫn là bản đại diện** (zip nộp thầy dùng 05). CV hơn 0,003 nhưng public thua 0,0002 = nhiễu 220 mẫu |
+| Tải weights 2 run mới về (fp16) + verify | **Xong 10h02** (fp16, 12 file). Máy 2 lần khởi động lại sáng 12/11 do hết RAM (cắt từ vựng chạy song song với chuyển fp16) → không chạy 2 việc nặng cùng lúc |
+| **G1** acc4 train6: `phobert_la_e10_aug_abd_w` + `_full` | **Xong, THUA**: đơn nested 0,9015 vs 0,9003 (P 0,73); thay PhoBERT LA trong ens_10 → 0,9206 (P 0,13); thêm vào → 0,9191. **Dừng G2, dừng GPU.** Câu tổng hợp không truyền sang ensemble |
+
+**Cắt bảng từ vựng — xong và đã kiểm (12/11 10h40):** `src/weights_io.py` (load_weights tự nhận file gọn, save_compact), `scripts/pack_weights.py --runs ... --out DIR`, `src/predict.py` dùng load_weights. Giữ token đặc biệt + mọi token khi mã hóa test + train theo config. XLM-R giữ 3.706/250.006 dòng: 2,24 GB fp32 → **0,57 GB**; PhoBERT giữ ~6.760/64.005: → 0,17 GB. Dự đoán **giống hệt từng bit** so với fp16 đầy đủ (3 file thử: XLM-R LA, PhoBERT LA, PhoBERT aq). Ước tính nộp: bản 05 ~16 GB, bản 06 ~18 GB.
+
+**Kiểm lần cuối trước khi dọn ổ (12/11 15h):** hiệu chỉnh ngưỡng theo lệch phân bố lời chê (test ~0,67× train) đo trên OOF bản 05: +0,0005–0,0012 trên phân bố giả lập → không đáng nộp. Không còn hướng tăng điểm nào cần tới weights ngoài bản đại diện; các thử nghiệm sau này (nếu có) chỉ cần `oof.npy`/`test_probs.npy` (nhỏ). **Đã xóa (user duyệt 15h)** thư mục `weights/` của: xlmr_large_la_e15, phobert_la_e10, phobert_aq_e5 (bản 02/04), k12out fgm/kd03/kd05, k14out bge_m3 full, k14out aug12 fp32 (đã có fp16 trong `runs/xlmr_large_la_e15_aug12_v2`). Giữ: weights bản 05 (fp32, 12 thư mục), bản 06/07 (fp16). Ổ còn 38 GB.
+
+**ViSoBERT chạy lại cho công bằng (13/11 ~0h, user duyệt):** tìm tài liệu → ViSoBERT ngang/hơn PhoBERT trên ABSA khách sạn tiếng Việt; lần chạy 9/11 (mean, 5 epoch, chưa aug) 0,77 còn đang tăng ở epoch 5; tokenizer cắt từ thành phụ âm đầu + vần (1,85 token/từ) nên học chậm. Đẩy acc4 train7: `configs/visobert_la_e15_aug.yaml` (LA, aug, 15 epoch, lr 3e-5, max_len 320), ~1 giờ. Giữ nếu ens (base = 05 6 model) P ≥ 0,9; kỳ vọng +0,001–0,003. **Kết quả 0h25 13/11: CV 0,8275 (fold 0,81–0,84), loss train xuống 0,02 mà F1 kẹt → model không hợp dữ liệu này; ens +visobert 0,9174 (P 0,11) → loại hẳn.** Tài liệu ViSoBERT mạnh là trên bộ UIT-ABSA (nhãn khác, F1 ~0,74–0,80), không áp dụng được. Các kỹ thuật khác tìm được (contrastive, label smoothing, R-Drop, MARG): đã làm tương đương hoặc kỳ vọng dưới nhiễu.
+
+**Đóng gói bản 05 — XONG (12/11 23h17):** `/mnt/dual/vi-hotel-absa/pack05` (16 GB, 36 file fp16 + cắt từ vựng, kèm config/oof/test_probs mỗi run). `python scripts/reproduce.py --pack <pack05> --ensemble submissions/05_ens6_full/ensemble.json --ref submissions/05_ens6_full/submission.csv` → **submission.csv giống hệt từng byte bản 05**; suy luận 6,5 phút trên RTX 4050. md5 36 file: `submissions/05_ens6_full/weights_md5.txt`. Còn lại: thêm bước tải theo link + kiểm md5 vào reproduce.py khi có link Drive; chạy thử trong venv sạch.
+
+**Phản hồi Fable bản 3 (12/11 16h) — đã kiểm:**
+- Thang logit bản full so với OOF: lệch −9% đến +7% std (dưới mức 15% Fable đặt) → không chỉnh. Public ≈ CV cũng xác nhận.
+- Ô sát ngưỡng bản 05: 11 ô |p − ngưỡng| < 0,002; 52 ô < 0,01 → khi đóng gói kèm file xác suất test và ghi trong HUONG_DAN.md cách đối chiếu nếu GPU khác làm lật vài ô sát ngưỡng.
+- Lần nộp cuối "ens_10 + ngưỡng chê ×0,7": đo trên OOF **giảm** (0,9216 → 0,9188; giả lập ×0,67: 0,9090 → 0,9080) → không nộp (`submissions/08_ens10_che07`, giữ làm bằng chứng). Code: `fit(..., che_weight)`, `make_submission.py --che-weight` (mặc định 1,0, kết quả cũ không đổi).
+- Làm sạch nhãn train: không làm — cần đọc text train hàng loạt (Claude không được, user mất ~1 ngày), probe 1 fold không phát hiện được +0,002 (std fold ~0,005), và đã loại trước đó vì đi ngược quy ước người gán.
+- **Chốt: dừng tối ưu điểm, bản 05 là bản cuối; chuyển sang đóng gói tái lập.**
+
+**Bản 07 (12/11 chiều, user duyệt):** `submissions/07_ens4_greedy/` = 4 model chọn tham lam (XLM-R synthABD_w + XLM-R aug12_v2 + XLM-R s7 + PhoBERT câu hỏi), CV 0,9218, verify **0 ô lệch**, nhẹ ~11 GB. Đề không giới hạn số lần nộp → nộp làm vé thử: public > 0,9210 thì 07 thành bản đại diện (bộ nộp nhẹ hơn), không thì giữ 05. **Đã nộp lần 5 (14h28 12/11): public 0,9180** → giữ bản 05. Ba bản CV 0,9187–0,9218 cho public 0,9180–0,9210: public không phân biệt được → **dừng nộp thử**, bản 05 là bản cuối.
+
+**Chốt sau lần nộp 4 (12/11 10h40):** đã nộp 4/5–7 lần (0,9102 · 0,9199 · **0,9210 (05, đại diện)** · 0,9208 (06)). Bản 06 hơn CV +0,003 mà public vẫn thua → public 220 mẫu không phân biệt được các bản ~0,92. **Dừng GPU, không nộp thêm** trừ khi có bước nhảy CV lớn (≥ +0,01, không còn hướng nào làm được). Từ giờ: tái lập bản 05 (đóng gói weights gọn bằng `pack_weights.py`, `reproduce.py`, md5, chạy thử như thầy). Weights bản 06 giữ để làm bảng so sánh trong báo cáo.
+
+### Phản biện plan G1–G3 (Opus, 12/11 9h)
+
+- **Lập luận nhiễu bị phóng đại:** mọi nhóm chấm trên **cùng** 512 mẫu → phần nhiễu chung triệt tiêu khi so thứ hạng; nhiễu liên quan là nhiễu **ghép cặp** ~0,003 (std hiệu đo được 0,0031), không phải ±0,0145. Cải thiện +0,002–0,003 vẫn có nghĩa với thứ hạng.
+- **Sai gốc so sánh:** bản đại diện là **05 (6 model, nested 0,9187)**, không phải ensemble 8 model 0,9201 (8 model còn nặng hơn 05 ~10 GB). Đo trên tập 6 model của 05:
+  - thay XLM-R aug bằng synthABD_w: 0,9185 (P 0,46)
+  - thay PhoBERT aq bằng XLM-R aq2w: 0,9197 (P 0,77); aq2 bản cũ thay: 0,9188
+  - **thay cả hai: 0,9216 (P 0,99 so với 05)** — vẫn 6 model, weights đã có đủ (train7, train8), không tốn thêm GPU. Lưu ý: từng phần riêng gần 0 mà gộp +0,003 → có phần may/chọn tổ hợp (thử ~6 tổ hợp); kỳ vọng thật ~+0,001–0,002. Chi phí tái lập: +~5 GB (PhoBERT aq → XLM-R large) và +~7 phút suy luận T4 (aq2 chạy 7 lượt/review).
+- **G1b nhắm gia_tri_che bằng bộ B2 mâu thuẫn số liệu:** bộ B đợt 1 làm gia_tri_che **−0,007** trên model đơn; chỉ bộ A (vi_tri_che +0,022) có tác dụng rõ. Nếu làm đợt 2 thì chỉ A2.
+- **G1 không lưu weights là lãng phí:** PhoBERT rẻ (~1,5 giờ cả weights + full), nên chạy thẳng bản có weights để khỏi chạy lại và khỏi lệch do GPU.
+- **G2 (18 giờ GPU) bằng chứng yếu:** trên tập 05, thay bằng bản A/B/D cho P 0,46 → lợi ích model đơn không truyền sang ensemble. Chỉ làm nếu G1 thắng rõ.
+- Mốc 0,9225 đặt theo gốc 8 model; theo gốc 05 thì cần quyết lại (xem đề xuất 12/11 9h trong chat): ứng viên **06 = 05 với synthABD_w thay XLM-R aug + aq2w thay PhoBERT aq** (CV 0,9216).
+
+### Timeline 12/11 → 29/11 (ghi 11/11 23h20; hai ưu tiên: điểm + tái lập hợp lý)
+
+| Thời điểm | Điểm (GPU Kaggle) | Tái lập (laptop) |
+|---|---|---|
+| Đêm 11→12/11 | Script `overnight_1112.sh` tự chấm train7 (aq2 có weights) + train8 (synthABD có weights) | — |
+| **Sáng 12/11** | Đọc `overnight_1112.log`. Ens ≥ 0,9225 (P ≥ 0,9) → tải weights, verify 0 ô lệch, tạo `submissions/06`, user nộp lần 4. Không → giữ 05 | — |
+| 12–14/11 | Hướng cuối: **câu tổng hợp A/B/D cho các model khác** (PhoBERT LA, bge-m3, XLM-R mean; 5 fold, chưa lưu weights) bằng quota còn lại tuần này (Xuân ~9 giờ, Thức ~5 giờ). Đo thay từng model tương ứng trong ensemble | Cắt bảng từ vựng + verify 0/10.248 ô trên 36 file bản 05; viết `scripts/reproduce.py` (tải + md5 + suy luận + so); đo thời gian suy luận CPU trên 1 file rồi ngoại suy |
+| 15–19/11 | Chỉ nếu 12–14/11 có hướng thắng: train lại có weights + full bằng quota tuần mới (~17/11), ghép, verify, có thể nộp lần 5. Không thắng → dừng GPU, bản 05 là bản cuối | Upload weights fp16 đã cắt lên link, ghi md5; thử `reproduce.py` tải từ link |
+| **20/11** | **Đóng băng mô hình.** Bản đại diện = lần nộp public cao nhất | — |
+| 20–28/11 | — | Đóng gói (user nhắc mới làm): `submission.ipynb`, `HUONG_DAN.md`, `cau_hinh_may.md`, gộp `du_lieu_them.csv` + prompt, upload weights fp16 đã cắt, md5. **Chạy thử như thầy** trên môi trường sạch (venv mới, chỉ zip + link) → 0 ô lệch |
+| 29/11 | Nộp `KPW2.18.zip` | Sau hạn: xóa dataset Kaggle 3 tài khoản, thu hồi token |
+
+Quota ước tính sau đợt này: Thức (acc3) dùng ~21/30 giờ, Xuân (acc4) ~17/30 giờ.
+
+**Nếu cả 3 hướng ở bước 1–2 đều thua:** bản 05 là bản cuối trừ khi hướng "A/B/D cho các model khác" (Timeline 12–14/11) thắng. Ngoài hướng đó không còn hướng nào đáng tốn GPU (đã loại: thêm backbone, thêm seed, mẹo train, trọng số, kNN, cổng nhac, pseudo-label, sửa nhãn). Quota tuần mới (từ ~17/11, ~90 giờ) chỉ dùng nếu bước 1–2 có hướng thắng cần nhân seed.
+
+**Mốc cứng:** 20/11 đóng băng mô hình. 20–28/11 báo cáo (user sẽ nhắc; chưa làm trước). 29/11 hạn nộp. Cuối cùng: xóa dataset trên 3 tài khoản Kaggle, thu hồi token (token Thức/Xuân đã lộ trong chat).
+
+### Quyết định của user (11/11)
+
+- **Không dùng pseudo-label**, không hỏi thầy về pseudo-label hay con số 0,94.
+- Bỏ tài khoản 2 `kgvanan`; đã xóa 2 dataset và 1 notebook trên đó (11/11 ~10h15).
 
 ### Mục tiêu và dự đoán thật
 
-| Mức CV | Xác suất ước lượng |
+| Mức CV (ABSA-F1 macro 14 nhãn) | Xác suất ước lượng |
 |---|---|
 | 0,921–0,927 (kỳ vọng) | khoảng 60% |
-| ≥ 0,93 | khoảng 10–15% |
+| 0,925–0,93 với CafeBERT/TAPT/aq v2 thắng | khoảng 25% |
 | ≥ 0,94 | dưới 5% |
 
-Không hứa 0,94: mỗi hướng còn lại chỉ thêm +0,002–0,01 và các mức tăng chồng lấn nhau.
+### Hạ tầng
 
-### Hạ tầng: 2 tài khoản chạy song song
-
-- Mỗi tài khoản chạy 1 notebook với 2 GPU T4, mỗi GPU một hàng đợi config (`kaggle/run_train.py`). Hai tài khoản chạy cùng lúc = **4 GPU**, thời gian chờ mỗi đợt giảm khoảng một nửa.
-- Quota tính riêng từng tài khoản (khoảng 30 giờ/tuần). Tài khoản 1 tuần này còn khoảng 9 giờ; tài khoản 2 còn trọn 30 giờ.
-- Chia việc: tài khoản 1 chạy model XLM-R large (nặng); tài khoản 2 chạy PhoBERT (nhẹ, nhiều thí nghiệm nhỏ).
-- Laptop: viết code đợt sau, kiểm tra tái lập, viết notebook và báo cáo trong lúc chờ GPU.
-
-### Lộ trình
-
-| Đợt | Thời gian | Tài khoản 1 (andrew1805) | Tài khoản 2 (kgvanan) | Laptop / Claude |
-|---|---|---|---|---|
-| 1 | 11–12/11 (khoảng 4 giờ) | GPU 0: `multilingual-e5-large` LA + aug; GPU 1: `bge-m3` LA + aug (backbone mới để ensemble đa dạng hơn) | GPU 0: PhoBERT LA + aug12 + **FGM**; GPU 1: **distillation** PhoBERT (nested: mỗi fold ngoài, model thầy học 4 fold trong để sinh nhãn mềm, rồi model trò học nhãn trộn) | Code FGM + distillation; viết 300–500 câu tổng hợp cho quy ước ngầm (chỉ từ mô tả quy ước, không dùng review thật); bắt đầu notebook nộp |
-| 2 | 13–15/11 | Train lại các model XLM-R large của ens_06 với kỹ thuật thắng ở đợt 1 + aug12 | PhoBERT với kỹ thuật thắng; thử dữ liệu tổng hợp (có/không, ghép cặp) | Ensemble trên OOF, chọn cấu hình |
-| 3 | 16–18/11 | Bản train toàn bộ dữ liệu cho các model trong ensemble cuối | (như tài khoản 1, chia đôi danh sách) | Tải weights, verify 0 ô lệch, tạo bản nộp |
-| — | 20/11 | **Đóng băng**: không thử kỹ thuật mới | | |
-| — | 20–28/11 | | | Báo cáo, `HUONG_DAN.md`, `cau_hinh_may.md`, zip |
+- Kaggle T4×2, mỗi notebook 2 hàng đợi config (`kaggle/run_train.py`); mỗi tài khoản chạy được 2 notebook cùng lúc. Giới hạn output 20 GB/notebook → mỗi notebook tối đa 1 run large có lưu weights 5 fold (~11 GB).
+- Tài khoản 1 `andrew1805` (`.venv/bin/kaggle`): gần hết quota tuần này, có lại tuần sau.
+- Tài khoản 3 `huynhtun812` (Huỳnh Bá Thức, `scripts/kaggle3`, có internet): 30 giờ/tuần, đã dùng ~6 giờ, đợt 3 dùng thêm ~10 giờ.
+- Tài khoản 4 `anhxuntrn` (Trần Thị Anh Xuân, `scripts/kaggle4`, có internet, dataset private 403 khi không đăng nhập): 30 giờ/tuần, từ 11/11 10h chạy đợt 3.
+- Tài khoản 2 `kgvanan`: **bỏ** (user quyết 11/11), đã xóa dataset và notebook trên đó. Dùng 3 tài khoản của 3 thành viên: 1, 3, 4.
+- Laptop: train PhoBERT base được (~44 s/epoch) nhưng RAM 6 GB; ưu tiên Kaggle theo yêu cầu user, laptop dùng để verify, lọc dữ liệu, viết notebook.
+- Mốc: 20/11 đóng băng; 20–28/11 báo cáo, `HUONG_DAN.md`, `cau_hinh_may.md`, zip.
 
 ### Quy tắc giữ/bỏ và nộp
 
@@ -53,15 +458,59 @@ Không hứa 0,94: mỗi hướng còn lại chỉ thêm +0,002–0,01 và các 
 - Kiểm tra: suy luận lại trên laptop bằng float32, so với Kaggle: phải 0 ô lệch (bản 05 đã đạt).
 - Thời gian khi thầy chạy `TRAIN=False`: chỉ suy luận 732 review, khoảng 10–15 phút trên GPU (9 run mất khoảng 6 phút trên RTX 4050), 1–2 giờ nếu chỉ có CPU. Train lại từ đầu (`TRAIN=True`) khoảng 30–40 giờ GPU, không bit-exact trên phần cứng khác (CV lệch khoảng ±0,002); weights mới là bằng chứng tái lập.
 
+### Dung lượng weights và cách nộp (đo 11/11 21h trên 6 model bản 05, suy luận lại cả 36 file trên laptop)
+
+> **User quyết 11/11 23h15: hai ưu tiên song song — (1) điểm cao, (2) tái lập giống hệt và hợp lý cho thầy.** Chỗ chứa Drive user tự lo, nhưng phải tính công sức của thầy khi tải và chạy (đặt mình vào vị trí thầy nhận ~30 GB, 36 file).
+>
+> Việc tái lập (làm trong tuần đóng gói, có thể làm sớm):
+> 1. Weights lưu **fp16** (đã đo 0 ô lệch với bản 05).
+> 2. **Cắt bảng từ vựng** (giữ hàng embedding của token có trong train + test, nạp lại điền 0) → ~29 → ~17 GB; bắt buộc đo lại 0/10.248 ô lệch trên cả 36 file.
+> 3. **Một lệnh** `python scripts/reproduce.py`: tự tải từng file (gdown) + kiểm md5 → suy luận → so `submission.csv`, in số ô lệch.
+> 4. **Chỉ nộp zip + link tải weights (user quyết 11/11 23h25)**, không làm phương án Kaggle cho thầy. Link là nguồn duy nhất → md5 từng file, thử tải lại toàn bộ từ link trước khi nộp.
+> 5. `HUONG_DAN.md` ghi rõ GPU cần, thời gian có GPU (~10–25 phút) và chỉ CPU (ước tính 3–6 giờ, đo thật trước khi ghi); zip chỉ chứa code + link + md5.
+> 6. Ensemble mới (bản 06) phải hơn bản 05 **rõ rệt** (mốc 0,9225, P ≥ 0,9) mới đáng thêm model; cân nhắc dung lượng/thời gian suy luận mỗi model thêm (~3–5 GB, ~2 phút GPU).
+
+| Phương án | Khác `submissions/05` (ô / 10.248) | Dung lượng 6 model |
+|---|---|---|
+| A. Hiện tại: 5 fold + full, fp32 | 0 | ~59 GB |
+| **A16. 5 fold + full, lưu fp16** | **0** (tái lập y hệt) | **~29 GB** |
+| B16. Chỉ full, fp16 | 32 | ~4,7 GB |
+| C. Chỉ 5 fold, fp32 | 44 | ~49 GB |
+| D16. 2 fold + full, fp16 | 25 | ~15 GB |
+| E16. 1 fold + full, fp16 | 32 | ~10 GB |
+(Tham chiếu: bản 04 và 05 khác nhau 64 ô.)
+
+- **Lưu fp16 an toàn tuyệt đối** cho bản 05: 0 ô lệch, giảm một nửa. Luôn lưu weights nộp thầy ở fp16 (nạp lại vào model fp32 như cũ). Ensemble mới phải đo lại 0 ô lệch trước khi chốt.
+- Bỏ bớt fold/full **đổi dự đoán** (25–44 ô) → không áp dụng được cho bản đã nộp; chỉ dùng được nếu bản nộp mới được tạo ngay từ đầu theo cách đó (không đo được trên OOF, chỉ public).
+- **Đề xuất 11/11 22h30 — cắt bảng từ vựng (chưa làm, chờ user):** embedding từ chiếm ~46% tham số XLM-R large/bge-m3 (250k × 1024) và ~36% PhoBERT base (64k × 768), nhưng suy luận chỉ dùng các token xuất hiện trong text train + test sau tokenize (vài chục nghìn). Lưu riêng các hàng embedding được dùng (chỉ số + giá trị), lúc nạp dựng lại ma trận đầy đủ (hàng khác = 0) → **dự đoán y hệt, 0 ô lệch** (không đổi tokenizer, không đổi phép tính). Ước tính bản 05: ~29 GB → **~17–18 GB**; 9 model ~49 → ~28 GB. Chỉ tính tập id token từ test, không in text. Kết hợp với chia link Drive theo 3 tài khoản thành viên.
+- **Ensemble nhỏ (đo 11/11 22h45, nested, trộn đều):** 1 model tốt nhất (XLM-R synthABD) 0,9143 · **XLM-R synthABD + PhoBERT LA aug = 0,9185** (P 1,00 so với 1 model; ~8 GB fp16, ~5 GB sau cắt từ vựng) · +XLM-R aug 0,9192 (3 model) · ensemble 8 model ~0,920. Các cặp khác (PhoBERT aug12/synth/s7, +bge) 0,914–0,918: dao động ±0,003, cặp 0,9185 được chọn sau ~10 lần thử nên hơi lạc quan. Chưng cất về 1 model đã thử (0,901–0,903): thua. Muốn nộp bản nhẹ phải nộp nó lên trang chấm và public ≥ bản 05 (0,9210) mới thành bản đại diện.
+- Bản 05 cần ~29 GB; ensemble 9 model dự kiến ~49 GB fp16 → vượt Drive miễn phí 15 GB. Cần chọn nơi chứa (xem đề xuất trong chat 11/11 21h): chia theo tài khoản Drive của 3 thành viên, Drive tài khoản trường, hoặc dataset Kaggle private chia sẻ cho thầy.
+- Công cụ đo: `/mnt/dual/vi-hotel-absa/store_test/` (infer_all.py, compose.py, xác suất từng file).
+
+### Đối chiếu yêu cầu nộp (đề mục 6–8, kiểm 11/11)
+
+| Yêu cầu | Hiện trạng | Việc cần làm / rủi ro |
+|---|---|---|
+| `submission.ipynb` đã chạy, còn output | Chưa có | Tuần 20–28/11 (user nhắc mới làm) |
+| `HUONG_DAN.md`, `cau_hinh_may.md` | Chưa có | Như trên; ghi rõ 2 chế độ TRAIN=False (~15–25 phút GPU) / TRAIN=True (~30–35 giờ GPU, lệch ±0,002 do GPU) |
+| `requirements.txt` có phiên bản Python | Có (`# Python 3.12`) | Kiểm lại khớp bản Kaggle (transformers 5.22.2) |
+| Weights + link tải | fp16 tái lập đúng 0 ô lệch | 6 model ≈ 29 GB, 9 model ≈ 49 GB > 15 GB Drive → **rủi ro lớn nhất**: mỗi model thêm vào ensemble là thêm ~5 GB và thời gian suy luận cho thầy. Ensemble mới phải hơn rõ mới đáng |
+| `submission.csv` = file public cao nhất | Hiện là bản 05 (0,9210) | Nộp lần 4 chỉ thay bản đại diện nếu public cao hơn; bản nào đại diện thì phải tái lập đúng bản đó |
+| **Một** file `du_lieu_them.csv` + công cụ + prompt | Đang có nhiều file (`du_lieu_them.csv`, `_v12`, `_v2`, `_tonghop`, `_tonghop_abd`) | Gộp các file mà bản đại diện dùng vào 1 file `du_lieu_them.csv` có cột `nguon` (paraphrase / tổng hợp), code đọc theo cột; prompt (`docs/prompt_tong_hop.md` + prompt paraphrase) đưa vào notebook; báo cáo hiệu quả (synthABD: đơn +0,003, ens ±0) |
+| Tách validation đúng | `data/folds.csv`, nested threshold | Ghi rõ câu viết lại theo fold câu gốc; TAPT dùng text train không nhãn |
+
 ### Đã loại
 
 | Hướng | Lý do |
 |---|---|
 | Qwen/Llama + LoRA | Đề dòng 110 nêu tên Qwen, Llama và cấm đưa text test vào LLM: rủi ro 0 điểm cả nhóm |
 | XLM-R XL (3,5 tỷ tham số) | Suy luận float32 cần khoảng 14 GB VRAM: laptop không verify được, máy thầy có thể không chạy nổi |
-| Pseudo-label test, dữ liệu ngoài | Chưa được thầy cho phép |
+| Pseudo-label test | User quyết không dùng (11/11) |
+| Dữ liệu ngoài (VLSP 2018…) | Chưa được phép; có thể chứa chính review test → không dùng |
+| Loss chống nhiễu (GCE, co-teaching), sửa nhãn train | Đi ngược mục tiêu học đúng quy ước gán nhãn của người chấm |
 | Viết lại toàn bộ 4.688 review | Ensemble gần như không tăng (+0,001–0,002), tốn nhiều token; để cuối nếu còn thời gian |
 | ASL, LLRD, EMA, pos_weight chê, PhoBERT-large, mDeBERTa, stacking, thêm seed | Đã thử, không tăng |
+| Distillation (nhãn mềm từ thầy nested), multilingual-e5-large, FGM | Đợt 1 (11/11): không tăng ensemble |
 
 ## 1. Mục tiêu và nguyên tắc
 

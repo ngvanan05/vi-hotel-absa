@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Chạy Kaggle CLI bằng tài khoản Kaggle thứ 4 (token ở ~/.kaggle/access_token_4, ngoài repo). Dùng: scripts/kaggle2 kernels list --mine
+cd "$(dirname "$0")/.."
+export KAGGLE_API_TOKEN="$(cat ~/.kaggle/access_token_4)"
+exec .venv/bin/kaggle "$@"

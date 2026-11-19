@@ -4,6 +4,8 @@ data/*
 Data_ABSA_forStudent/
 # Bản sao dữ liệu để upload lên Kaggle
 dist/
+# Output tải từ Kaggle về (weights, oof, log — dẫn xuất từ dữ liệu của thầy)
+dl_tmp/
 
 # Kết quả chạy và mô hình
 runs/
@@ -29,3 +31,6 @@ __pycache__/
 .idea/
 .claude/
 
+
+# Có trích đoạn text review train (lý do đề xuất sửa nhãn R1) — không đưa lên Git (quy tắc 5, 7)
+scripts/build_de_xuat.py

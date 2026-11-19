@@ -1,0 +1,26 @@
+name: xlmr_xl_lora_la_e8_abd
+# XLM-R XL (3,5 tỷ tham số, encoder như XLM-R large): đóng băng ở fp16, chỉ học LoRA r16 trên mọi lớp Linear + head
+backbone: facebook/xlm-roberta-xl
+revision: aa5d120255845efeebc9b7f42822a1dd0f9ece9d  # ghim phiên bản trên Hugging Face
+head: label_attention
+max_len: 256
+batch_size: 8
+grad_accum: 2
+epochs: 8
+patience: 3
+lr_encoder: 2.0e-4  # LR của LoRA (encoder đóng băng)
+lr_head: 1.0e-3
+warmup: 0.1
+weight_decay: 0.01
+dropout: 0.1
+seed: 42
+segment: false
+extra: [du_lieu_them.csv, du_lieu_them_tonghop_abd.csv]  # như xlmr_large_la_e15_aug_synthABD_w (model đơn tốt nhất)
+base_fp16: true
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  targets: [attention.self.query, attention.self.key, attention.self.value, attention.output.dense, intermediate.dense, output.dense]
+grad_ckpt: true
+ckpt_tokens: 700  # chỉ checkpoint batch > 700 token (8 review × ~88 token)

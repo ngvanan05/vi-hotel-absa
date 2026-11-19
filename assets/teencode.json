@@ -1,0 +1,11 @@
+{
+  "_ghi_chu": "Từ điển teencode do Claude soạn từ hiểu biết chung về tiếng Việt (không nhìn review); chỉ giữ mục rõ nghĩa và có trong train (đếm bằng code, 14/11/2026). Áp dụng sau normalize(), theo ranh giới từ.",
+  "ko": "không", "k": "không", "kg": "không", "kh": "không", "khg": "không", "hok": "không", "hk": "không", "hông": "không",
+  "nv": "nhân viên", "nvien": "nhân viên",
+  "ks": "khách sạn", "ksan": "khách sạn",
+  "đc": "được", "dc": "được",
+  "vs": "với", "gđ": "gia đình", "mn": "mọi người", "mng": "mọi người", "cx": "cũng",
+  "bt": "bình thường", "bth": "bình thường", "j": "gì", "v": "vậy", "r": "rồi", "lun": "luôn", "wa": "quá",
+  "ng": "người", "trc": "trước", "sd": "sử dụng", "đt": "điện thoại", "thik": "thích", "tks": "cảm ơn",
+  "oke": "ok", "nhìu": "nhiều", "5*": "5 sao", "4*": "4 sao", "3*": "3 sao"
+}
