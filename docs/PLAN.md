@@ -18,6 +18,15 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 (Opus 5.5): R4 ViSoBERT + R4 PhoBERT có câu tổng hợp về; commit 2ac83cc đã push
+
+> `visobert_la_e10_clause` nested 0,8450, tương quan 0,860 với cả XLM-R lẫn R4 PhoBERT (đa dạng thật);
+> `phobert_la_e10_clause_syn` nested 0,8605, tương quan 0,966 với R4 PhoBERT gốc (gần trùng). OOF: thêm vào bản 21
+> đều ≤ base (0,9223 / 0,9221) — nhưng OOF luôn đánh giá thấp R4. Dựng 2 bản chê ×0,7 chưa nộp:
+> `26_ens13_viso_che07` (bản 21 + R4 ViSoBERT; khác 21: 29 ô), `27_ens12_syn_che07` (R4 PhoBERT → bản có câu tổng hợp; 24 ô).
+> mDeBERTa mệnh đề (anhxuntrn/train15) còn chạy. Commit: `scripts/build_de_xuat.py` bị ignore vì chứa trích đoạn review
+> train (quét 8-gram toàn bộ file commit: 0 trùng train/test). Repo GitHub riêng tư.
+
 ### 19/11 22:30 (Opus 5.5): R4 với backbone khác + câu tổng hợp — đang train (không dùng LLM)
 
 > Bài học từ public: thứ tăng điểm là model KHÁC kiểu sai mà không quá yếu (R4 PhoBERT tương quan 0,860 → +; thêm R4
