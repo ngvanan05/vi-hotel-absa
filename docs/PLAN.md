@@ -18,6 +18,11 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 (Opus 5.5): nộp #29–#30 → 0,9257 (R4 ViSoBERT) / 0,9300 (R4 PhoBERT + câu tổng hợp). Đại diện vẫn 21 (0,9335)
+
+> Thêm R4 thứ ba (ViSoBERT) làm public giảm (0,9257) dù đa dạng — cùng kết luận với #26–#28: phần R4 đã đủ ở
+> 1 PhoBERT + 1 XLM-R. 10/10 bản có R4 ≥ 0,9251. Hai bản mới chỉ khác bản 21 ở vài ô nhãn hiếm (gia_tri_che).
+
 ### 20/11 (Opus 5.5): R4 ViSoBERT + R4 PhoBERT có câu tổng hợp về; commit 2ac83cc đã push
 
 > `visobert_la_e10_clause` nested 0,8450, tương quan 0,860 với cả XLM-R lẫn R4 PhoBERT (đa dạng thật);
