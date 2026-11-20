@@ -18,6 +18,15 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 22:30 (Opus 5.5): nhóm khác public 0,9399 → bù lệch phân bố phía KHEN (đối xứng với chê ×0,7)
+
+> Public suy ra từ P/R (12/11): tổng khen ≈ 1,27 × train (gia_tri 1,36, an_uong 1,25, tien_nghi 1,24; mọi nhãn > 1), chê ≈ 0,74×.
+> Mới chỉ bù phía chê. Thêm `khen_weight` vào `src/threshold.fit` và `--khen-weight` vào `make_submission.py`.
+> Chọn mức trên OOF (không dò public): ensemble bản 21 (ens_19), ngưỡng nested — khen ×1,27 tăng CV thường +0,0005
+> (0,9232 → 0,9237) và CV giả lập test (khen ×1,27, chê ×0,74) +0,0009. Dựng (chưa nộp):
+> `30_ens12_Xavg_che07_khen127` (khác 21: 49 ô; ô khen=1: 1541 → 1590) và `31_ens12_Xavg_che07_khen14` (59 ô).
+> Song song: đang tải + đóng gói weights 6 thành viên bản 21 vào pack21 (R4 PhoBERT xong).
+
 ### 20/11 22:10 (Opus 5.5): nộp #31 `29_ens13_qwen_che07` (bản 21 + Qwen) → public 0,9318 < 0,9335
 
 > Bản đại diện vẫn `21_ens12_Xavg_che07` (không có Qwen) → không phụ thuộc câu trả lời của thầy về LLM. User đã soạn thư
