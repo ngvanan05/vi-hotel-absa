@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 21/11 00:25 (Opus 5.5): 6 bản `_full` XONG → dựng `32_ens12_Xavg_full_che07` (chưa nộp)
+
+> train29 + train18 không lỗi. Tương quan dự đoán test _full ~ 5 fold: 0,975–0,983 (6 _full cũ 0,969–0,987) → bình thường.
+> `xlmr_large_la_e10_clause_avg2_full` = trung bình 2 bản full R4 XLM-R. Bản 32 = bản 21 nhưng đủ 12 _full, chê ×0,7;
+> khác bản 21: 12 ô. Nếu bản 32 thành đại diện: cần thêm weights `full.safetensors` của 6 run mới (Kaggle train29, train18).
+> Hàng đợi tải weights bị ngắt khi phiên kết thúc (run 2 dở 6,4 GB) → xóa phần dở, chạy lại.
+
 ### 20/11 22:35 (Opus 5.5): train bản `_full` cho 6 thành viên bản 21 chưa có — đang chạy
 
 > Đòn bẩy có bằng chứng chưa dùng hết: test = 0,5 × trung bình 5 fold + 0,5 × model train 100% dữ liệu (`_full`); bản 04 → 05
