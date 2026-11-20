@@ -203,6 +203,13 @@ def train_fold(cfg, fold_id, df, fold, tok, data, run_dir, device):
                     opt.step()
                 sched.step()
                 opt.zero_grad(set_to_none=True)
+        if not len(rev_va):  # train toàn bộ dữ liệu (full): số epoch cố định, giữ trọng số epoch cuối
+            secs = time.time() - t0
+            rows.append({"fold": fold_id, "epoch": epoch + 1, "loss": round(loss_sum / len(batches), 4), "absa_f1": float("nan"), "seconds": round(secs, 1)})
+            print(f"toàn bộ dữ liệu, epoch {epoch + 1}: loss {rows[-1]['loss']:.4f} | {secs:.0f}s", flush=True)
+            best_epoch = epoch + 1
+            best_state = {k: v.detach().cpu().clone().contiguous() for k, v in model.trainable_state().items()}
+            continue
         probs = review_max(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, dtype), va_owner, len(rev_va))
         f1 = score_oof(va_df, to_binary(probs), n_boot=1)["ABSA_F1"]
         secs = time.time() - t0
@@ -218,7 +225,8 @@ def train_fold(cfg, fold_id, df, fold, tok, data, run_dir, device):
                 break
 
     model.load_state_dict(best_state)
-    best_probs = review_max(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, None), va_owner, len(rev_va))
+    best_probs = (review_max(predict_ids(model, tok, [ids[j] for j in va], device, cfg["batch_size"] * 2, None), va_owner, len(rev_va))
+                  if len(rev_va) else np.zeros((0, len(COLS)), dtype=np.float32))
     t0 = time.time()
     test_probs = review_max(predict_ids(model, tok, test_ids, device, cfg["batch_size"] * 2, None), test_owner, n_test)
     infer_secs = time.time() - t0
@@ -272,6 +280,15 @@ def run_clause(cfg, run_dir, df, fold, test_texts, folds=None, limit=None):
     print(f"R4 test: {len(t_units)} mệnh đề", flush=True)
     data = (ids, owner, y, w, trainable, test_ids, t_owner, len(test_texts))
 
+    if cfg.get("full"):
+        # 1 model trên toàn bộ train (fold "-1" = không có validation), số epoch cố định = trung vị best epoch 5 fold
+        train_fold(cfg, -1, df, np.zeros_like(fold), tok, data, run_dir, device)
+        np.save(run_dir / "test_probs.npy", np.load(run_dir / "fold-1.npz")["test"])
+        wf = run_dir / "weights" / "fold-1.safetensors"
+        if wf.exists():
+            wf.rename(run_dir / "weights" / "full.safetensors")
+        print("Xong train toàn bộ dữ liệu (R4)", flush=True)
+        return None
     n_folds = len(set(fold))
     for k in (sorted(set(fold)) if folds is None else folds):
         k = int(k)

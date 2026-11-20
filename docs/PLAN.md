@@ -18,6 +18,16 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 22:35 (Opus 5.5): train bản `_full` cho 6 thành viên bản 21 chưa có — đang chạy
+
+> Đòn bẩy có bằng chứng chưa dùng hết: test = 0,5 × trung bình 5 fold + 0,5 × model train 100% dữ liệu (`_full`); bản 04 → 05
+> tăng public nhờ đúng điều này. Trong 12 thành viên bản 21, 6 thành viên chưa có `_full`: 3 × `synthABD_w*_320`, R4 PhoBERT,
+> 2 × R4 XLM-R (đúng nhóm làm public tăng). Đã thêm chế độ `full` cho R4 (`src/clause.py`: fold −1, số epoch cố định, lưu
+> `full.safetensors` + test_probs), chạy thử laptop qua. Config `<run>_full.yaml`, epoch = trung vị best epoch 5 fold
+> (320: 9/12/9; R4 PhoBERT 7; R4 XLM-R 10/10). Kaggle: `andrew1805/train29` (R4 XLM-R s42 + R4 PhoBERT | 320 s42 + 320 s7),
+> `anhxuntrn/train18` (R4 XLM-R s7 | 320 s13). ~2 giờ. Khi về: tạo `xlmr_large_la_e10_clause_avg2_full` = trung bình 2 bản
+> full R4 XLM-R, rồi dựng lại bản 21 với blend_with_full (mọi thành viên đều có _full) + chê ×0,7.
+
 ### 20/11 22:40 (Opus 5.5): nộp #32–#33 (bù khen) → 0,9328 / 0,9316. Đại diện vẫn 21 (0,9335)
 
 > Bù khen ×1,27 đúng ở 3 nhãn (nhan_vien_khen 0,984→0,992, sach_se_khen 0,987→0,993, an_uong_khen 0,951→0,962) nhưng làm
