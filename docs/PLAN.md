@@ -18,6 +18,12 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 22:10 (Opus 5.5): nộp #31 `29_ens13_qwen_che07` (bản 21 + Qwen) → public 0,9318 < 0,9335
+
+> Bản đại diện vẫn `21_ens12_Xavg_che07` (không có Qwen) → không phụ thuộc câu trả lời của thầy về LLM. User đã soạn thư
+> hỏi thầy (Qwen hợp lệ không, dữ liệu Claude tạo trên train, Top 3 theo public hay private). Qwen: CV +0,0007 nhưng public
+> −0,0017 so bản 21 (vài ô sach_se_che, tien_nghi_khen) — trong vùng nhiễu.
+
 ### 20/11 22:00 (Opus 5.5): Qwen2.5-7B 5 fold XONG — lần đầu model mức review làm ensemble tăng
 
 > `qwen25_7b_lora_la_e7`: F1 fold (ngưỡng 0,5) 0,9051/0,8999/0,8979/0,8997/0,9096; CV 0,9026; **nested 0,8993** (≈ PhoBERT,
