@@ -18,6 +18,11 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 21/11 00:30 (Opus 5.5): nộp #35 bản 32 (đủ _full) → 0,9294. Đại diện vẫn 21 (0,9335)
+
+> Khác bản 21 đúng 12 ô test; trên public lệch ở gia_tri_che (+1 dự đoán sai, 8 mẫu dương → −0,0041) và phong_khen.
+> Mọi biến thể quanh bản 21 (#23–#35, 13 lần) nằm trong 0,9257–0,9335: đã chạm vùng nhiễu của 220 mẫu.
+
 ### 21/11 00:25 (Opus 5.5): 6 bản `_full` XONG → dựng `32_ens12_Xavg_full_che07` (chưa nộp)
 
 > train29 + train18 không lỗi. Tương quan dự đoán test _full ~ 5 fold: 0,975–0,983 (6 _full cũ 0,969–0,987) → bình thường.
