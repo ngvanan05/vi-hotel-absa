@@ -18,6 +18,15 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 21/11 00:45 (Opus 5.5): model LAI review + mệnh đề (`src/hybrid.py`) — đang train
+
+> Một XLM-R large học cùng lúc đơn vị review (gốc + câu viết lại + câu tổng hợp A/B/D, như synthABD_w; câu viết lại theo
+> fold câu gốc) và đơn vị mệnh đề (nhãn từ bằng chứng, che nhac). Mỗi review ra 2 đầu ra: đọc cả review (`_rv`) và max
+> mệnh đề (`_cl`); `oof.npy` = trung bình, lưu riêng `<run>_rv`, `<run>_cl` để ghép ensemble. Early stop theo F1 trung bình.
+> Hỗ trợ `full: true`. Chạy thử laptop (xlm-roberta-base) qua. Config `xlmr_large_hybrid_e10_f{0..4}` (10 epoch, patience 3).
+> Kaggle: `andrew1805/train30` fold 0–1, `anhxuntrn/train19` fold 2–3, `huynhtun812/train18` fold 4. Ước 2–3 giờ/fold.
+> Kỳ vọng thấp (R4 có ích nhờ tách riêng); lý do thử: 2 đầu ra từ 1 model có thể bổ sung nhau.
+
 ### 21/11 00:30 (Opus 5.5): nộp #35 bản 32 (đủ _full) → 0,9294. Đại diện vẫn 21 (0,9335)
 
 > Khác bản 21 đúng 12 ô test; trên public lệch ở gia_tri_che (+1 dự đoán sai, 8 mẫu dương → −0,0041) và phong_khen.

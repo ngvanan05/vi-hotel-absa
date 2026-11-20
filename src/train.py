@@ -632,6 +632,10 @@ def run(cfg, folds=None, limit=None):
         from .clause import run_clause
 
         return run_clause(cfg, run_dir, df, fold, test_texts, folds, limit)
+    if cfg.get("hybrid"):  # model lai review + mệnh đề (src/hybrid.py)
+        from .hybrid import run_hybrid
+
+        return run_hybrid(cfg, run_dir, df, fold, test_texts, folds, limit)
     extra, extra_fold = load_extra(cfg, df, fold)
     if cfg["backbone"].startswith("tapt:"):
         from .tapt import ensure_tapt
