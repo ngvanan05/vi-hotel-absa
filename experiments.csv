@@ -98,3 +98,4 @@ visobert_la_e10_clause,"R4 ViSoBERT mệnh đề, max_len 160",0.8450,,,,,,3888,
 mdeberta_la_e10_clause,"R4 mDeBERTa-v3 mệnh đề, max_len 128",,,,,,,10080,"ngưỡng 0,5: 0,8746 (R4 mạnh nhất cỡ base); xem dòng nested ở PLAN 20/11"
 qwen25_7b_lora_la,"Qwen2.5-7B QLoRA 4-bit + LoRA r16 + head LA, aug, 4 epoch (pilot fold 0–1)",,,,,,,8622,"F1 ngưỡng 0,5 fold 0/1: 0,9043/0,8905 (XLM-R synthABD_w 0,9206/0,9116); còn tăng ở epoch 4; tương quan với XLM-R 0,904, với ens bản 21 0,934; ghép vào bản 21 trên fold 0–1 (ngưỡng học chéo): 0,9224 → 0,9240. ~17,5 phút/epoch/fold T4, VRAM 6 GB"
 seallm3_7b_lora_la,"SeaLLMs-v3-7B QLoRA (pilot fold 0–1)",,,,,,,9060,"fold 1: 0,8968; fold 0 HỎNG 0,54 (loss kẹt 0,34, nghi tràn số fp16) → không ổn định, bỏ"
+qwen25_7b_lora_la_e7,"Qwen/Qwen2.5-7B, label_attention",0.9026,0.897,0.9082,0.9349,0.8702,vi_tri_che=0.802;tien_nghi_khen=0.817;gia_tri_che=0.838;tien_nghi_che=0.845,38374,"ngưỡng 0,5"

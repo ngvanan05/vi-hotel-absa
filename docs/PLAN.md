@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 22:00 (Opus 5.5): Qwen2.5-7B 5 fold XONG — lần đầu model mức review làm ensemble tăng
+
+> `qwen25_7b_lora_la_e7`: F1 fold (ngưỡng 0,5) 0,9051/0,8999/0,8979/0,8997/0,9096; CV 0,9026; **nested 0,8993** (≈ PhoBERT,
+> kém XLM-R large ~0,915). Tương quan: XLM-R synthABD_w 0,920, PhoBERT 0,912, R4 PhoBERT 0,828, R4 XLM-R 0,879.
+> 10,7 giờ GPU T4 tổng (2–2,3 giờ/fold), VRAM 6 GB, suy luận test 206 s cho 5 fold.
+> Thêm vào bản 21: OOF **0,9232 → 0,9239, P 0,89** (thay PhoBERT: 0,9223; + R4 mDeBERTa: 0,9235).
+> Dựng `29_ens13_qwen_che07` (bản 21 + Qwen, chê ×0,7). CHỜ thầy xác nhận luật trước khi để làm bản đại diện cuối.
+
 ### 20/11 17:00 (Opus 5.5): Qwen2.5-7B QLoRA đủ 5 fold, 7 epoch — đang train
 
 > Config `qwen25_7b_lora_la_e7_f{0..4}` (cùng tên run, mỗi file 1 fold). `andrew1805/train28` = fold 0+1;
