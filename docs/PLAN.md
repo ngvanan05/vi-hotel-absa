@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 22:40 (Opus 5.5): nộp #32–#33 (bù khen) → 0,9328 / 0,9316. Đại diện vẫn 21 (0,9335)
+
+> Bù khen ×1,27 đúng ở 3 nhãn (nhan_vien_khen 0,984→0,992, sach_se_khen 0,987→0,993, an_uong_khen 0,951→0,962) nhưng làm
+> HỎNG tien_nghi_khen (0,889→0,860; P 0,909→0,796 ≈ thêm 8 dự đoán sai) và phong_khen nhẹ. tien_nghi_khen là nhãn yếu nhất,
+> lẫn với phong (chẩn đoán cũ) → xác suất của nó "phẳng", ngưỡng dịch nhiều khi đổi trọng số.
+> Ghép cột tien_nghi_khen của bản 21 vào bản 30 sẽ cho public ≈ 0,9349 (tính trước được), NHƯNG đó là chọn theo từng nhãn
+> dựa trên public = quá khớp 220 mẫu, kỳ vọng private không tăng; thầy đã nhắc "không thủ thuật". Chưa làm, chờ user quyết.
+
 ### 20/11 22:30 (Opus 5.5): nhóm khác public 0,9399 → bù lệch phân bố phía KHEN (đối xứng với chê ×0,7)
 
 > Public suy ra từ P/R (12/11): tổng khen ≈ 1,27 × train (gia_tri 1,36, an_uong 1,25, tien_nghi 1,24; mọi nhãn > 1), chê ≈ 0,74×.
