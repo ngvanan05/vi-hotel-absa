@@ -1,0 +1,27 @@
+name: qwen25_7b_lora_la_e7
+# LLM mã nguồn mở ≤ 8B (luật thầy 19/11): encoder đóng băng 4-bit NF4 (QLoRA), chỉ học LoRA + head label attention.
+# Không prompt, không sinh chữ: lấy hidden state làm biểu diễn như XLM-R. Suy luận vừa 1 GPU T4 16 GB.
+backbone: Qwen/Qwen2.5-7B
+head: label_attention
+max_len: 256
+batch_size: 8
+grad_accum: 2
+epochs: 7
+patience: 2
+lr_encoder: 2.0e-4  # LR của LoRA (encoder đóng băng)
+lr_head: 1.0e-3
+warmup: 0.1
+weight_decay: 0.01
+dropout: 0.1
+seed: 42
+segment: false
+extra: du_lieu_them.csv
+load_4bit: true
+base_fp16: true  # T4 không có bf16: tính fp16 + GradScaler, suy luận fp16
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+grad_ckpt: true
+folds: [2]

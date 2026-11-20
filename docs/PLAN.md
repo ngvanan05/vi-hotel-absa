@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 17:00 (Opus 5.5): Qwen2.5-7B QLoRA đủ 5 fold, 7 epoch — đang train
+
+> Config `qwen25_7b_lora_la_e7_f{0..4}` (cùng tên run, mỗi file 1 fold). `andrew1805/train28` = fold 0+1;
+> `anhxuntrn/train16` = fold 4; `anhxuntrn/train17` = fold 2+3 (acc3 `huynhtun812` đang được thành viên dùng 2 phiên GPU
+> cho notebook riêng → không đẩy được, không đụng vào). Ước 2–2,5 giờ. Khi về: gộp 5 fold → oof/test_probs, chấm nested,
+> ghép vào bản 21 (chê ×0,7). Chờ thầy trả lời về luật trước khi dùng làm bản đại diện.
+
 ### 20/11 16:50 (Opus 5.5): KẾT QUẢ pilot LLM + R4 mDeBERTa
 
 > **Qwen2.5-7B QLoRA** (fold 0–1, 4 epoch): F1 ngưỡng 0,5 = 0,9043 / 0,8905 (XLM-R synthABD_w 0,9206 / 0,9116) — yếu hơn
