@@ -18,6 +18,16 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 20/11 16:50 (Opus 5.5): KẾT QUẢ pilot LLM + R4 mDeBERTa
+
+> **Qwen2.5-7B QLoRA** (fold 0–1, 4 epoch): F1 ngưỡng 0,5 = 0,9043 / 0,8905 (XLM-R synthABD_w 0,9206 / 0,9116) — yếu hơn
+> XLM-R large nhưng vẫn tăng ở epoch 4 (fold 1: 0,801 → 0,890) → chưa học đủ. Tương quan với XLM-R 0,904, với R4 PhoBERT
+> 0,851, với ensemble bản 21 0,934. Ghép vào bản 21 trên fold 0–1 (ngưỡng học chéo): 0,9224 → **0,9240** (+0,0016, 2 fold).
+> 17,5 phút/epoch/fold trên T4, VRAM 6 GB (vừa luật T4 16 GB). **SeaLLMs-v3-7B**: fold 1 0,8968 nhưng fold 0 hỏng (0,54,
+> loss kẹt) → bỏ. Đề xuất: Qwen2.5-7B đủ 5 fold, 6–8 epoch, 3 tài khoản (~2,5 giờ); user hỏi thầy trước khi dùng nộp.
+> **R4 mDeBERTa** nested 0,8786 (R4 mạnh nhất cỡ base), tương quan 0,898; thay R4 PhoBERT trong bản 21: 0,9233 (hòa).
+> Dựng `28_ens12_mdeb_che07` (chưa nộp).
+
 ### 20/11 (Opus 5.5): pilot LLM ≤ 8B fine-tune QLoRA — đang chạy (user: chạy thử, kết quả tốt thì hỏi thầy)
 
 > Đúng luật thầy 19/11: model mã nguồn mở ≤ 8B, tự fine-tune, suy luận T4 16 GB (4-bit), nộp LoRA adapter, không API.
