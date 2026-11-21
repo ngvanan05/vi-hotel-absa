@@ -18,6 +18,12 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 21/11 19:50 (Opus 5.5): nộp #40–#41 (model lai) → 0,9292 / 0,9295. Đại diện vẫn 21 (0,9335)
+
+> Cả 2 khác bản 21 ở gia_tri_che (0,933 → 0,875, +1 dự đoán sai) — lại đúng 1 review của nhãn 8 mẫu dương.
+> CHÚ Ý: lần #36–#39 (21/11: 0,9304 / 0,9303 / 0,9217 / 0,9062) do thành viên khác nộp, file ngoài repo. Chưa vượt 0,9335
+> nhưng nếu vượt thì bản đại diện sẽ không tái lập được → đã báo user nhắc nhóm chỉ nộp file từ submissions/.
+
 ### 21/11 19:45 (Opus 5.5): model LAI xong — gần model đơn tốt nhất, ensemble nhích rất ít
 
 > Nested: TB 0,9125 (XLM-R synthABD_w 0,9148), nửa đọc review 0,9056, nửa max mệnh đề 0,8977. Đa dạng: _rv ~ synthABD_w 0,895
