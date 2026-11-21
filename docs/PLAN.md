@@ -18,6 +18,16 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 21/11 19:45 (Opus 5.5): model LAI xong — gần model đơn tốt nhất, ensemble nhích rất ít
+
+> Nested: TB 0,9125 (XLM-R synthABD_w 0,9148), nửa đọc review 0,9056, nửa max mệnh đề 0,8977. Đa dạng: _rv ~ synthABD_w 0,895
+> (cặp XLM-R thường ~0,92). Thêm vào bản 21 (OOF 0,9232): _rv 0,9235 (P 0,69), _cl 0,9234, TB 0,9226 → dưới cổng.
+> LỖI đã sửa: `folds` trong config đọc SAU hook clause/hybrid → mỗi kernel chạy đủ 5 fold (tốn ~4× GPU, kết quả vẫn
+> dùng được: lấy bộ 1 tiến trình ở huynhtun812/train18). Giờ `folds` đọc trước mọi hook.
+> Dựng 2 bản chê ×0,7 (chưa nộp): `33_ens13_hybcl_che07` (bản 21 + nửa mệnh đề; khác 21: 18 ô),
+> `34_ens13_hybrv_che07` (bản 21 + nửa review; 34 ô). Tải weights: chạy tách phiên (setsid) `dl_tmp/fetch_all.sh`,
+> nhật ký `dl_tmp/fetch_all.log`.
+
 ### 21/11 00:45 (Opus 5.5): model LAI review + mệnh đề (`src/hybrid.py`) — đang train
 
 > Một XLM-R large học cùng lúc đơn vị review (gốc + câu viết lại + câu tổng hợp A/B/D, như synthABD_w; câu viết lại theo

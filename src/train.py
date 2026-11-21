@@ -628,6 +628,7 @@ def run(cfg, folds=None, limit=None):
         keep = np.random.default_rng(SEED).permutation(len(df))[:limit]
         df, fold = df.iloc[keep].reset_index(drop=True), fold[keep]
         test_texts = test_texts[:32]
+    folds = folds if folds is not None else cfg.get("folds")  # config "folds: [k]": mỗi kernel/GPU chạy 1 phần fold
     if cfg.get("clause"):  # R4: model mức mệnh đề (src/clause.py), không dùng dữ liệu thêm
         from .clause import run_clause
 
@@ -659,7 +660,6 @@ def run(cfg, folds=None, limit=None):
         return None
 
     n_folds = len(set(fold))
-    folds = folds if folds is not None else cfg.get("folds")  # config "folds: [0]": chạy thử 1 fold trên Kaggle
     todo = sorted(set(fold)) if folds is None else folds
     for k in todo:
         k = int(k)
