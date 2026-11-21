@@ -79,12 +79,19 @@ def set_seed(seed):
     torch.backends.cudnn.benchmark = False
 
 
-def encode(tok, texts, max_len, segment=False, teen=False, norm_v2=False):
+def encode(tok, texts, max_len, segment=False, teen=False, norm_v2=False, template=None):
     texts = [normalize(t, norm_v2) for t in texts]
     if teen:
         texts = [teencode(t) for t in texts]
     if segment:
         texts = [word_segment(t) for t in texts]
+    if template:
+        # LLM ≤ 8B: câu mô tả nhiệm vụ cố định bọc quanh review ({text}); là đầu vào của model nhóm tự fine-tune,
+        # không phải prompt cho model trả lời. Cắt phần review sao cho phần đuôi của khuôn (ngay trước token cuối) còn nguyên.
+        head, tail = template.split("{text}")
+        n_fix = len(tok(head + tail, add_special_tokens=False)["input_ids"]) + 2
+        body = tok(texts, truncation=True, max_length=max(16, max_len - n_fix), add_special_tokens=False)["input_ids"]
+        texts = [head + tok.decode(b) + tail for b in body]
     return tok(texts, truncation=True, max_length=max_len, padding=False)["input_ids"]
 
 
@@ -130,7 +137,8 @@ def sm_groups(cfg):
 def encode_units(tok, texts, cfg):
     """Danh sách input_ids theo thứ tự review rồi khía cạnh (i*7+k) ở dạng câu hỏi."""
     if not cfg.get("query"):
-        return encode(tok, texts, cfg["max_len"], cfg.get("segment", False), cfg.get("teencode", False), cfg.get("norm_v2", False))
+        return encode(tok, texts, cfg["max_len"], cfg.get("segment", False), cfg.get("teencode", False), cfg.get("norm_v2", False),
+                      cfg.get("template"))
     texts = [normalize(t, cfg.get("norm_v2", False)) for t in texts]
     if cfg.get("teencode"):
         texts = [teencode(t) for t in texts]
@@ -253,7 +261,7 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
         n_fix = apply_relabel(y_all, ids_all, fixes)
         print(f"fold {fold_id}: nhãn sửa (R1): {len(fixes)} ô trong file, áp vào {n_fix} ô (gốc + viết lại)", flush=True)
     y = y_all.astype(np.float32).reshape((len(df) + n_extra) * n_units(cfg), -1)  # dạng câu hỏi: (n*7, 3)
-    key = (cfg["backbone"], cfg["max_len"], cfg.get("segment", False), len(df), n_extra, bool(cfg.get("query")), str(cfg.get("query_style")), str(cfg.get("extra")), bool(cfg.get("teencode")), bool(cfg.get("norm_v2")))
+    key = (cfg["backbone"], cfg["max_len"], cfg.get("segment", False), len(df), n_extra, bool(cfg.get("query")), str(cfg.get("query_style")), str(cfg.get("extra")), bool(cfg.get("teencode")), bool(cfg.get("norm_v2")), str(cfg.get("template")))
     if key not in _IDS_CACHE:
         texts = df["text"].tolist() + ([] if extra is None else extra["text"].tolist())
         _IDS_CACHE[key] = encode_units(tok, texts, cfg)

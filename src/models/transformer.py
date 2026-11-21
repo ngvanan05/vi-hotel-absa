@@ -1,4 +1,4 @@
-"""Encoder + head cho 21 nhãn. Head: "cls" | "mean" | "label_attention"."""
+"""Encoder + head cho 21 nhãn. Head: "cls" | "mean" | "last" (token cuối, cho LLM) | "label_attention"."""
 import re
 
 import torch
@@ -65,7 +65,7 @@ class AbsaModel(nn.Module):
             emb.register_forward_hook(self._add_new_tok)
         self.head_type = head
         self.dropout = nn.Dropout(dropout)
-        if head in ("cls", "mean"):
+        if head in ("cls", "mean", "last"):
             self.classifier = nn.Linear(hidden, n_out)  # n_out = 3 ở dạng câu hỏi theo khía cạnh
         elif head == "label_attention":
             if n_out % len(ASPECTS):
@@ -101,6 +101,10 @@ class AbsaModel(nn.Module):
         mask = attention_mask.unsqueeze(-1).to(h.dtype)
         if self.head_type == "cls":
             return self.classifier(self.dropout(h[:, 0]))
+        if self.head_type == "last":
+            # model đọc một chiều (LLM): chỉ token thật cuối cùng đã thấy cả chuỗi; đúng cả khi đệm trái hay phải
+            last = attention_mask.size(1) - 1 - attention_mask.flip(1).float().argmax(1)
+            return self.classifier(self.dropout(h[torch.arange(h.size(0), device=h.device), last]))
         if self.head_type == "mean":
             pooled = (h * mask).sum(1) / mask.sum(1).clamp(min=1)
             return self.classifier(self.dropout(pooled))

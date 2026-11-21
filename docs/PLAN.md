@@ -18,6 +18,16 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 21/11 20:10 (Opus 5.5): LLM công thức 2 — pilot fold 0 (Qwen2.5-7B-Instruct, Qwen3-8B)
+
+> Bảng xếp hạng 21/11 19:46: hạng 1 KPW2-NHOM1 0,9453 (59 lần nộp, recall 0,958, precision 0,935), hạng 2 0,9384, mình hạng 3
+> 0,9335, hạng 4 0,9315 (61 lần). Bản 21 sai 65 ô / 220 review (32 thừa + 33 sót); lên 0,9453 cần sửa ~10–15 ô. Recall cao
+> mà precision giữ nguyên → model hiểu tốt hơn, không phải chỉnh ngưỡng → thử lại LLM với công thức tốt hơn lần 1.
+> Công thức 2: bản Instruct, khuôn mô tả nhiệm vụ (config `template`, chỉ từ đề) bọc review, head `last` (token thật cuối,
+> đúng cả đệm trái/phải), LoRA r64/α128, lr 1e-4, 6 epoch, max_len 320 (cắt review giữ nguyên đuôi khuôn).
+> Chạy thử laptop Qwen2.5-0.5B-Instruct qua. Kaggle: `andrew1805/train31` Qwen2.5-7B-Instruct, `anhxuntrn/train20` Qwen3-8B
+> (1 model/kernel vì RAM ~14,6 GB/tiến trình). Cổng: F1 fold 0 (ngưỡng 0,5) ≥ 0,92 (XLM-R tốt nhất 0,9206) → 5 fold.
+
 ### 21/11 19:50 (Opus 5.5): nộp #40–#41 (model lai) → 0,9292 / 0,9295. Đại diện vẫn 21 (0,9335)
 
 > Cả 2 khác bản 21 ở gia_tri_che (0,933 → 0,875, +1 dự đoán sai) — lại đúng 1 review của nhãn 8 mẫu dương.

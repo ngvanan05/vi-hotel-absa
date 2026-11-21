@@ -1,0 +1,28 @@
+name: qwen25_7b_inst_last
+# LLM ≤ 8B, công thức 2 (21/11): bản Instruct + khuôn mô tả nhiệm vụ (lấy từ đề, không từ dữ liệu) + lấy token cuối,
+# LoRA r64. Model nhóm tự fine-tune; khuôn chỉ là phần đầu vào cố định, không phải hỏi model trả lời.
+backbone: Qwen/Qwen2.5-7B-Instruct
+head: last
+template: "Đánh giá khách sạn dưới đây có thể nói về các khía cạnh: nhân viên, sạch sẽ, vị trí, phòng, giá trị so với giá, ăn uống, tiện nghi khách sạn. Với từng khía cạnh, xác định có được nhắc tới, có lời khen, có lời chê (kể cả chê nhẹ, góp ý).\nĐánh giá: {text}\nKết luận:"
+max_len: 320
+batch_size: 8
+grad_accum: 2
+epochs: 6
+patience: 2
+lr_encoder: 1.0e-4  # LR của LoRA (encoder đóng băng)
+lr_head: 1.0e-3
+warmup: 0.1
+weight_decay: 0.01
+dropout: 0.1
+seed: 42
+segment: false
+extra: du_lieu_them.csv
+load_4bit: true
+base_fp16: true
+lora:
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+grad_ckpt: true
+folds: [0]
