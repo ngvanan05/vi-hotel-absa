@@ -57,8 +57,10 @@ class AbsaModel(nn.Module):
         if lora:
             for p in self.encoder.parameters():
                 p.requires_grad_(False)
-            if not inject_lora(self.encoder, lora["targets"], lora["r"], lora["alpha"], lora.get("dropout", 0.0), lora.get("fp32", False)):
+            n_lora = inject_lora(self.encoder, lora["targets"], lora["r"], lora["alpha"], lora.get("dropout", 0.0), lora.get("fp32", False))
+            if not n_lora:
                 raise ValueError(f"Không tìm thấy lớp nào khớp LoRA targets {lora['targets']}")
+            print(f"LoRA: gắn vào {n_lora} lớp Linear", flush=True)
             # 4 token thay thế ([ten], [so], [email], [url]) nằm ở cuối bảng từ vựng nhưng embedding bị đóng băng và
             # không được lưu: đặt dòng của chúng = 0 (cố định, tái lập được) rồi học một vector cộng thêm (khởi tạo 0)
             self.n_new = len(PLACEHOLDERS)

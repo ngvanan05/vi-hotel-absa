@@ -1,0 +1,32 @@
+name: qwen35_9b_r3
+# LLM công thức 3 (docs/PLAN_94.md): khuôn chứa các QUY ƯỚC RANH GIỚI của đề (mục 3, không lấy từ dữ liệu), 7 epoch, max_len 384,
+# chống tràn số fp16 (nhánh LoRA fp32, scale 1,0). Model nhóm tự fine-tune; khuôn chỉ là phần đầu vào cố định.
+backbone: Qwen/Qwen3.5-9B
+head: last
+template: "Phân loại đánh giá khách sạn theo 7 khía cạnh: nhân viên (cả dịch vụ chung), sạch sẽ, vị trí (cả ồn bên ngoài), phòng (cả thiết bị trong phòng, view, cách âm), giá trị so với giá, ăn uống, tiện nghi chung (hồ bơi, spa, gym, wifi, thang máy, sảnh, đưa đón). Chê gồm cả chê nhẹ, 'bình thường', 'tạm được', góp ý. Khen chê chung cho cả khách sạn không thuộc khía cạnh nào.
+Đánh giá: {text}
+Kết luận:"
+max_len: 384
+batch_size: 8
+grad_accum: 2
+epochs: 6
+patience: 2
+lr_encoder: 5.0e-5  # LR của LoRA
+lr_head: 1.0e-3
+warmup: 0.1
+weight_decay: 0.01
+dropout: 0.1
+seed: 42
+segment: false
+extra: du_lieu_them.csv
+load_4bit: true
+base_fp16: true
+lora:
+  r: 64
+  alpha: 64
+  dropout: 0.05
+  fp32: true
+  targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj, in_proj_qkvz, in_proj_ba, in_proj_qkv, in_proj_z, in_proj_b, in_proj_a, out_proj]  # Qwen3.5 lai: attention thường + attention tuyến tính; tên không có thì bỏ qua
+grad_ckpt: true
+ckpt_tokens: 1600  # chỉ checkpoint batch dài (> 8 × 200 token): batch ngắn chạy nhanh hơn
+folds: [0]
