@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 12:30 (Opus 5.5): quota GPU mới → chạy luôn Qwen3-8B v2 fold 1–4 (không đợi fold 0)
+
+> Mục tiêu user: public 0,94 (ước khả năng 10–20%; cần mức thật +0,005–0,006 → LLM phải mạnh hơn XLM-R). Đang chạy:
+> v2 (lr 5e-5) fold 0 `anhxuntrn/train21`, fold 1 `andrew1805/train32`, fold 2 `anhxuntrn/train22`, fold 3 `huynhtun812/train21`,
+> fold 4 `andrew1805/train33`; v3 (lr 2e-5) fold 0 `huynhtun812/train20`. Nếu v2 vẫn tràn số, kernel tự dừng ở epoch 2
+> (chốt > 20 batch lỗi) → phí ~1 giờ/kernel. Ước 4–5 giờ/fold. Gemma-2-9B: chờ user đồng ý giấy phép trên Kaggle.
+
 ### 22/11 12:20 (Opus 5.5): tụt hạng 5 → sửa Qwen3-8B tràn số, chạy lại fold 0
 
 > Bảng 22/11: KPW1-NHOM8 0,9375 (chỉ 6 lần nộp → model mạnh thật), KPW2-NHOM9 0,9351 vượt mình (0,9335, hạng 5).
