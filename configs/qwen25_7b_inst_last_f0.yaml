@@ -2,6 +2,7 @@ name: qwen25_7b_inst_last
 # LLM ≤ 8B, công thức 2 (21/11): bản Instruct + khuôn mô tả nhiệm vụ (lấy từ đề, không từ dữ liệu) + lấy token cuối,
 # LoRA r64. Model nhóm tự fine-tune; khuôn chỉ là phần đầu vào cố định, không phải hỏi model trả lời.
 backbone: Qwen/Qwen2.5-7B-Instruct
+revision: a09a35458c702b33eeacc393d103063234e8bc28  # ghim phiên bản HF (lấy 22/11/2026)
 head: last
 template: "Đánh giá khách sạn dưới đây có thể nói về các khía cạnh: nhân viên, sạch sẽ, vị trí, phòng, giá trị so với giá, ăn uống, tiện nghi khách sạn. Với từng khía cạnh, xác định có được nhắc tới, có lời khen, có lời chê (kể cả chê nhẹ, góp ý).\nĐánh giá: {text}\nKết luận:"
 max_len: 320

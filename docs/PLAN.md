@@ -18,6 +18,17 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 13:00 (Opus 5.5): CHẾ ĐỘ TỰ ĐỘNG (user giao toàn quyền, vắng máy) — nhật ký làm việc
+
+> User: "tự động làm, cấp toàn quyền, mục tiêu > 0,94, nhớ đúng luật". Giữ: không đưa test cho Claude; LLM chỉ dựng sẵn bản nộp,
+> KHÔNG để thành đại diện khi thầy chưa trả lời (user tự nộp trên web). Máy: `systemd-inhibit` chặn ngủ 5 ngày (PID 28626,
+> tắt = bỏ chặn); đang cắm sạc. Canh việc: `dl_tmp/watch.sh` (thoát khi kernel đổi trạng thái / tái lập xong).
+> Đã làm: công thức 3 (khuôn quy ước ranh giới 134 token, max_len 384, 6 epoch, ckpt_tokens 1600) cho Qwen3-8B và Qwen3.5-9B;
+> nạp phần văn bản của model đa phương thức; LoRA theo danh sách tên rộng (Qwen3.5 lai: attention thường + tuyến tính), in số lớp;
+> `predict.py` nạp LLM 4-bit; ghim revision HF vào mọi config Qwen (Qwen3-8B b968826d…, Qwen3.5-9B c2022362…,
+> Qwen2.5-7B-Instruct a09a3545…). HF chặn tải không đăng nhập trên laptop (0 KB/s) → chạy thử Qwen3.5 thẳng trên Kaggle.
+> Chờ: 3 tài khoản đều đủ 2 phiên GPU (đang chạy + xếp hàng) → đẩy Qwen3.5-9B r3 fold 0 khi có phiên trống.
+
 ### 22/11 12:40 (Opus 5.5): PLAN HIỆN HÀNH = `docs/PLAN_94.md` (đẩy điểm tới hạn 29/11)
 
 > Suy luận: đòn bẩy còn lại duy nhất đủ lớn là LLM 7–9B mạnh hơn và sai khác XLM-R. Công thức 3: câu mô tả nhiệm vụ chứa

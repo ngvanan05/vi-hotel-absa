@@ -56,11 +56,12 @@ def predict_run(name, device=None, texts=None, run_dir=None):
 
 
 def _predict_lora(cfg, tok, ids, files, device):
-    """Run LoRA (XLM-R XL): encoder gốc đóng băng dùng chung cho mọi fold → nạp 1 lần (Hugging Face, ghim revision);
+    """Run LoRA (XLM-R XL, LLM 7–9B 4-bit): encoder gốc đóng băng dùng chung cho mọi fold → nạp 1 lần (Hugging Face, ghim revision);
     mỗi fold chỉ nạp phần được học (LoRA, head, vector token mới). Encoder fp16 thì suy luận bằng fp16 như lúc train."""
     fp16_base = bool(cfg.get("base_fp16")) and device == "cuda"
     model = AbsaModel(cfg["backbone"], cfg["head"], vocab_size=len(tok), dropout=cfg["dropout"], n_out=n_out(cfg), lora=cfg["lora"],
-                      revision=cfg.get("revision"), base_dtype=torch.float16 if fp16_base else torch.float32).to(device)
+                      revision=cfg.get("revision"), base_dtype=torch.float16 if fp16_base else torch.float32,
+                      load_4bit=bool(cfg.get("load_4bit"))).to(device)  # LLM ≤ 9B: 4-bit như lúc train (vừa T4 16 GB)
     need = set(model.trainable_state())
     dtype = torch.float16 if fp16_base else None
     probs = 0

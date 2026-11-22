@@ -2,6 +2,7 @@ name: qwen3_8b_r3
 # LLM công thức 3 (docs/PLAN_94.md): khuôn chứa các QUY ƯỚC RANH GIỚI của đề (mục 3, không lấy từ dữ liệu), 7 epoch, max_len 384,
 # chống tràn số fp16 (nhánh LoRA fp32, scale 1,0). Model nhóm tự fine-tune; khuôn chỉ là phần đầu vào cố định.
 backbone: Qwen/Qwen3-8B
+revision: b968826d9c46dd6066d109eabc6255188de91218  # ghim phiên bản HF (lấy 22/11/2026)
 head: last
 template: "Phân loại đánh giá khách sạn theo 7 khía cạnh: nhân viên (cả dịch vụ chung), sạch sẽ, vị trí (cả ồn bên ngoài), phòng (cả thiết bị trong phòng, view, cách âm), giá trị so với giá, ăn uống, tiện nghi chung (hồ bơi, spa, gym, wifi, thang máy, sảnh, đưa đón). Chê gồm cả chê nhẹ, 'bình thường', 'tạm được', góp ý. Khen chê chung cho cả khách sạn không thuộc khía cạnh nào.
 Đánh giá: {text}
