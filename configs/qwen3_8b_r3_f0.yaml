@@ -10,7 +10,7 @@ Kết luận:"
 max_len: 384
 batch_size: 8
 grad_accum: 2
-epochs: 6
+epochs: 5  # như v2 (chỉ đổi khuôn + max_len); v2 tốt nhất ở epoch 2–4
 patience: 2
 lr_encoder: 5.0e-5  # LR của LoRA
 lr_head: 1.0e-3
@@ -30,4 +30,5 @@ lora:
   targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 grad_ckpt: true
 ckpt_tokens: 1600  # chỉ checkpoint batch dài (> 8 × 200 token): batch ngắn chạy nhanh hơn
+max_train_hours: 10.5  # Kaggle cắt phiên ở 12 giờ
 folds: [0]
