@@ -18,6 +18,12 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 19:30 (Opus 5.5): Qwen3-8B v2 fold 1 = 0,9117; ghép 4 fold hết lợi (+0,0003)
+
+- Fold 1: 0,9117 (epoch 5). Ghép vào bản 21 trên fold 0–3: bản 21 0,9218 → +Qwen3 1/13 0,9215 (P 0,46), 2/14 0,9221 (P 0,60). Mức +0,0019 ở 3 fold là nhiễu; **G2 (≥ +0,003) không đạt** với Qwen3-8B v2. Vẫn chờ fold 4 để chốt.
+- Hàng đợi GPU Kaggle đông: `anhxuntrn/train23` chờ ~3 giờ mới chạy (19:23); `huynhtun812/train22` (công thức 3) còn QUEUED.
+- Hy vọng còn lại: Qwen3.5-9B / công thức 3. Không đốt thêm quota cho Qwen3-8B v2 (seed 2) khi ghép không tăng.
+
 ### 22/11 17:30 (Opus 5.5): G1 — Qwen3-8B v2 giữ (fold 0 = 0,9119), v3 bỏ (0,8932)
 
 - v2 (lr 5e-5): fold 0 0,9119 (ep 5) · fold 2 0,8953 (ep 2) · fold 3 0,9048 (ep 4) · fold 4 tràn số (chạy lại `anhxuntrn/train23`) · fold 1 đang chạy. Chưa đạt mốc 0,920 của G1 nhưng ngang XLM-R, không tràn số ở fold 0/2/3 → giữ.
