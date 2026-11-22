@@ -385,6 +385,7 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
                                                 np.random.default_rng([cfg.get("seed", SEED), fold_id + 1, epoch]))
         batches = length_batches(ep_len[tr], cfg["batch_size"], rng)
         opt.zero_grad(set_to_none=True)
+        overflow = False
         for b, rel in enumerate(batches):
             idx = tr[rel]
             input_ids, mask = collate(tok, [ep_ids[j] for j in idx], device)
@@ -412,7 +413,11 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
             else:  # GradScaler tự bỏ bước có grad NaN; NaN lặp lại = tràn số fp16 thật trong forward → dừng, không phí quota
                 n_bad += 1
                 if n_bad > 20:
-                    raise RuntimeError(f"fold {fold_id}: loss không hữu hạn ở {n_bad} batch (tràn số fp16?)")
+                    if best_state is None or fixed:
+                        raise RuntimeError(f"fold {fold_id}: loss không hữu hạn ở {n_bad} batch (tràn số fp16?)")
+                    # đã có epoch tốt (OOF hữu hạn): dừng sớm, giữ trọng số epoch tốt nhất thay vì mất cả fold
+                    overflow = True
+                    break
             if fgm_eps and emb.grad is not None:
                 norm = torch.norm(emb.grad.float())
                 if torch.isfinite(norm) and norm > 0:  # với GradScaler, grad bị nhân hệ số nhưng hướng không đổi
@@ -436,6 +441,10 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
                 opt.zero_grad(set_to_none=True)
                 if ema:
                     ema.update(model)
+        if overflow:
+            print(f"fold {fold_id}: tràn số fp16 ở epoch {epoch + 1} → dừng, giữ epoch {best_epoch}", flush=True)
+            rows.append({"fold": fold_id, "epoch": epoch + 1, "loss": float("nan"), "absa_f1": float("nan"), "seconds": round(time.time() - t0, 1)})
+            break
         if fixed:  # train toàn bộ dữ liệu hoặc số epoch cố định: không đánh giá giữa chừng, giữ trọng số epoch cuối
             secs = time.time() - t0
             rows.append({"fold": fold_id, "epoch": epoch + 1, "loss": round(loss_sum / len(batches), 4), "absa_f1": float("nan"), "seconds": round(secs, 1)})
