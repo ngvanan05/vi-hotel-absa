@@ -18,6 +18,12 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 13:10 (Opus 5.5): TÁI LẬP BẢN 21 XONG — 0/10.248 ô lệch
+
+> reproduce.py từ gói weights (fp16, cắt từ vựng) trên GPU laptop sinh lại đúng từng ô submission.csv đã nộp (public 0,9335).
+> Gói tổng `dl_tmp/pack_b21` (liên kết tới pack05, pack21, dl_tmp/pack21b). Còn lại cho zip nộp thầy: gom gói thành 1 thư mục
+> để đưa Drive, notebook, HUONG_DAN.md, cau_hinh_may.md, requirements.txt đủ thư viện.
+
 ### 22/11 13:00 (Opus 5.5): CHẾ ĐỘ TỰ ĐỘNG (user giao toàn quyền, vắng máy) — nhật ký làm việc
 
 > User: "tự động làm, cấp toàn quyền, mục tiêu > 0,94, nhớ đúng luật". Giữ: không đưa test cho Claude; LLM chỉ dựng sẵn bản nộp,

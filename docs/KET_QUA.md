@@ -13,7 +13,7 @@ Một chỗ gom mọi kết quả: các lần nộp, từng run train, các lầ
 
 | | Giá trị |
 |---|---|
-| Bản đại diện (public cao nhất) | **`21_ens12_Xavg_che07`: public 0,9335** (lần #24, 19/11), CV nested 0,9221 = ens_17 + R4 XLM-R mệnh đề 2 seed + chê ×0,7. Tái lập: CHƯA (6 thành viên weights còn trên Kaggle) |
+| Bản đại diện (public cao nhất) | **`21_ens12_Xavg_che07`: public 0,9335** (lần #24, 19/11), CV nested 0,9221 = ens_17 + R4 XLM-R mệnh đề 2 seed + chê ×0,7. Tái lập: **ĐÃ, 0/10.248 ô lệch** (22/11, gói dl_tmp/pack_b21, GPU laptop) |
 | CV cao nhất đã nộp | `07_ens4_greedy`: CV 0,9218, public 0,9180 · `06_ens6_abd_aq2w`: CV 0,9216, public 0,9208 · bản cũ 05: 0,9187/0,9210 |
 | Model đơn tốt nhất | `xlmr_large_la_e15_aug_synthABD(_w)`: CV 0,9144–0,9148 |
 | Trần ước tính | ~0,922 (ensemble), ~0,925–0,93 (giới hạn do nhãn train không nhất quán) |
