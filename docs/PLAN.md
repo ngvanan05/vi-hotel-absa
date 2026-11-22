@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 12:10 (Opus 5.5): kết quả LLM công thức 2 (fold 0)
+
+> Qwen2.5-7B-Instruct: fold 0 = 0,9168 / 0,9123 (2 lần chạy cùng config), tăng +0,01 so công thức 1 (0,9043) nhưng DƯỚI
+> cổng 0,92 (XLM-R 0,9206); vẫn tăng ở epoch 6. Giống XLM-R hơn (tương quan 0,954). Ghép vào bản 21 trên fold 0:
+> +0,0012 (1/13) / +0,0023 (2/14). Qwen3-8B: epoch 1 = 0,8675 (tốt nhất) nhưng tràn số fp16 ở epoch 2.
+> Chi phí: ~3,5–4,3 giờ/fold T4 → 5 fold ≈ 20 giờ GPU/lần chạy. Chưa chạy 5 fold — chờ user quyết + thầy trả lời về LLM.
+> Tải weights: 5/6 thành viên bản 21 đã vào pack21; run cuối (R4 XLM-R s7) bị treo 15 giờ → dừng, tải lại (`dl_tmp/fetch_last.log`).
+
 ### 21/11 20:10 (Opus 5.5): LLM công thức 2 — pilot fold 0 (Qwen2.5-7B-Instruct, Qwen3-8B)
 
 > Bảng xếp hạng 21/11 19:46: hạng 1 KPW2-NHOM1 0,9453 (59 lần nộp, recall 0,958, precision 0,935), hạng 2 0,9384, mình hạng 3
