@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 15:30 (Opus 5.5): Qwen3-8B v2 fold 4 tràn số ở epoch 4; đẩy Qwen3.5-9B fold 0
+
+- `andrew1805/train33` (v2 fold 4): epoch 1–3 = 0,8767 / 0,8932 / 0,8967, rồi tràn số fp16 ở epoch 4 dù nhánh LoRA đã fp32 → code cũ ném lỗi, mất cả fold (~3 giờ GPU). So cùng fold 4: Qwen2.5-7B 0,9096, XLM-R 0,907–0,919 → Qwen3-8B v2 tới epoch 3 **chưa hơn**.
+- Sửa `src/train.py` (51c3750): tràn số khi đã có epoch tốt → dừng sớm, giữ trọng số epoch tốt nhất. Fold 1–3 v2 đang chạy bằng code cũ, có thể chết y hệt.
+- Đẩy `configs/qwen35_9b_r3_f0.yaml` lên `andrew1805/train34` (code mới).
+- Còn phải chạy lại v2 fold 4 bằng code mới nếu G1 giữ v2.
+
 ### 22/11 13:10 (Opus 5.5): TÁI LẬP BẢN 21 XONG — 0/10.248 ô lệch
 
 > reproduce.py từ gói weights (fp16, cắt từ vựng) trên GPU laptop sinh lại đúng từng ô submission.csv đã nộp (public 0,9335).
