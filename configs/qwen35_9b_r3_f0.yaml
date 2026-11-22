@@ -8,8 +8,8 @@ template: "Phân loại đánh giá khách sạn theo 7 khía cạnh: nhân viê
 Đánh giá: {text}
 Kết luận:"
 max_len: 384
-batch_size: 8
-grad_accum: 2
+batch_size: 4
+grad_accum: 4  # 8×2 hết VRAM T4 (attention tuyến tính chạy bản PyTorch dự phòng)
 epochs: 6
 patience: 2
 lr_encoder: 5.0e-5  # LR của LoRA
@@ -29,5 +29,6 @@ lora:
   fp32: true
   targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj, in_proj_qkvz, in_proj_ba, in_proj_qkv, in_proj_z, in_proj_b, in_proj_a, out_proj]  # Qwen3.5 lai: attention thường + attention tuyến tính; tên không có thì bỏ qua
 grad_ckpt: true
-ckpt_tokens: 1600  # chỉ checkpoint batch dài (> 8 × 200 token): batch ngắn chạy nhanh hơn
+ckpt_tokens: 0  # checkpoint mọi batch (bản 8×2 + chỉ batch dài bị hết VRAM 22/11)
+max_train_hours: 10.5  # Kaggle cắt phiên ở 12 giờ
 folds: [0]

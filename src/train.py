@@ -375,7 +375,15 @@ def train_fold(cfg, fold_id, df, fold, test_ids, tok, run_dir, device, extra=Non
     best, best_state, best_probs, stale, rows, n_bad, best_epoch = -1.0, None, None, 0, [], 0, 0
     if device == "cuda":
         torch.cuda.reset_peak_memory_stats()
+    t_fold = time.time()
     for epoch in range(cfg["epochs"]):
+        # Giới hạn giờ (Kaggle cắt phiên ở 12 giờ, mất trắng fold): không đủ giờ cho thêm 1 epoch thì dừng, giữ epoch tốt nhất
+        budget = cfg.get("max_train_hours")
+        if budget and rows and best_state is not None and not fixed:
+            used = time.time() - t_fold
+            if used + used / len(rows) > budget * 3600:
+                print(f"fold {fold_id}: hết giờ ({used / 3600:.1f}/{budget} giờ) → dừng ở epoch {epoch}, giữ epoch {best_epoch}", flush=True)
+                break
         t0 = time.time()
         model.train()
         loss_sum = 0.0

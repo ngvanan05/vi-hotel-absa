@@ -53,6 +53,7 @@ def worker(gpu, configs):
         "ABSA_RUNS_DIR": "/kaggle/working/runs",
         "CUDA_VISIBLE_DEVICES": str(gpu),
         "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",  # giảm phân mảnh VRAM (LLM 9B sát 15 GB)
     }
     for config in configs:
         name = os.path.splitext(os.path.basename(config))[0]
