@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 12:40 (Opus 5.5): PLAN HIỆN HÀNH = `docs/PLAN_94.md` (đẩy điểm tới hạn 29/11)
+
+> Suy luận: đòn bẩy còn lại duy nhất đủ lớn là LLM 7–9B mạnh hơn và sai khác XLM-R. Công thức 3: câu mô tả nhiệm vụ chứa
+> QUY ƯỚC NHÃN của đề (40% lỗi là ca ranh giới quy ước), 7 epoch, max_len 448, chống tràn số. Cổng G1 (Qwen3-8B fold 0 ≥ 0,920,
+> ~17h 22/11), G2 (ensemble OOF ≥ +0,003), G3 (Qwen3.5-9B/công thức 3 fold 0 hơn Qwen3-8B ≥ 0,005). Chỉ nộp bản có LLM khi thầy
+> đồng ý; tái lập LLM trên Kaggle T4. Kỳ vọng public ≥ 0,94 ~10–15%.
+
 ### 22/11 12:25 (Opus 5.5): TÁI LẬP bản đại diện 21 — đang chạy
 
 > Kiểm tra: 7/13 run đã đóng gói (pack05: PhoBERT, XLM-R mean, LA e10, LA e15 s7 + _full; pack21: 3 × 320, R4 PhoBERT,
