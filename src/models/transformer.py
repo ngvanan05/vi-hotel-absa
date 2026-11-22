@@ -40,6 +40,10 @@ class AbsaModel(nn.Module):
                                    bnb_4bit_use_double_quant=True)
             self.encoder = AutoModel.from_pretrained(resolve(backbone), quantization_config=q, dtype=torch.float16,
                                                      device_map={"": torch.cuda.current_device()}, **kw)
+            if hasattr(self.encoder, "language_model"):
+                # model đa phương thức (vd Qwen3.5: kèm bộ mã hóa ảnh): chỉ giữ phần văn bản, bỏ phần ảnh cho nhẹ VRAM
+                self.encoder = self.encoder.language_model
+                torch.cuda.empty_cache()
         elif pretrained:
             # mặc định nạp float32: một số checkpoint (mDeBERTa-v3) lưu ở fp16; AMP lo phần tính nửa chính xác khi train
             self.encoder = AutoModel.from_pretrained(resolve(backbone), dtype=base_dtype, **kw)
