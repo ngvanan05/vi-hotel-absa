@@ -61,12 +61,21 @@ def probs(name):
     return np.load(f)
 
 
+avg_of = ens.get("avg_of", {})  # thành viên = trung bình xác suất nhiều run (vd R4 XLM-R 2 seed)
+full_runs = ens.get("full_runs")  # danh sách thành viên dùng bản _full; không có khóa này = tự dò (bản nộp cũ)
+
+
+def member_probs(name):
+    return np.mean([probs(x) for x in avg_of[name]], 0) if name in avg_of else probs(name)
+
+
 total = 0
 for name in ens["runs"]:
     oof = lg(np.load(pack / name / "oof.npy"))
     mean, std = oof.mean(0), oof.std(0) + 1e-6
-    z = (lg(probs(name)) - mean) / std
-    if (pack / f"{name}_full").exists():
+    z = (lg(member_probs(name)) - mean) / std
+    use_full = (name in full_runs) if full_runs is not None else (pack / f"{name}_full").exists()
+    if use_full:
         z = (1 - w_full) * z + w_full * (lg(probs(f"{name}_full")) - mean) / std
     total = total + z / len(ens["runs"])
 p = expit(total).astype(np.float32)

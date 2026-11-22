@@ -19,7 +19,19 @@ def predict_run(name, device=None, texts=None, run_dir=None):
     run_dir = RUNS_DIR / name if run_dir is None else run_dir
     cfg = json.loads((run_dir / "config.json").read_text(encoding="utf-8"))
     tok = load_tokenizer(cfg["backbone"], cfg.get("revision"))
-    ids = encode_units(tok, load_test()["text"].tolist() if texts is None else list(texts), cfg)
+    texts = load_test()["text"].tolist() if texts is None else list(texts)
+    owner = None
+    if cfg.get("clause"):
+        # R4: giống hệt lúc train (src/clause.py): tách mệnh đề, dự đoán từng mệnh đề, max theo review cho TỪNG fold,
+        # rồi mới lấy trung bình các fold
+        from .clause import _SPLIT, _SPLIT_SENT, build_units
+        from .clause import encode_units as clause_units
+
+        pat = _SPLIT_SENT if cfg.get("clause_split") == "sentence" else _SPLIT
+        units, owner, _ = build_units(texts, cfg.get("clause_min_words", 3), pat)
+        ids = clause_units(tok, units, owner, texts, cfg)
+    else:
+        ids = encode_units(tok, texts, cfg)
     files = sorted((run_dir / "weights").glob("*.safetensors"))  # fold0..4 hoặc full
     if not files:
         raise FileNotFoundError(f"Không có weights trong {run_dir}")
@@ -31,7 +43,12 @@ def predict_run(name, device=None, texts=None, run_dir=None):
         with torch.device(device):  # dựng model thẳng trên thiết bị, không chiếm RAM CPU (model large ~2,2 GB)
             model = AbsaModel(cfg["backbone"], cfg["head"], vocab_size=len(tok), dropout=cfg["dropout"], pretrained=False, n_out=n_out(cfg))
         model.load_state_dict(load_weights(path, device=device))
-        probs = probs + to_cols(predict_ids(model, tok, ids, device, cfg["batch_size"] * 2, dtype, n_out(cfg), sm_groups(cfg)), cfg) / len(files)
+        pr = to_cols(predict_ids(model, tok, ids, device, cfg["batch_size"] * 2, dtype, n_out(cfg), sm_groups(cfg)), cfg)
+        if owner is not None:
+            from .clause import review_max
+
+            pr = review_max(pr, owner, len(texts))
+        probs = probs + pr / len(files)
         del model
         gc.collect()
         torch.cuda.empty_cache()

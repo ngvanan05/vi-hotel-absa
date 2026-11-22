@@ -1,0 +1,56 @@
+{
+  "runs": [
+    "phobert_la_e10_aug",
+    "xlmr_large_mean_e10",
+    "xlmr_large_la_e10",
+    "xlmr_large_la_e15_aug_synthABD_w",
+    "xlmr_large_la_e15_s7",
+    "xlmr_large_aq2_e5_aug_w",
+    "xlmr_large_la_e15_aug_synthABD_w_320",
+    "xlmr_large_la_e15_aug_synthABD_w_s7_320",
+    "xlmr_large_la_e15_aug_synthABD_w_s13_320",
+    "xlmr_large_la_e15_aug12_v2",
+    "phobert_la_e10_clause",
+    "xlmr_large_la_e10_clause_avg2"
+  ],
+  "w_full": 0.5,
+  "full_runs": [
+    "phobert_la_e10_aug",
+    "xlmr_large_mean_e10",
+    "xlmr_large_la_e10",
+    "xlmr_large_la_e15_aug_synthABD_w",
+    "xlmr_large_la_e15_s7",
+    "xlmr_large_aq2_e5_aug_w",
+    "xlmr_large_la_e15_aug12_v2"
+  ],
+  "avg_of": {
+    "xlmr_large_la_e10_clause_avg2": [
+      "xlmr_large_la_e10_clause",
+      "xlmr_large_la_e10_clause_s7"
+    ]
+  },
+  "thresholds": {
+    "nhan_vien_nhac": 0.5,
+    "nhan_vien_khen": 0.47,
+    "nhan_vien_che": 0.755,
+    "sach_se_nhac": 0.5,
+    "sach_se_khen": 0.65,
+    "sach_se_che": 0.805,
+    "vi_tri_nhac": 0.5,
+    "vi_tri_khen": 0.62,
+    "vi_tri_che": 0.82,
+    "phong_nhac": 0.5,
+    "phong_khen": 0.57,
+    "phong_che": 0.66,
+    "gia_tri_nhac": 0.5,
+    "gia_tri_khen": 0.76,
+    "gia_tri_che": 0.87,
+    "an_uong_nhac": 0.5,
+    "an_uong_khen": 0.715,
+    "an_uong_che": 0.775,
+    "tien_nghi_nhac": 0.5,
+    "tien_nghi_khen": 0.735,
+    "tien_nghi_che": 0.74
+  },
+  "ghi_chu": "Bản 21 (ens_19, public 0,9335): 12 thành viên trộn đều trên logit chuẩn hóa theo OOF; test = 0,5 × 5 fold + 0,5 × _full CHỈ với full_runs (6 thành viên mới chưa có _full lúc dựng 19/11); R4 XLM-R = trung bình xác suất 2 seed; ngưỡng học trên OOF với trọng số chê ×0,7."
+}

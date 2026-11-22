@@ -18,6 +18,19 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 12:25 (Opus 5.5): TÁI LẬP bản đại diện 21 — đang chạy
+
+> Kiểm tra: 7/13 run đã đóng gói (pack05: PhoBERT, XLM-R mean, LA e10, LA e15 s7 + _full; pack21: 3 × 320, R4 PhoBERT,
+> R4 XLM-R s42); 3 run chỉ có bản thô (synthABD_w, aq2w, aug12_v2 + _full); R4 XLM-R s7 đang tải lại.
+> Code: `src/predict.py` chạy được R4 (tách mệnh đề, max theo review từng fold, rồi TB fold — giống lúc train);
+> `scripts/reproduce.py` thêm `avg_of` (thành viên TB nhiều seed) và `full_runs` (ghi rõ thành viên dùng _full — BẪY: 6 bản
+> _full tạo 21/11 sau bản 21, tự dò sẽ ra bản 32). `submissions/21_ens12_Xavg_che07/ensemble.json` đã ghi.
+> Kiểm tra công thức 0 GPU trên test_probs đã lưu: chênh 0,0, **0 ô khác** submission.csv đã nộp.
+> Chuỗi `dl_tmp/repro21.sh` (log `dl_tmp/repro21.log`): chờ tải xong → đóng gói 3 run thô vào dl_tmp/pack21b (/home, vì
+> /mnt/dual còn 5,2 GB) → gói tổng dl_tmp/pack_b21 (liên kết) → reproduce.py --ref trên GPU laptop.
+> Bộ nhớ 22/11: /mnt/dual 96% (5,2 GB trống), /home 88% (12 GB), RAM 6,4 GB (~1,9 GB khả dụng). Có thể xóa (chờ user):
+> dl_tmp/train17 11 GB; bản thô fp32 các run đã nằm trong pack05 ~50 GB.
+
 ### 22/11 12:30 (Opus 5.5): quota GPU mới → chạy luôn Qwen3-8B v2 fold 1–4 (không đợi fold 0)
 
 > Mục tiêu user: public 0,94 (ước khả năng 10–20%; cần mức thật +0,005–0,006 → LLM phải mạnh hơn XLM-R). Đang chạy:
