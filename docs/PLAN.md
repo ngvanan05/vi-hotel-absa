@@ -30,6 +30,8 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > /mnt/dual còn 5,2 GB) → gói tổng dl_tmp/pack_b21 (liên kết) → reproduce.py --ref trên GPU laptop.
 > Bộ nhớ 22/11: /mnt/dual 96% (5,2 GB trống), /home 88% (12 GB), RAM 6,4 GB (~1,9 GB khả dụng). Có thể xóa (chờ user):
 > dl_tmp/train17 11 GB; bản thô fp32 các run đã nằm trong pack05 ~50 GB.
+> → User đồng ý, ĐÃ XÓA 22/11: dl_tmp/train17 + weights/ thô của 12 run đã có trong pack05 (kiểm số file gói = thô trước khi
+> xóa; oof/test_probs giữ nguyên). Sau xóa: /mnt/dual 62 GB trống, /home 21 GB.
 
 ### 22/11 12:30 (Opus 5.5): quota GPU mới → chạy luôn Qwen3-8B v2 fold 1–4 (không đợi fold 0)
 
