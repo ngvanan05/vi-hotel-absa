@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 12:20 (Opus 5.5): tụt hạng 5 → sửa Qwen3-8B tràn số, chạy lại fold 0
+
+> Bảng 22/11: KPW1-NHOM8 0,9375 (chỉ 6 lần nộp → model mạnh thật), KPW2-NHOM9 0,9351 vượt mình (0,9335, hạng 5).
+> Qwen3-8B v1 hỏng epoch 2 (loss không hữu hạn) sau epoch 1 tốt (0,8675) → trọng số LoRA phình theo train, không phải fp16
+> không chạy được. Sửa: `lora.fp32: true` (nhánh LoRA tính fp32, tắt autocast, chặn ±6e4 trước khi cộng; src/lora.py),
+> alpha 64 (scale 1,0), 5 epoch. 2 biến thể LR: v2 5e-5 (`anhxuntrn/train21`), v3 2e-5 (`huynhtun812/train20`).
+> Chạy thử laptop (0,5B) qua. Ước ~4–4,5 giờ.
+
 ### 22/11 12:10 (Opus 5.5): kết quả LLM công thức 2 (fold 0)
 
 > Qwen2.5-7B-Instruct: fold 0 = 0,9168 / 0,9123 (2 lần chạy cùng config), tăng +0,01 so công thức 1 (0,9043) nhưng DƯỚI
