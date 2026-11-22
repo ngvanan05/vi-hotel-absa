@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 22/11 17:30 (Opus 5.5): G1 — Qwen3-8B v2 giữ (fold 0 = 0,9119), v3 bỏ (0,8932)
+
+- v2 (lr 5e-5): fold 0 0,9119 (ep 5) · fold 2 0,8953 (ep 2) · fold 3 0,9048 (ep 4) · fold 4 tràn số (chạy lại `anhxuntrn/train23`) · fold 1 đang chạy. Chưa đạt mốc 0,920 của G1 nhưng ngang XLM-R, không tràn số ở fold 0/2/3 → giữ.
+- v3 (lr 2e-5): fold 0 0,8932 → bỏ.
+- Ghép vào bản 21 trên fold 0+2+3 (ngưỡng nested giữa các fold đó, chê ×0,7): bản 21 0,9197 → +Qwen3 (1/13) **0,9216, P = 0,99**; 2/14 0,9209. Ước lượng tạm, chờ đủ 5 fold.
+- Đang chạy: Qwen3-8B công thức 3 fold 0 (`huynhtun812/train22`), Qwen3.5-9B fold 0 batch 4×4 (`andrew1805/train35`). Chưa dùng 2 phiên GPU rảnh cho tới khi có kết quả 2 bản này (không đốt quota khi chưa có bằng chứng).
+
 ### 22/11 15:30 (Opus 5.5): Qwen3-8B v2 fold 4 tràn số ở epoch 4; đẩy Qwen3.5-9B fold 0
 
 - `andrew1805/train33` (v2 fold 4): epoch 1–3 = 0,8767 / 0,8932 / 0,8967, rồi tràn số fp16 ở epoch 4 dù nhánh LoRA đã fp32 → code cũ ném lỗi, mất cả fold (~3 giờ GPU). So cùng fold 4: Qwen2.5-7B 0,9096, XLM-R 0,907–0,919 → Qwen3-8B v2 tới epoch 3 **chưa hơn**.
