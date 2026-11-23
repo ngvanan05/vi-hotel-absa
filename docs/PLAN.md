@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 23/11 08:40 (Opus 5.5): Qwen3.5-9B fold 0 = 0,9179 (G3 đạt) → chạy fold 1–4; Qwen3-8B v2 đủ 5 fold không đạt G2
+
+- **Qwen3.5-9B công thức 3** (`andrew1805/train35`, batch 4×4): epoch 5 tốt nhất **0,9179** (cao nhất mọi model ở fold 0), 79 phút/epoch, 7,9 giờ. G3 (≥ Qwen3-8B 0,9119 + 0,005) đạt.
+- Ghép vào bản 21 chỉ trên fold 0 (`scripts/part_eval.py`, ngưỡng nested chia trong fold): bản 21 0,9203 → +Qwen3.5 1/13 **0,9285 (P 1,00)**. Cùng phép đo, Qwen3-8B v2 fold 0 cho +0,003–0,006 nhưng đủ 5 fold chỉ còn +0,0004 → **fold 0 lạc quan**; kỳ vọng thật của Qwen3.5 khoảng +0,003–0,005.
+- Qwen3-8B v2 đủ 5 fold (fold 4 chạy lại = 0,8991): riêng 0,9011; ghép 1/13 0,9225 (P 0,70), 3/15 0,9233 (P 0,80) so bản 21 0,9221 → G2 không đạt.
+- Qwen3-8B công thức 3 (`huynhtun812/train22`): hết VRAM (max_len 384 + checkpoint chỉ batch dài) → bỏ.
+- Đẩy Qwen3.5-9B fold 1–4: `andrew1805/train36` (f1), `train37` (f2), `anhxuntrn/train24` (f3), `huynhtun812/train23` (f4). ~8 giờ mỗi fold, nếu không xếp hàng lâu thì xong ~17h 23/11.
+
 ### 22/11 19:30 (Opus 5.5): Qwen3-8B v2 fold 1 = 0,9117; ghép 4 fold hết lợi (+0,0003)
 
 - Fold 1: 0,9117 (epoch 5). Ghép vào bản 21 trên fold 0–3: bản 21 0,9218 → +Qwen3 1/13 0,9215 (P 0,46), 2/14 0,9221 (P 0,60). Mức +0,0019 ở 3 fold là nhiễu; **G2 (≥ +0,003) không đạt** với Qwen3-8B v2. Vẫn chờ fold 4 để chốt.
