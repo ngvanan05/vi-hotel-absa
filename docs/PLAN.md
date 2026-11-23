@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 23/11 19:30 (Opus 5.5): LLM + câu viết lại ĐẠT → chạy fold 0, 1, 4
+
+- `andrew1805/absa-qwen35-9b-aug-f23` xong (3,2 giờ/fold, 6.207 mẫu train): fold 2 0,9327 (v2 0,9229), fold 3 0,9249 (v2 0,9289).
+- Trên 1.875 dòng (fold 2+3 của Thức), nested: LLM đơn v2 0,9043 → aug 0,9151 (P 0,99). Trong bản ghép: bản 21 + v2 (0,4/0,6) 0,9206 → bản 21 + v2 + aug (0,4/0,3/0,3) **0,9245 (P 0,97)**; (0,35/0,45/0,2) 0,9250 (P 0,99). Aug thay v2 thì không hơn (0,9190) → giữ cả hai LLM.
+- Đẩy `anhxuntrn/absa-qwen35-9b-aug-f01` (fold 0, 1, 2 GPU) và `anhxuntrn/absa-qwen35-9b-aug-f4` (fold 4), ~3,3 giờ, ~6,5 giờ quota. Xóa 3 kernel aug sau 29/11 (chứa dữ liệu).
+- Xong → dựng bản 51: bản 21 + Qwen3.5 v2 + Qwen3.5 aug, chọn trọng số trên đủ 4.688 dòng.
+
 ### 23/11 16:10 (Opus 5.5): thử LLM + câu viết lại (fold 2–3)
 
 - Bản ghép đã gần trần (OOF ~0,929); hướng tăng thật là LLM mạnh hơn. Câu viết lại v12 từng tăng encoder +0,003 (PhoBERT 0,9009 → 0,9041; XLM-R 0,9088 → 0,912) nhưng LLM của Thức chưa dùng.
