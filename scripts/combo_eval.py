@@ -32,7 +32,7 @@ for spec in sys.argv[1:i]:
     have[name] = m
 rows = np.where(np.logical_and.reduce(list(have.values())))[0]
 fy, ff = y[rows], fold[rows]
-if len(set(ff)) < 3:  # quá ít fold để chọn ngưỡng nested: chia ngẫu nhiên các dòng thành 5 phần
+if np.bincount(ff).max() > 0.4 * len(ff):  # fold lệch (một fold chiếm >40%): ngưỡng nested sai → chia ngẫu nhiên 5 phần
     ff = np.random.default_rng(0).integers(0, 5, len(rows))
 print(f"{len(rows)} dòng có đủ: {', '.join(have)}")
 

@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 23/11 16:10 (Opus 5.5): thử LLM + câu viết lại (fold 2–3)
+
+- Bản ghép đã gần trần (OOF ~0,929); hướng tăng thật là LLM mạnh hơn. Câu viết lại v12 từng tăng encoder +0,003 (PhoBERT 0,9009 → 0,9041; XLM-R 0,9088 → 0,912) nhưng LLM của Thức chưa dùng.
+- Đẩy `andrew1805/absa-qwen35-9b-aug-f23`: công thức v2s4 (seed 314) fold 2, 3 + `--extra_csv data/extra_f{k}.csv` = câu viết lại v12 có câu gốc **ngoài fold k theo folds.csv của Thức** (~2.450 câu/fold). So thẳng với `v2s4-f23` (0,9229 / 0,9289). ~3 giờ. Xóa kernel sau 29/11 (chứa dữ liệu).
+- Nếu tăng rõ → chạy fold 0, 1, 4 (anhxuntrn + quota thứ Bảy) và thay LLM trong bản 49.
+- Thức chạy `huynhtun812/absa-qwen35-9b-v4-f4` (max_len 448, lr 8e-5, seed 4246): fold 4 riêng 0,9143 vs v2 0,9234 (938 dòng, nhiễu), TB 2 bản không thêm → chưa dùng.
+- Sửa `combo_eval.py`: chia ngẫu nhiên khi một fold nhóm chiếm > 40% số dòng (trước đó chỉ khi < 3 fold, cho điểm sai ~0,71).
+
 ### 23/11 13:45 (Opus 5.5): đủ 5 fold Qwen3.5 của Thức → bản 49 (LLM 60%), bản 50 (LLM 70%)
 
 - `anhxuntrn/absa-qwen35-9b-v2s4-f23` xong (fold 2 tuned 0,9229, fold 3 0,9289; ~1,6 giờ/fold, VRAM 9 GB). Chuyển sang `dl_tmp/thuc/thuc_f2/f3.npz` theo folds của Thức.
