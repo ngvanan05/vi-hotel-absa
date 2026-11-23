@@ -10,7 +10,7 @@ Kết luận:"
 max_len: 384
 batch_size: 4
 grad_accum: 4  # 8×2 hết VRAM T4 (attention tuyến tính chạy bản PyTorch dự phòng)
-epochs: 6
+epochs: 4  # quota anhxuntrn chỉ dư ~6,7 giờ (23/11); fold 0 chạy 6 epoch
 patience: 2
 lr_encoder: 5.0e-5  # LR của LoRA
 lr_head: 1.0e-3
@@ -30,5 +30,5 @@ lora:
   targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj, in_proj_qkvz, in_proj_ba, in_proj_qkv, in_proj_z, in_proj_b, in_proj_a, out_proj]  # Qwen3.5 lai: attention thường + attention tuyến tính; tên không có thì bỏ qua
 grad_ckpt: true
 ckpt_tokens: 0  # checkpoint mọi batch (bản 8×2 + chỉ batch dài bị hết VRAM 22/11)
-max_train_hours: 10.5  # Kaggle cắt phiên ở 12 giờ
+max_train_hours: 6.0  # quota dư ~6,7 giờ
 folds: [2]

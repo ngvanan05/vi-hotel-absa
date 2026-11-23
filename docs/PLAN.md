@@ -18,6 +18,12 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 23/11 09:20 (Opus 5.5): quota andrew1805 còn 10 giờ → dời Qwen3.5 fold 2 sang anhxuntrn (4 epoch)
+
+- User báo andrew1805 còn 10/30 giờ; 2 kernel fold 1+2 cần ~16,5 giờ → cả hai sẽ bị cắt. Ước tính đã dùng tuần này (từ log kernel): anhxuntrn ~14,7 giờ, huynhtun812 ~17,7 giờ (gồm 2 kernel Qwen3.5 lạ ~3,5 giờ).
+- Theo user ("kiểm tra đi"): xóa `andrew1805/train37` (fold 2, mới chạy ~20 phút); đẩy fold 2 sang `anhxuntrn/train25` với **4 epoch** (lịch lr theo 4 epoch, giới hạn 6 giờ) cho vừa ~6,7 giờ dư. Fold 0/1/3/4 chạy 6 epoch.
+- `dl_tmp/auto_q35.sh` (chạy độc lập, setsid) canh train36/train25/train24/train23, tự tải, gộp, chấm, dựng bản 43–46.
+
 ### 23/11 09:10 (Opus 5.5): THẦY ĐỒNG Ý DÙNG LLM; nhóm đầu 0,95 → phương án bắt kịp
 
 - User báo thầy đã đồng ý dùng LLM ≤ 9B tự fine-tune → bản có LLM được nộp và làm đại diện.
