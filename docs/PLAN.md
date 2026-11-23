@@ -18,6 +18,12 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 23/11 13:45 (Opus 5.5): đủ 5 fold Qwen3.5 của Thức → bản 49 (LLM 60%), bản 50 (LLM 70%)
+
+- `anhxuntrn/absa-qwen35-9b-v2s4-f23` xong (fold 2 tuned 0,9229, fold 3 0,9289; ~1,6 giờ/fold, VRAM 9 GB). Chuyển sang `dl_tmp/thuc/thuc_f2/f3.npz` theo folds của Thức.
+- Chấm trên **đủ 4.688 dòng** (nested, chê ×0,7): bản 21 0,9221 · Qwen3.5 đơn 0,9190 · LLM 50% 0,9272 · **LLM 60% 0,9288** · 70% 0,9271 · 80% 0,9251. GLM (2 fold) vẫn không thêm gì.
+- Dựng **bản 49** (α 0,6, khác bản 47 33 ô) và **bản 50** (α 0,7). Ngưỡng học trên 4.688 dòng, test = TB 5 model fold. Chưa nộp.
+
 ### 23/11 11:50 (Opus 5.5): LLM của Thức mạnh hơn → dừng Qwen3.5 của Claude, chạy fold 2–3 theo công thức Thức
 
 - Thức (huynhtun812) có Qwen3.5-9B-**Base** (AutoModelForSequenceClassification, LoRA r32/α64, lr 1e-4, 3 epoch, max_len 320, 1,6 giờ/fold): fold 0/1/4 F1@0,5 = 0,9245/0,9255/0,918; nested riêng 0,9192 (gần bản 21). **Cách chia fold của Thức khác `data/folds.csv`** (~73% trùng) → OOF vẫn trung thực, đặt theo `dl_tmp/thuc/folds`.
