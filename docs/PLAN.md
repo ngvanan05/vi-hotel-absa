@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 23/11 23:10 (Opus 5.5): kernel aug f01/f4 vẫn QUEUED; chấm 2 kernel mới của Thức
+
+- `anhxuntrn/absa-qwen35-9b-aug-f01`, `-aug-f4` QUEUED từ 19:11 (>4 giờ) → nghi hết quota anhxuntrn hoặc Kaggle thiếu T4; chờ user xem quota.
+- Thức `huynhtun812/absa-qwen35-9b-la-f01` (Qwen3.5 head label-attention, fold 0/1, 0,9276/0,9269 tuned): trên 1.875 dòng bản 21 + v2 0,9277; thay bằng la 0,9240; thêm la 0,9276 (P 0,48) → **không thêm**.
+- Thức `huynhtun812/absa-xlmr-la-asl` (XLM-R-large LA + ASL, 5 fold): riêng 0,8998; thêm vào bản 49 0,9274–0,9285 (P ≤ 0,25) → **không thêm**.
+- Ghi chú: thêm 1 LLM khác seed/đầu (la) không tăng, còn LLM + câu viết lại thì tăng (+0,004 fold 2–3) → mức tăng nhiều khả năng do câu viết lại thật.
+
 ### 23/11 19:30 (Opus 5.5): LLM + câu viết lại ĐẠT → chạy fold 0, 1, 4
 
 - `andrew1805/absa-qwen35-9b-aug-f23` xong (3,2 giờ/fold, 6.207 mẫu train): fold 2 0,9327 (v2 0,9229), fold 3 0,9249 (v2 0,9289).
