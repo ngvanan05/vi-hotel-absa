@@ -18,6 +18,15 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 24/11 05:30 (Opus 5.5): đủ 5 fold Qwen3.5 + câu viết lại → KHÔNG dựng bản 51
+
+- `anhxuntrn/absa-qwen35-9b-aug-f01`, `-aug-f4` chạy 02:07–05:19 (~2,9–3,0 giờ/fold), npz ở `dl_tmp/thuc/aug_f{0..4}.npz`.
+- Trên 4.688 dòng: aug riêng **0,9228** (v2 riêng 0,9190, +0,004). Ghép: bản 49 (base 0,4 + q35 0,6) 0,9288;
+  base 0,4 + aug 0,6 0,9286; tốt nhất base 0,35 + q35 0,45 + aug 0,2 **0,9295 (P 0,71)**; các tỷ lệ khác 0,9277–0,9292.
+- Mức +0,004 thấy trên fold 2–3 không lặp lại ở fold 0, 1, 4 → không đạt luật (+0,003, P ≥ 0,9), **không nộp bản 51**.
+  Bản 49 vẫn là bản tốt nhất theo OOF. Script ghép nhiều LLM: `scripts/ens_multi.py` (đã kiểm tra dựng lại bản 49, 0 ô lệch).
+- Quota: anhxuntrn còn khoảng 1 giờ, andrew1805 3,6 giờ, huynhtun812 0; tất cả đặt lại 07:00 thứ Bảy 28/11.
+
 ### 23/11 23:10 (Opus 5.5): kernel aug f01/f4 vẫn QUEUED; chấm 2 kernel mới của Thức
 
 - `anhxuntrn/absa-qwen35-9b-aug-f01`, `-aug-f4` QUEUED từ 19:11 (>4 giờ) → nghi hết quota anhxuntrn hoặc Kaggle thiếu T4; chờ user xem quota.

@@ -3,7 +3,7 @@
 ABSA review khách sạn tiếng Việt, NLP Challenge môn **ELC3009 Khai phá dữ liệu Web**. Thành viên: Nguyễn Văn An (nhóm trưởng), Huỳnh Bá Thức, Trần Thị Anh Xuân.
 
 > **Repo PRIVATE, có dữ liệu của thầy.** Không đổi sang public, không mời người ngoài nhóm, không chép dữ liệu đi nơi khác (xem mục 7).
-> Cập nhật: 23/11/2026 tối. Nhật ký chi tiết nhất: [`docs/PLAN.md`](docs/PLAN.md) mục 0 (mới nhất ở trên cùng).
+> Cập nhật: 24/11/2026 sáng. Nhật ký chi tiết nhất: [`docs/PLAN.md`](docs/PLAN.md) mục 0 (mới nhất ở trên cùng).
 
 ---
 
@@ -15,8 +15,8 @@ ABSA review khách sạn tiếng Việt, NLP Challenge môn **ELC3009 Khai phá 
 | **Bản đại diện hiện tại** | Lần nộp **#45, public 0,9389**. Nộp lúc 11:26 ngày 23/11, **ngoài repo, chưa có file và cách tạo**, cần thu về gấp (mục 6) |
 | **Bản tốt nhất theo OOF** | Bản 49 (bản 21 + Qwen3.5-9B 60%), OOF nested **0,9288** trên 4.688 dòng; public 0,9221 |
 | **Nhóm đầu bảng** | Khoảng 0,95 public |
-| **Đang chạy** | 2 kernel trên `anhxuntrn`: Qwen3.5-9B + câu viết lại, fold 0, 1, 4. Dự kiến xong **~23h ngày 23/11** |
-| **Kế tiếp** | Dựng bản 51 = bản 21 + Qwen3.5 gốc + Qwen3.5 câu viết lại. OOF kỳ vọng ~0,932–0,933 |
+| **Đang chạy** | Không. Quota Kaggle đặt lại 07:00 thứ Bảy 28/11 |
+| **Mới nhất (24/11)** | Qwen3.5 + câu viết lại đủ 5 fold: riêng 0,9228, nhưng ghép thêm vào bản 49 chỉ 0,9295 (P 0,71) → không nộp bản 51 |
 
 **Public chỉ có 220 mẫu nên rất nhiễu.** Bản 49 và 50 chỉ khác nhau 33 ô mà public lệch 0,0105. Hãy chọn mô hình theo **OOF nested trên 4.688 dòng**, không chọn theo public. Bảng xếp hạng lấy lần nộp có **public cao nhất** làm bản đại diện, và file đó **bắt buộc** phải tái lập được.
 
@@ -39,7 +39,7 @@ ABSA review khách sạn tiếng Việt, NLP Challenge môn **ELC3009 Khai phá 
 | Qwen3-8B LoRA (Claude) | 0,90 | Không làm ensemble tăng |
 | **Qwen3.5-9B-Base QLoRA (công thức Thức)** chạy riêng | 0,9190 | ~1,6 giờ/fold trên T4 |
 | **Bản 21 + Qwen3.5 (60%)** → bản 49 | **0,9288** | P = 1,00 so với bản 21 |
-| Qwen3.5 + câu viết lại, fold 2–3 | Riêng 0,9151 so với 0,9043 | Thêm vào bản ghép: 0,9206 → **0,9245** (P 0,97) |
+| Qwen3.5 + câu viết lại, 5 fold | Riêng 0,9228 so với 0,9190 | Thêm vào bản 49: 0,9288 → 0,9295 (P 0,71), không đạt |
 
 **Đã thử, không giúp:**
 - GLM-4-9B, BGE-M3.
@@ -93,11 +93,8 @@ python data/score_absa.py --kiem-tra submissions/<tên>/submission.csv data/test
 ## 6. Việc cần làm (ai nhận thì ghi tên vào đây)
 
 1. **[GẤP] Thu file và cách tạo lần nộp #45 (0,9389).** Cần `submission.csv`, notebook/lệnh, weights (adapter LoRA). Đưa vào `submissions/45_*/` kèm NOTE.md. Không có thì bản đại diện không tái lập được, và phần Kết quả có nguy cơ bị 0 điểm.
-2. Khi 2 kernel `anhxuntrn/absa-qwen35-9b-aug-f01` và `-aug-f4` xong:
-   - Chuyển sang npz bằng `scripts/thuc_to_npz.py`.
-   - Chấm bản 21 + v2 + aug trên 4.688 dòng.
-   - Dựng bản 51. Chỉ nộp nếu OOF tăng rõ (≥ +0,003).
-3. **Không chạy gì trên `anhxuntrn` cho tới khi 2 kernel trên xong**, vì chúng cần hết quota còn lại.
+2. ~~Kernel câu viết lại fold 0, 1, 4~~: xong 24/11, không đạt (xem mục 1). Output ở `dl_tmp/thuc/aug_f*.npz`; ghép nhiều LLM bằng `scripts/ens_multi.py`.
+3. Tạm thời không còn kernel nào chạy. `anhxuntrn` chỉ còn khoảng 1 giờ quota tới 28/11.
 4. Quota Kaggle đặt lại (dự kiến thứ Bảy 28/11): chạy thêm seed hoặc model train trên toàn bộ dữ liệu. Mỗi fold ~1,6 giờ (v2) hoặc ~3,2 giờ (aug). Phải chừa giờ để xong trước 23:59 ngày 29/11.
 5. Tái lập LLM: giữ adapter LoRA trong output các kernel `absa-qwen35-9b-*`, **không xóa trước khi đóng gói**. Suy luận lại trên T4 bằng `llm_thuc/infer_llm.py`.
 6. Đóng gói zip `KPW2.18.zip` cho thầy: notebook đã chạy, code, weights (link Drive), `du_lieu_them.csv` và prompt. Danh sách đầy đủ ở `CLAUDE.md` mục 11.

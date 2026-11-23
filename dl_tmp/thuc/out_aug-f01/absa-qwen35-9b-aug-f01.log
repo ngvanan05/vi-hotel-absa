@@ -1,0 +1,259 @@
+[{"stream_name":"stderr","time":6.917173977,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.917211213,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.858264762,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.858307342,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.85831317,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.85831764,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.461439552,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.461484673,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.461490531,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.461494596,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.795696042,"data":"['data', '__notebook__.ipynb', 'infer_llm.py', 'train_llm.py', 'train_transformer.py', 'absa_utils.py'] ['nhan_da_sua.csv', 'score_absa.py', 'test_blind.csv', 'folds.csv', 'du_lieu_them.csv', 'train.csv']\n"}
+,{"stream_name":"stdout","time":11.082651621,"data":"0 2457\n"}
+,{"stream_name":"stdout","time":11.082674331,"data":"1 2425\n"}
+,{"stream_name":"stdout","time":11.082698956,"data":"2 2456\n"}
+,{"stream_name":"stdout","time":11.082703804,"data":"3 2458\n"}
+,{"stream_name":"stdout","time":11.082707829,"data":"4 2452\n"}
+,{"stream_name":"stdout","time":49.491115187,"data":"name, memory.total [MiB]\r\n"}
+,{"stream_name":"stdout","time":49.491147078,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":49.491152993,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":60.937873921,"data":"python 3.13.16 | torch 2.11.0+cu130 | cuda 13.0 | transformers 5.20.2 | peft 0.22.0 | bnb 0.50.2\r\n"}
+,{"stream_name":"stdout","time":63.320174671,"data":"accelerate==1.15.0\r\n"}
+,{"stream_name":"stdout","time":63.320217851,"data":"bitsandbytes==0.50.2\r\n"}
+,{"stream_name":"stdout","time":63.320223743,"data":"numpy==2.1.3\r\n"}
+,{"stream_name":"stdout","time":63.320228177,"data":"pandas==2.3.3\r\n"}
+,{"stream_name":"stdout","time":63.320232601,"data":"peft==0.22.0\r\n"}
+,{"stream_name":"stdout","time":63.320237075,"data":"safetensors==0.8.0\r\n"}
+,{"stream_name":"stdout","time":63.320246531,"data":"scikit-learn==1.6.1\r\n"}
+,{"stream_name":"stdout","time":63.320250607,"data":"tokenizers==0.23.3\r\n"}
+,{"stream_name":"stdout","time":63.320253583,"data":"torch==2.11.0+cu130\r\n"}
+,{"stream_name":"stdout","time":63.320256537,"data":"transformers==5.20.2\r\n"}
+,{"stream_name":"stdout","time":63.47847524,"data":"CUDA_VISIBLE_DEVICES=0 python train_llm.py --model Qwen/Qwen3.5-9B-Base --tag qwen35_9b_aug --max_len 320 --bs 4 --accum 2 --epochs 3 --lr 1e-4 --head_lr 1e-3 --lora_r 32 --lora_alpha 64 --emb_fp16 --lora_targets q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,out_proj --seed 314 --folds 0 --extra_csv data/extra_f0.csv \u003e train_gpu0.log 2\u003e\u00261\n"}
+,{"stream_name":"stdout","time":153.674455163,"data":"CUDA_VISIBLE_DEVICES=1 python train_llm.py --model Qwen/Qwen3.5-9B-Base --tag qwen35_9b_aug --max_len 320 --bs 4 --accum 2 --epochs 3 --lr 1e-4 --head_lr 1e-3 --lora_r 32 --lora_alpha 64 --emb_fp16 --lora_targets q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,out_proj --seed 314 --folds 1 --extra_csv data/extra_f1.csv \u003e train_gpu1.log 2\u003e\u00261\n"}
+,{"stream_name":"stdout","time":543.475868191,"data":"[gpu0]   fold 0 it 150/4656 loss 0.5167 | 322s || chưa có val\n"}
+,{"stream_name":"stdout","time":543.476976552,"data":"[gpu1]   fold 1 it 150/4632 loss 0.5125 | 290s || chưa có val\n"}
+,{"stream_name":"stdout","time":843.481165356,"data":"[gpu0]   fold 0 it 250/4656 loss 0.2496 | 546s || chưa có val\n"}
+,{"stream_name":"stdout","time":843.482337449,"data":"[gpu1]   fold 1 it 300/4632 loss 0.1807 | 599s || chưa có val\n"}
+,{"stream_name":"stdout","time":1143.483093976,"data":"[gpu0]   fold 0 it 400/4656 loss 0.3349 | 874s || chưa có val\n"}
+,{"stream_name":"stdout","time":1143.484453987,"data":"[gpu1]   fold 1 it 450/4632 loss 0.1986 | 907s || chưa có val\n"}
+,{"stream_name":"stdout","time":1443.48834529,"data":"[gpu0]   fold 0 it 550/4656 loss 0.1725 | 1208s || chưa có val\n"}
+,{"stream_name":"stdout","time":1443.489422037,"data":"[gpu1]   fold 1 it 600/4632 loss 0.0447 | 1207s || chưa có val\n"}
+,{"stream_name":"stdout","time":1743.490858326,"data":"[gpu0]   fold 0 it 650/4656 loss 0.1801 | 1431s || chưa có val\n"}
+,{"stream_name":"stdout","time":1743.491391427,"data":"[gpu1]   fold 1 it 750/4632 loss 0.0763 | 1523s || chưa có val\n"}
+,{"stream_name":"stdout","time":2043.494837872,"data":"[gpu0]   fold 0 it 750/4656 loss 0.3014 | 1655s ||   fold 0 ep 0.50  val ABSA-F1 tuned 0.8882 | @0.5 0.8499 | 1827s\n"}
+,{"stream_name":"stdout","time":2043.496095931,"data":"[gpu1]   fold 1 it 800/4632 loss 0.2786 | 1739s ||   fold 1 ep 0.50  val ABSA-F1 tuned 0.8835 | @0.5 0.8299 | 1686s\n"}
+,{"stream_name":"stdout","time":2343.498853857,"data":"[gpu0]   fold 0 it 900/4656 loss 0.0297 | 2104s ||   fold 0 ep 0.50  val ABSA-F1 tuned 0.8882 | @0.5 0.8499 | 1827s\n"}
+,{"stream_name":"stdout","time":2343.499881789,"data":"[gpu1]   fold 1 it 950/4632 loss 0.1314 | 2067s ||   fold 1 ep 0.50  val ABSA-F1 tuned 0.8835 | @0.5 0.8299 | 1686s\n"}
+,{"stream_name":"stdout","time":2643.501873959,"data":"[gpu0]   fold 0 it 1000/4656 loss 0.1318 | 2322s ||   fold 0 ep 0.50  val ABSA-F1 tuned 0.8882 | @0.5 0.8499 | 1827s\n"}
+,{"stream_name":"stdout","time":2643.502742394,"data":"[gpu1]   fold 1 it 1100/4632 loss 0.0175 | 2378s ||   fold 1 ep 0.50  val ABSA-F1 tuned 0.8835 | @0.5 0.8299 | 1686s\n"}
+,{"stream_name":"stdout","time":2943.508861541,"data":"[gpu0]   fold 0 it 1150/4656 loss 0.0297 | 2679s ||   fold 0 ep 0.50  val ABSA-F1 tuned 0.8882 | @0.5 0.8499 | 1827s\n"}
+,{"stream_name":"stdout","time":2943.509424978,"data":"[gpu1]   fold 1 it 1250/4632 loss 0.1647 | 2674s ||   fold 1 ep 0.50  val ABSA-F1 tuned 0.8835 | @0.5 0.8299 | 1686s\n"}
+,{"stream_name":"stdout","time":3243.511405606,"data":"[gpu0]   fold 0 it 1300/4656 loss 0.2968 | 3016s ||   fold 0 ep 0.50  val ABSA-F1 tuned 0.8882 | @0.5 0.8499 | 1827s\n"}
+,{"stream_name":"stdout","time":3243.512784806,"data":"[gpu1]   fold 1 it 1400/4632 loss 0.0075 | 2985s ||   fold 1 ep 0.50  val ABSA-F1 tuned 0.8835 | @0.5 0.8299 | 1686s\n"}
+,{"stream_name":"stdout","time":3543.518949064,"data":"[gpu0]   fold 0 it 1400/4656 loss 0.0833 | 3231s ||   fold 0 ep 0.50  val ABSA-F1 tuned 0.8882 | @0.5 0.8499 | 1827s\n"}
+,{"stream_name":"stdout","time":3543.52080706,"data":"[gpu1]   fold 1 it 1500/4632 loss 0.4425 | 3198s ||   fold 1 ep 0.50  val ABSA-F1 tuned 0.8835 | @0.5 0.8299 | 1686s\n"}
+,{"stream_name":"stdout","time":3843.521306623,"data":"[gpu0]   fold 0 it 1550/4656 loss 0.0271 | 3568s ||   fold 0 ep 0.50  val ABSA-F1 tuned 0.8882 | @0.5 0.8499 | 1827s\n"}
+,{"stream_name":"stdout","time":3843.52141456,"data":"[gpu1]   fold 1 it 1650/4632 loss 0.0206 | 3616s ||   fold 1 ep 1.00  val ABSA-F1 tuned 0.9046 | @0.5 0.8686 | 3398s\n"}
+,{"stream_name":"stdout","time":4143.524748866,"data":"[gpu0]   fold 0 it 1650/4656 loss 0.0322 | 3901s ||   fold 0 ep 1.00  val ABSA-F1 tuned 0.9152 | @0.5 0.8964 | 3689s\n"}
+,{"stream_name":"stdout","time":4143.526561261,"data":"[gpu1]   fold 1 it 1800/4632 loss 0.0493 | 3927s ||   fold 1 ep 1.00  val ABSA-F1 tuned 0.9046 | @0.5 0.8686 | 3398s\n"}
+,{"stream_name":"stdout","time":4443.529885412,"data":"[gpu0]   fold 0 it 1750/4656 loss 0.0947 | 4128s ||   fold 0 ep 1.00  val ABSA-F1 tuned 0.9152 | @0.5 0.8964 | 3689s\n"}
+,{"stream_name":"stdout","time":4443.529930683,"data":"[gpu1]   fold 1 it 1950/4632 loss 0.0120 | 4221s ||   fold 1 ep 1.00  val ABSA-F1 tuned 0.9046 | @0.5 0.8686 | 3398s\n"}
+,{"stream_name":"stdout","time":4743.532274969,"data":"[gpu0]   fold 0 it 1900/4656 loss 0.0147 | 4462s ||   fold 0 ep 1.00  val ABSA-F1 tuned 0.9152 | @0.5 0.8964 | 3689s\n"}
+,{"stream_name":"stdout","time":4743.533500759,"data":"[gpu1]   fold 1 it 2100/4632 loss 0.1799 | 4513s ||   fold 1 ep 1.00  val ABSA-F1 tuned 0.9046 | @0.5 0.8686 | 3398s\n"}
+,{"stream_name":"stdout","time":5043.539224345,"data":"[gpu0]   fold 0 it 2050/4656 loss 0.0046 | 4801s ||   fold 0 ep 1.00  val ABSA-F1 tuned 0.9152 | @0.5 0.8964 | 3689s\n"}
+,{"stream_name":"stdout","time":5043.540515684,"data":"[gpu1]   fold 1 it 2250/4632 loss 0.0038 | 4820s ||   fold 1 ep 1.00  val ABSA-F1 tuned 0.9046 | @0.5 0.8686 | 3398s\n"}
+,{"stream_name":"stdout","time":5343.5463835,"data":"[gpu0]   fold 0 it 2150/4656 loss 0.0029 | 5017s ||   fold 0 ep 1.00  val ABSA-F1 tuned 0.9152 | @0.5 0.8964 | 3689s\n"}
+,{"stream_name":"stdout","time":5343.547774213,"data":"[gpu1]   fold 1 it 2300/4632 loss 0.0795 | 4924s ||   fold 1 ep 1.50  val ABSA-F1 tuned 0.9201 | @0.5 0.9115 | 5066s\n"}
+,{"stream_name":"stdout","time":5643.555896224,"data":"[gpu0]   fold 0 it 2300/4656 loss 0.1401 | 5358s ||   fold 0 ep 1.00  val ABSA-F1 tuned 0.9152 | @0.5 0.8964 | 3689s\n"}
+,{"stream_name":"stdout","time":5643.557191463,"data":"[gpu1]   fold 1 it 2450/4632 loss 0.0146 | 5351s ||   fold 1 ep 1.50  val ABSA-F1 tuned 0.9201 | @0.5 0.9115 | 5066s\n"}
+,{"stream_name":"stdout","time":5943.557378211,"data":"[gpu0]   fold 0 it 2400/4656 loss 0.0336 | 5699s ||   fold 0 ep 1.50  val ABSA-F1 tuned 0.9226 | @0.5 0.9068 | 5543s\n"}
+,{"stream_name":"stdout","time":5943.559033216,"data":"[gpu1]   fold 1 it 2600/4632 loss 0.0703 | 5639s ||   fold 1 ep 1.50  val ABSA-F1 tuned 0.9201 | @0.5 0.9115 | 5066s\n"}
+,{"stream_name":"stdout","time":6243.560758883,"data":"[gpu0]   fold 0 it 2500/4656 loss 0.0141 | 5921s ||   fold 0 ep 1.50  val ABSA-F1 tuned 0.9226 | @0.5 0.9068 | 5543s\n"}
+,{"stream_name":"stdout","time":6243.562577144,"data":"[gpu1]   fold 1 it 2750/4632 loss 0.1125 | 5936s ||   fold 1 ep 1.50  val ABSA-F1 tuned 0.9201 | @0.5 0.9115 | 5066s\n"}
+,{"stream_name":"stdout","time":6543.570222295,"data":"[gpu0]   fold 0 it 2650/4656 loss 0.0210 | 6251s ||   fold 0 ep 1.50  val ABSA-F1 tuned 0.9226 | @0.5 0.9068 | 5543s\n"}
+,{"stream_name":"stdout","time":6543.571171612,"data":"[gpu1]   fold 1 it 2900/4632 loss 0.1957 | 6253s ||   fold 1 ep 1.50  val ABSA-F1 tuned 0.9201 | @0.5 0.9115 | 5066s\n"}
+,{"stream_name":"stdout","time":6843.573924111,"data":"[gpu0]   fold 0 it 2800/4656 loss 0.0521 | 6571s ||   fold 0 ep 1.50  val ABSA-F1 tuned 0.9226 | @0.5 0.9068 | 5543s\n"}
+,{"stream_name":"stdout","time":6843.574802716,"data":"[gpu1]   fold 1 it 3050/4632 loss 0.0028 | 6568s ||   fold 1 ep 1.50  val ABSA-F1 tuned 0.9201 | @0.5 0.9115 | 5066s\n"}
+,{"stream_name":"stdout","time":7143.576299863,"data":"[gpu0]   fold 0 it 2950/4656 loss 0.0053 | 6903s ||   fold 0 ep 1.50  val ABSA-F1 tuned 0.9226 | @0.5 0.9068 | 5543s\n"}
+,{"stream_name":"stdout","time":7143.578037963,"data":"[gpu1]   fold 1 it 3150/4632 loss 0.0059 | 6881s ||   fold 1 ep 2.00  val ABSA-F1 tuned 0.9282 | @0.5 0.9189 | 6762s\n"}
+,{"stream_name":"stdout","time":7443.584803483,"data":"[gpu0]   fold 0 it 3050/4656 loss 0.1314 | 7124s ||   fold 0 ep 1.50  val ABSA-F1 tuned 0.9226 | @0.5 0.9068 | 5543s\n"}
+,{"stream_name":"stdout","time":7443.586383027,"data":"[gpu1]   fold 1 it 3300/4632 loss 0.0719 | 7193s ||   fold 1 ep 2.00  val ABSA-F1 tuned 0.9282 | @0.5 0.9189 | 6762s\n"}
+,{"stream_name":"stdout","time":7743.582992136,"data":"[gpu0]   fold 0 it 3150/4656 loss 0.0033 | 7472s ||   fold 0 ep 2.00  val ABSA-F1 tuned 0.9247 | @0.5 0.9141 | 7360s\n"}
+,{"stream_name":"stdout","time":7743.585054048,"data":"[gpu1]   fold 1 it 3450/4632 loss 0.0001 | 7491s ||   fold 1 ep 2.00  val ABSA-F1 tuned 0.9282 | @0.5 0.9189 | 6762s\n"}
+,{"stream_name":"stdout","time":8043.588956082,"data":"[gpu0]   fold 0 it 3300/4656 loss 0.0011 | 7799s ||   fold 0 ep 2.00  val ABSA-F1 tuned 0.9247 | @0.5 0.9141 | 7360s\n"}
+,{"stream_name":"stdout","time":8043.590282193,"data":"[gpu1]   fold 1 it 3600/4632 loss 0.0004 | 7803s ||   fold 1 ep 2.00  val ABSA-F1 tuned 0.9282 | @0.5 0.9189 | 6762s\n"}
+,{"stream_name":"stdout","time":8343.599993741,"data":"[gpu0]   fold 0 it 3450/4656 loss 0.0061 | 8122s ||   fold 0 ep 2.00  val ABSA-F1 tuned 0.9247 | @0.5 0.9141 | 7360s\n"}
+,{"stream_name":"stdout","time":8343.601288536,"data":"[gpu1]   fold 1 it 3750/4632 loss 0.0018 | 8108s ||   fold 1 ep 2.00  val ABSA-F1 tuned 0.9282 | @0.5 0.9189 | 6762s\n"}
+,{"stream_name":"stdout","time":8643.598277282,"data":"[gpu0]   fold 0 it 3550/4656 loss 0.0014 | 8328s ||   fold 0 ep 2.00  val ABSA-F1 tuned 0.9247 | @0.5 0.9141 | 7360s\n"}
+,{"stream_name":"stdout","time":8643.599396312,"data":"[gpu1]   fold 1 it 3850/4632 loss 0.0015 | 8314s ||   fold 1 ep 2.00  val ABSA-F1 tuned 0.9282 | @0.5 0.9189 | 6762s\n"}
+,{"stream_name":"stdout","time":8943.610100019,"data":"[gpu0]   fold 0 it 3700/4656 loss 0.0015 | 8649s ||   fold 0 ep 2.00  val ABSA-F1 tuned 0.9247 | @0.5 0.9141 | 7360s\n"}
+,{"stream_name":"stdout","time":8943.610138384,"data":"[gpu1]   fold 1 it 3950/4632 loss 0.0029 | 8624s ||   fold 1 ep 2.50  val ABSA-F1 tuned 0.9313 | @0.5 0.9223 | 8443s\n"}
+,{"stream_name":"stdout","time":9243.611497501,"data":"[gpu0]   fold 0 it 3850/4656 loss 0.0003 | 8976s ||   fold 0 ep 2.00  val ABSA-F1 tuned 0.9247 | @0.5 0.9141 | 7360s\n"}
+,{"stream_name":"stdout","time":9243.612723276,"data":"[gpu1]   fold 1 it 4100/4632 loss 0.0028 | 8946s ||   fold 1 ep 2.50  val ABSA-F1 tuned 0.9313 | @0.5 0.9223 | 8443s\n"}
+,{"stream_name":"stdout","time":9543.613850259,"data":"[gpu0]   fold 0 it 3950/4656 loss 0.0002 | 9308s ||   fold 0 ep 2.50  val ABSA-F1 tuned 0.9349 | @0.5 0.9228 | 9155s\n"}
+,{"stream_name":"stdout","time":9543.614865103,"data":"[gpu1]   fold 1 it 4250/4632 loss 0.0002 | 9248s ||   fold 1 ep 2.50  val ABSA-F1 tuned 0.9313 | @0.5 0.9223 | 8443s\n"}
+,{"stream_name":"stdout","time":9843.616859248,"data":"[gpu0]   fold 0 it 4100/4656 loss 0.0001 | 9627s ||   fold 0 ep 2.50  val ABSA-F1 tuned 0.9349 | @0.5 0.9228 | 9155s\n"}
+,{"stream_name":"stdout","time":9843.617735908,"data":"[gpu1]   fold 1 it 4400/4632 loss 0.0001 | 9531s ||   fold 1 ep 2.50  val ABSA-F1 tuned 0.9313 | @0.5 0.9223 | 8443s\n"}
+,{"stream_name":"stdout","time":10143.623282138,"data":"[gpu0]   fold 0 it 4200/4656 loss 0.0101 | 9842s ||   fold 0 ep 2.50  val ABSA-F1 tuned 0.9349 | @0.5 0.9228 | 9155s\n"}
+,{"stream_name":"stdout","time":10143.624307552,"data":"[gpu1]   fold 1 it 4550/4632 loss 0.0050 | 9836s ||   fold 1 ep 2.50  val ABSA-F1 tuned 0.9313 | @0.5 0.9223 | 8443s\n"}
+,{"stream_name":"stdout","time":10443.619943665,"data":"[gpu0]   fold 0 it 4350/4656 loss 0.0262 | 10166s ||   fold 0 ep 2.50  val ABSA-F1 tuned 0.9349 | @0.5 0.9228 | 9155s\n"}
+,{"stream_name":"stdout","time":10443.620836576,"data":"[gpu1]   fold 1 it 4600/4632 loss 0.0007 | 9934s || f1 xong: best val 0.9315355562393715 | train 168.5 phút\n"}
+,{"stream_name":"stdout","time":10743.621944236,"data":"[gpu0]   fold 0 it 4500/4656 loss 0.0024 | 10496s ||   fold 0 ep 2.50  val ABSA-F1 tuned 0.9349 | @0.5 0.9228 | 9155s\n"}
+,{"stream_name":"stdout","time":10743.622713985,"data":"[gpu1]   fold 1 it 4600/4632 loss 0.0007 | 9934s || f1 xong: best val 0.9315355562393715 | train 168.5 phút\n"}
+,{"stream_name":"stdout","time":11043.624826185,"data":"[gpu0]   fold 0 it 4600/4656 loss 0.0002 | 10721s ||   fold 0 ep 2.50  val ABSA-F1 tuned 0.9349 | @0.5 0.9228 | 9155s\n"}
+,{"stream_name":"stdout","time":11043.625730638,"data":"[gpu1]   fold 1 it 4600/4632 loss 0.0007 | 9934s || f1 xong: best val 0.9315355562393715 | train 168.5 phút\n"}
+,{"stream_name":"stdout","time":11343.628545953,"data":"[gpu0]   fold 0 it 4650/4656 loss 0.0049 | 10838s || f0 xong: best val 0.9349453223785728 | train 183.0 phút\n"}
+,{"stream_name":"stdout","time":11343.629489438,"data":"[gpu1]   fold 1 it 4600/4632 loss 0.0007 | 9934s || f1 xong: best val 0.9315355562393715 | train 168.5 phút\n"}
+,{"stream_name":"stdout","time":11343.633580863,"data":"exit codes [0, 0] 185 phút\n"}
+,{"stream_name":"stdout","time":11343.63359551,"data":"--- gpu0 tail\n"}
+,{"stream_name":"stdout","time":11343.633599058,"data":"3568s\n"}
+,{"stream_name":"stdout","time":11343.633617308,"data":"  fold 0 ep 1.00  val ABSA-F1 tuned 0.9152 | @0.5 0.8964 | 3689s\n"}
+,{"stream_name":"stdout","time":11343.63362281,"data":"  fold 0 it 1600/4656 loss 0.0636 | 3796s\n"}
+,{"stream_name":"stdout","time":11343.633627991,"data":"  fold 0 it 1650/4656 loss 0.0322 | 3901s\n"}
+,{"stream_name":"stdout","time":11343.633633238,"data":"  fold 0 it 1700/4656 loss 0.1244 | 4017s\n"}
+,{"stream_name":"stdout","time":11343.633638064,"data":"  fold 0 it 1750/4656 loss 0.0947 | 4128s\n"}
+,{"stream_name":"stdout","time":11343.633643248,"data":"  fold 0 it 1800/4656 loss 0.1511 | 4238s\n"}
+,{"stream_name":"stdout","time":11343.633648237,"data":"  fold 0 it 1850/4656 loss 0.0293 | 4357s\n"}
+,{"stream_name":"stdout","time":11343.63365327,"data":"  fold 0 it 1900/4656 loss 0.0147 | 4462s\n"}
+,{"stream_name":"stdout","time":11343.633657669,"data":"  fold 0 it 1950/4656 loss 0.0473 | 4571s\n"}
+,{"stream_name":"stdout","time":11343.633662114,"data":"  fold 0 it 2000/4656 loss 0.0668 | 4676s\n"}
+,{"stream_name":"stdout","time":11343.63366639,"data":"  fold 0 it 2050/4656 loss 0.0046 | 4801s\n"}
+,{"stream_name":"stdout","time":11343.633670733,"data":"  fold 0 it 2100/4656 loss 0.0460 | 4909s\n"}
+,{"stream_name":"stdout","time":11343.633675228,"data":"  fold 0 it 2150/4656 loss 0.0029 | 5017s\n"}
+,{"stream_name":"stdout","time":11343.633681535,"data":"  fold 0 it 2200/4656 loss 0.0583 | 5135s\n"}
+,{"stream_name":"stdout","time":11343.633719094,"data":"  fold 0 it 2250/4656 loss 0.0008 | 5246s\n"}
+,{"stream_name":"stdout","time":11343.633726088,"data":"  fold 0 it 2300/4656 loss 0.1401 | 5358s\n"}
+,{"stream_name":"stdout","time":11343.633730362,"data":"  fold 0 ep 1.50  val ABSA-F1 tuned 0.9226 | @0.5 0.9068 | 5543s\n"}
+,{"stream_name":"stdout","time":11343.633734568,"data":"  fold 0 it 2350/4656 loss 0.0013 | 5595s\n"}
+,{"stream_name":"stdout","time":11343.633738582,"data":"  fold 0 it 2400/4656 loss 0.0336 | 5699s\n"}
+,{"stream_name":"stdout","time":11343.633742723,"data":"  fold 0 it 2450/4656 loss 0.0027 | 5813s\n"}
+,{"stream_name":"stdout","time":11343.633756197,"data":"  fold 0 it 2500/4656 loss 0.0141 | 5921s\n"}
+,{"stream_name":"stdout","time":11343.633759536,"data":"  fold 0 it 2550/4656 loss 0.2050 | 6032s\n"}
+,{"stream_name":"stdout","time":11343.633762804,"data":"  fold 0 it 2600/4656 loss 0.0025 | 6145s\n"}
+,{"stream_name":"stdout","time":11343.633766121,"data":"  fold 0 it 2650/4656 loss 0.0210 | 6251s\n"}
+,{"stream_name":"stdout","time":11343.633771402,"data":"  fold 0 it 2700/4656 loss 0.1441 | 6354s\n"}
+,{"stream_name":"stdout","time":11343.633778436,"data":"  fold 0 it 2750/4656 loss 0.0104 | 6463s\n"}
+,{"stream_name":"stdout","time":11343.63378069,"data":"  fold 0 it 2800/4656 loss 0.0521 | 6571s\n"}
+,{"stream_name":"stdout","time":11343.633783312,"data":"  fold 0 it 2850/4656 loss 0.1395 | 6678s\n"}
+,{"stream_name":"stdout","time":11343.633786674,"data":"  fold 0 it 2900/4656 loss 0.0052 | 6786s\n"}
+,{"stream_name":"stdout","time":11343.6337898,"data":"  fold 0 it 2950/4656 loss 0.0053 | 6903s\n"}
+,{"stream_name":"stdout","time":11343.633804526,"data":"  fold 0 it 3000/4656 loss 0.0063 | 7011s\n"}
+,{"stream_name":"stdout","time":11343.633808522,"data":"  fold 0 it 3050/4656 loss 0.1314 | 7124s\n"}
+,{"stream_name":"stdout","time":11343.633812252,"data":"  fold 0 it 3100/4656 loss 0.1005 | 7234s\n"}
+,{"stream_name":"stdout","time":11343.633816153,"data":"  fold 0 ep 2.00  val ABSA-F1 tuned 0.9247 | @0.5 0.9141 | 7360s\n"}
+,{"stream_name":"stdout","time":11343.633820182,"data":"  fold 0 it 3150/4656 loss 0.0033 | 7472s\n"}
+,{"stream_name":"stdout","time":11343.633823574,"data":"  fold 0 it 3200/4656 loss 0.0285 | 7590s\n"}
+,{"stream_name":"stdout","time":11343.633826795,"data":"  fold 0 it 3250/4656 loss 0.0070 | 7699s\n"}
+,{"stream_name":"stdout","time":11343.633830114,"data":"  fold 0 it 3300/4656 loss 0.0011 | 7799s\n"}
+,{"stream_name":"stdout","time":11343.633833252,"data":"  fold 0 it 3350/4656 loss 0.0756 | 7909s\n"}
+,{"stream_name":"stdout","time":11343.633836482,"data":"  fold 0 it 3400/4656 loss 0.0003 | 8015s\n"}
+,{"stream_name":"stdout","time":11343.633839706,"data":"  fold 0 it 3450/4656 loss 0.0061 | 8122s\n"}
+,{"stream_name":"stdout","time":11343.633843041,"data":"  fold 0 it 3500/4656 loss 0.0005 | 8227s\n"}
+,{"stream_name":"stdout","time":11343.633846247,"data":"  fold 0 it 3550/4656 loss 0.0014 | 8328s\n"}
+,{"stream_name":"stdout","time":11343.633849494,"data":"  fold 0 it 3600/4656 loss 0.0011 | 8433s\n"}
+,{"stream_name":"stdout","time":11343.633852683,"data":"  fold 0 it 3650/4656 loss 0.0004 | 8542s\n"}
+,{"stream_name":"stdout","time":11343.633857203,"data":"  fold 0 it 3700/4656 loss 0.0015 | 8649s\n"}
+,{"stream_name":"stdout","time":11343.633860536,"data":"  fold 0 it 3750/4656 loss 0.0386 | 8764s\n"}
+,{"stream_name":"stdout","time":11343.633863717,"data":"  fold 0 it 3800/4656 loss 0.0001 | 8867s\n"}
+,{"stream_name":"stdout","time":11343.633867031,"data":"  fold 0 it 3850/4656 loss 0.0003 | 8976s\n"}
+,{"stream_name":"stdout","time":11343.633870269,"data":"  fold 0 ep 2.50  val ABSA-F1 tuned 0.9349 | @0.5 0.9228 | 9155s\n"}
+,{"stream_name":"stdout","time":11343.633873602,"data":"  fold 0 it 3900/4656 loss 0.0000 | 9198s\n"}
+,{"stream_name":"stdout","time":11343.633882495,"data":"  fold 0 it 3950/4656 loss 0.0002 | 9308s\n"}
+,{"stream_name":"stdout","time":11343.633885106,"data":"  fold 0 it 4000/4656 loss 0.0615 | 9410s\n"}
+,{"stream_name":"stdout","time":11343.633898942,"data":"  fold 0 it 4050/4656 loss 0.0071 | 9522s\n"}
+,{"stream_name":"stdout","time":11343.633902694,"data":"  fold 0 it 4100/4656 loss 0.0001 | 9627s\n"}
+,{"stream_name":"stdout","time":11343.633906428,"data":"  fold 0 it 4150/4656 loss 0.0006 | 9731s\n"}
+,{"stream_name":"stdout","time":11343.633910031,"data":"  fold 0 it 4200/4656 loss 0.0101 | 9842s\n"}
+,{"stream_name":"stdout","time":11343.633918326,"data":"  fold 0 it 4250/4656 loss 0.0004 | 9944s\n"}
+,{"stream_name":"stdout","time":11343.633921724,"data":"  fold 0 it 4300/4656 loss 0.0005 | 10055s\n"}
+,{"stream_name":"stdout","time":11343.63392498,"data":"  fold 0 it 4350/4656 loss 0.0262 | 10166s\n"}
+,{"stream_name":"stdout","time":11343.633928236,"data":"  fold 0 it 4400/4656 loss 0.0000 | 10271s\n"}
+,{"stream_name":"stdout","time":11343.633931492,"data":"  fold 0 it 4450/4656 loss 0.0086 | 10383s\n"}
+,{"stream_name":"stdout","time":11343.633934728,"data":"  fold 0 it 4500/4656 loss 0.0024 | 10496s\n"}
+,{"stream_name":"stdout","time":11343.633937957,"data":"  fold 0 it 4550/4656 loss 0.0025 | 10605s\n"}
+,{"stream_name":"stdout","time":11343.633941147,"data":"  fold 0 it 4600/4656 loss 0.0002 | 10721s\n"}
+,{"stream_name":"stdout","time":11343.633944348,"data":"  fold 0 it 4650/4656 loss 0.0049 | 10838s\n"}
+,{"stream_name":"stdout","time":11343.633947635,"data":"  fold 0 ep 3.00  val ABSA-F1 tuned 0.9340 | @0.5 0.9253 | 10977s\n"}
+,{"stream_name":"stdout","time":11343.633951007,"data":"f0 xong: best val 0.9349453223785728 | train 183.0 phút\n"}
+,{"stream_name":"stdout","time":11343.633954651,"data":"\n"}
+,{"stream_name":"stdout","time":11343.633957739,"data":"--- gpu1 tail\n"}
+,{"stream_name":"stdout","time":11343.633960981,"data":".4425 | 3198s\n"}
+,{"stream_name":"stdout","time":11343.633964143,"data":"  fold 1 ep 1.00  val ABSA-F1 tuned 0.9046 | @0.5 0.8686 | 3398s\n"}
+,{"stream_name":"stdout","time":11343.633967564,"data":"  fold 1 it 1550/4632 loss 0.1122 | 3414s\n"}
+,{"stream_name":"stdout","time":11343.633972397,"data":"  fold 1 it 1600/4632 loss 0.0879 | 3519s\n"}
+,{"stream_name":"stdout","time":11343.633978813,"data":"  fold 1 it 1650/4632 loss 0.0206 | 3616s\n"}
+,{"stream_name":"stdout","time":11343.633981388,"data":"  fold 1 it 1700/4632 loss 0.0731 | 3722s\n"}
+,{"stream_name":"stdout","time":11343.633994919,"data":"  fold 1 it 1750/4632 loss 0.0671 | 3825s\n"}
+,{"stream_name":"stdout","time":11343.633998711,"data":"  fold 1 it 1800/4632 loss 0.0493 | 3927s\n"}
+,{"stream_name":"stdout","time":11343.634002568,"data":"  fold 1 it 1850/4632 loss 0.1010 | 4029s\n"}
+,{"stream_name":"stdout","time":11343.634005996,"data":"  fold 1 it 1900/4632 loss 0.0070 | 4123s\n"}
+,{"stream_name":"stdout","time":11343.634010481,"data":"  fold 1 it 1950/4632 loss 0.0120 | 4221s\n"}
+,{"stream_name":"stdout","time":11343.634014161,"data":"  fold 1 it 2000/4632 loss 0.0217 | 4323s\n"}
+,{"stream_name":"stdout","time":11343.634017436,"data":"  fold 1 it 2050/4632 loss 0.2108 | 4420s\n"}
+,{"stream_name":"stdout","time":11343.634020681,"data":"  fold 1 it 2100/4632 loss 0.1799 | 4513s\n"}
+,{"stream_name":"stdout","time":11343.634024199,"data":"  fold 1 it 2150/4632 loss 0.1451 | 4615s\n"}
+,{"stream_name":"stdout","time":11343.634027406,"data":"  fold 1 it 2200/4632 loss 0.0189 | 4718s\n"}
+,{"stream_name":"stdout","time":11343.634030624,"data":"  fold 1 it 2250/4632 loss 0.0038 | 4820s\n"}
+,{"stream_name":"stdout","time":11343.634033816,"data":"  fold 1 it 2300/4632 loss 0.0795 | 4924s\n"}
+,{"stream_name":"stdout","time":11343.634037086,"data":"  fold 1 ep 1.50  val ABSA-F1 tuned 0.9201 | @0.5 0.9115 | 5066s\n"}
+,{"stream_name":"stdout","time":11343.634040371,"data":"  fold 1 it 2350/4632 loss 0.0035 | 5139s\n"}
+,{"stream_name":"stdout","time":11343.634043612,"data":"  fold 1 it 2400/4632 loss 0.0098 | 5236s\n"}
+,{"stream_name":"stdout","time":11343.634046794,"data":"  fold 1 it 2450/4632 loss 0.0146 | 5351s\n"}
+,{"stream_name":"stdout","time":11343.634049967,"data":"  fold 1 it 2500/4632 loss 0.1280 | 5448s\n"}
+,{"stream_name":"stdout","time":11343.634056779,"data":"  fold 1 it 2550/4632 loss 0.0173 | 5547s\n"}
+,{"stream_name":"stdout","time":11343.63406093,"data":"  fold 1 it 2600/4632 loss 0.0703 | 5639s\n"}
+,{"stream_name":"stdout","time":11343.634064202,"data":"  fold 1 it 2650/4632 loss 0.0035 | 5735s\n"}
+,{"stream_name":"stdout","time":11343.634069252,"data":"  fold 1 it 2700/4632 loss 0.0836 | 5833s\n"}
+,{"stream_name":"stdout","time":11343.634076154,"data":"  fold 1 it 2750/4632 loss 0.1125 | 5936s\n"}
+,{"stream_name":"stdout","time":11343.634089427,"data":"  fold 1 it 2800/4632 loss 0.0878 | 6037s\n"}
+,{"stream_name":"stdout","time":11343.634093266,"data":"  fold 1 it 2850/4632 loss 0.0425 | 6138s\n"}
+,{"stream_name":"stdout","time":11343.634097049,"data":"  fold 1 it 2900/4632 loss 0.1957 | 6253s\n"}
+,{"stream_name":"stdout","time":11343.634100911,"data":"  fold 1 it 2950/4632 loss 0.0319 | 6358s\n"}
+,{"stream_name":"stdout","time":11343.634104857,"data":"  fold 1 it 3000/4632 loss 0.0059 | 6461s\n"}
+,{"stream_name":"stdout","time":11343.634108529,"data":"  fold 1 it 3050/4632 loss 0.0028 | 6568s\n"}
+,{"stream_name":"stdout","time":11343.634111718,"data":"  fold 1 ep 2.00  val ABSA-F1 tuned 0.9282 | @0.5 0.9189 | 6762s\n"}
+,{"stream_name":"stdout","time":11343.634114967,"data":"  fold 1 it 3100/4632 loss 0.0046 | 6786s\n"}
+,{"stream_name":"stdout","time":11343.634118169,"data":"  fold 1 it 3150/4632 loss 0.0059 | 6881s\n"}
+,{"stream_name":"stdout","time":11343.634121421,"data":"  fold 1 it 3200/4632 loss 0.0010 | 6983s\n"}
+,{"stream_name":"stdout","time":11343.634124632,"data":"  fold 1 it 3250/4632 loss 0.0006 | 7093s\n"}
+,{"stream_name":"stdout","time":11343.634127832,"data":"  fold 1 it 3300/4632 loss 0.0719 | 7193s\n"}
+,{"stream_name":"stdout","time":11343.634131045,"data":"  fold 1 it 3350/4632 loss 0.0016 | 7291s\n"}
+,{"stream_name":"stdout","time":11343.634134242,"data":"  fold 1 it 3400/4632 loss 0.0007 | 7385s\n"}
+,{"stream_name":"stdout","time":11343.634137402,"data":"  fold 1 it 3450/4632 loss 0.0001 | 7491s\n"}
+,{"stream_name":"stdout","time":11343.634140614,"data":"  fold 1 it 3500/4632 loss 0.0004 | 7597s\n"}
+,{"stream_name":"stdout","time":11343.634143758,"data":"  fold 1 it 3550/4632 loss 0.0006 | 7704s\n"}
+,{"stream_name":"stdout","time":11343.634146972,"data":"  fold 1 it 3600/4632 loss 0.0004 | 7803s\n"}
+,{"stream_name":"stdout","time":11343.634150196,"data":"  fold 1 it 3650/4632 loss 0.0002 | 7898s\n"}
+,{"stream_name":"stdout","time":11343.634153461,"data":"  fold 1 it 3700/4632 loss 0.0011 | 7998s\n"}
+,{"stream_name":"stdout","time":11343.634156676,"data":"  fold 1 it 3750/4632 loss 0.0018 | 8108s\n"}
+,{"stream_name":"stdout","time":11343.634159915,"data":"  fold 1 it 3800/4632 loss 0.0444 | 8209s\n"}
+,{"stream_name":"stdout","time":11343.634167824,"data":"  fold 1 it 3850/4632 loss 0.0015 | 8314s\n"}
+,{"stream_name":"stdout","time":11343.634170673,"data":"  fold 1 ep 2.50  val ABSA-F1 tuned 0.9313 | @0.5 0.9223 | 8443s\n"}
+,{"stream_name":"stdout","time":11343.634173327,"data":"  fold 1 it 3900/4632 loss 0.0001 | 8528s\n"}
+,{"stream_name":"stdout","time":11343.63418648,"data":"  fold 1 it 3950/4632 loss 0.0029 | 8624s\n"}
+,{"stream_name":"stdout","time":11343.634190211,"data":"  fold 1 it 4000/4632 loss 0.0007 | 8740s\n"}
+,{"stream_name":"stdout","time":11343.63419431,"data":"  fold 1 it 4050/4632 loss 0.0015 | 8842s\n"}
+,{"stream_name":"stdout","time":11343.634197632,"data":"  fold 1 it 4100/4632 loss 0.0028 | 8946s\n"}
+,{"stream_name":"stdout","time":11343.634201586,"data":"  fold 1 it 4150/4632 loss 0.0004 | 9047s\n"}
+,{"stream_name":"stdout","time":11343.634204987,"data":"  fold 1 it 4200/4632 loss 0.0017 | 9151s\n"}
+,{"stream_name":"stdout","time":11343.634211865,"data":"  fold 1 it 4250/4632 loss 0.0002 | 9248s\n"}
+,{"stream_name":"stdout","time":11343.634215186,"data":"  fold 1 it 4300/4632 loss 0.0002 | 9341s\n"}
+,{"stream_name":"stdout","time":11343.634218484,"data":"  fold 1 it 4350/4632 loss 0.0008 | 9433s\n"}
+,{"stream_name":"stdout","time":11343.634221696,"data":"  fold 1 it 4400/4632 loss 0.0001 | 9531s\n"}
+,{"stream_name":"stdout","time":11343.634224906,"data":"  fold 1 it 4450/4632 loss 0.0001 | 9632s\n"}
+,{"stream_name":"stdout","time":11343.634228084,"data":"  fold 1 it 4500/4632 loss 0.0014 | 9730s\n"}
+,{"stream_name":"stdout","time":11343.634231297,"data":"  fold 1 it 4550/4632 loss 0.0050 | 9836s\n"}
+,{"stream_name":"stdout","time":11343.634234579,"data":"  fold 1 it 4600/4632 loss 0.0007 | 9934s\n"}
+,{"stream_name":"stdout","time":11343.634237759,"data":"  fold 1 ep 3.00  val ABSA-F1 tuned 0.9315 | @0.5 0.9238 | 10107s\n"}
+,{"stream_name":"stdout","time":11343.634241067,"data":"f1 xong: best val 0.9315355562393715 | train 168.5 phút\n"}
+,{"stream_name":"stdout","time":11343.63424444,"data":"\n"}
+,{"stream_name":"stdout","time":11376.578787877,"data":"-rw-r--r-- 1 root root 594981853 Nov 23 22:14 outputs_qwen35_9b_aug.zip\r\n"}
+,{"stream_name":"stderr","time":11380.520434481,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11380.52046323,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11381.185113828,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11381.185137064,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11382.966063727,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":11383.067091068,"data":"[NbConvertApp] Writing 1023218 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":11385.571862199,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11386.357647965,"data":"[NbConvertApp] Writing 1303707 bytes to __results__.html\n"}
+]
