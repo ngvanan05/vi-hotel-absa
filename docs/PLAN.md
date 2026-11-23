@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 23/11 11:50 (Opus 5.5): LLM của Thức mạnh hơn → dừng Qwen3.5 của Claude, chạy fold 2–3 theo công thức Thức
+
+- Thức (huynhtun812) có Qwen3.5-9B-**Base** (AutoModelForSequenceClassification, LoRA r32/α64, lr 1e-4, 3 epoch, max_len 320, 1,6 giờ/fold): fold 0/1/4 F1@0,5 = 0,9245/0,9255/0,918; nested riêng 0,9192 (gần bản 21). **Cách chia fold của Thức khác `data/folds.csv`** (~73% trùng) → OOF vẫn trung thực, đặt theo `dl_tmp/thuc/folds`.
+- Ghép bản 21 + Thức: LLM 60% OOF 0,9212 → 0,9299 (P 1,00) → bản 47 public **0,9298**; LLM 50% → bản 48 public 0,9278. Thức đơn (#44) 0,9334; **#45 = 0,9389 nộp ngoài repo (chưa rõ file) — bản đại diện hiện tại, phải thu file + cách tạo**.
+- GLM-4-9B của Thức (fold 0/1, 0,918/0,915) không thêm gì; Qwen3.5 công thức 3 của Claude (fold 0) cũng không thêm khi đã có Thức → **xóa 4 kernel Claude** (andrew1805/train36, anhxuntrn/train24, train25, huynhtun812/train23) và dừng `auto_q35.sh`.
+- Đẩy `anhxuntrn/absa-qwen35-9b-v2s4-f23`: notebook của Thức (code + dữ liệu nhúng base64, private), chỉ đổi fold → 2, 3 (seed 314, 2 GPU song song, ~2 giờ). **Xóa kernel này sau 29/11** (chứa dữ liệu).
+- Script mới: `scripts/ens_llm.py` (trộn bản 21 + LLM có OOF một phần), `scripts/combo_eval.py` (chấm tổ hợp trên dòng chung).
+
 ### 23/11 09:20 (Opus 5.5): quota andrew1805 còn 10 giờ → dời Qwen3.5 fold 2 sang anhxuntrn (4 epoch)
 
 - User báo andrew1805 còn 10/30 giờ; 2 kernel fold 1+2 cần ~16,5 giờ → cả hai sẽ bị cắt. Ước tính đã dùng tuần này (từ log kernel): anhxuntrn ~14,7 giờ, huynhtun812 ~17,7 giờ (gồm 2 kernel Qwen3.5 lạ ~3,5 giờ).
