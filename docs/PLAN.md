@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 23/11 09:10 (Opus 5.5): THẦY ĐỒNG Ý DÙNG LLM; nhóm đầu 0,95 → phương án bắt kịp
+
+- User báo thầy đã đồng ý dùng LLM ≤ 9B tự fine-tune → bản có LLM được nộp và làm đại diện.
+- Dựng `submissions/42_ens21_qwen3x3_che07` (bản 21 + Qwen3-8B v2 3/15, OOF 0,9233) để nộp ngay.
+- Phương án: (1) Qwen3.5-9B đủ 5 fold (~17h 23/11) → ensemble, trọng số LLM chọn trên OOF; (2) Qwen3.5 `_full` (train toàn bộ) cho test; (3) LLM thứ 2 khác họ (Gemma-2-9B/GLM-4-9B) fold 0 nếu còn quota; (4) nộp nhiều biến thể có căn cứ (mức thật ± 0,005/lần nộp).
+- Cần user kiểm tra quota GPU còn lại của 3 tài khoản (andrew1805 có nguy cơ vượt 30 giờ/tuần). huynhtun812 có 2 kernel Qwen3.5 lạ (`absa-qwen35-9b-v2s2-f01`, `v2s4-f4`, 21/11) không do Claude tạo.
+
 ### 23/11 08:40 (Opus 5.5): Qwen3.5-9B fold 0 = 0,9179 (G3 đạt) → chạy fold 1–4; Qwen3-8B v2 đủ 5 fold không đạt G2
 
 - **Qwen3.5-9B công thức 3** (`andrew1805/train35`, batch 4×4): epoch 5 tốt nhất **0,9179** (cao nhất mọi model ở fold 0), 79 phút/epoch, 7,9 giờ. G3 (≥ Qwen3-8B 0,9119 + 0,005) đạt.
