@@ -1,0 +1,53 @@
+[{"stream_name":"stdout","time":17.38119981,"data":"=== GPU 0: configs/phobert_la_e10_aug_r5b.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":17.381449733,"data":"=== GPU 1: configs/phobert_la_e10_aug_r3b.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":1694.803981716,"data":"=== GPU 1: configs/phobert_la_e10_aug_r3b.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":1694.804060941,"data":"fold 4 epoch 8: loss 0.0365 | ABSA-F1 0.9070 | 34s\n"}
+,{"stream_name":"stdout","time":1694.804069213,"data":"fold 4 epoch 9: loss 0.0256 | ABSA-F1 0.9052 | 34s\n"}
+,{"stream_name":"stdout","time":1694.804073745,"data":"fold 4 epoch 10: loss 0.0202 | ABSA-F1 0.9056 | 34s\n"}
+,{"stream_name":"stdout","time":1694.804078094,"data":"fold 4: dừng sớm ở epoch 10\n"}
+,{"stream_name":"stdout","time":1694.804082544,"data":"fold 4: tốt nhất 0.9071 (epoch 7) | 5.6 phút | VRAM đỉnh 3.30 GB | RAM đỉnh 3.13 GB\n"}
+,{"stream_name":"stdout","time":1694.804087354,"data":"CV ABSA-F1 0.9008  CI95 [0.8957, 0.9063]\n"}
+,{"stream_name":"stdout","time":1694.804091564,"data":"Điểm fold: [0.9012, 0.9067, 0.8953, 0.8939, 0.9071] (độ lệch chuẩn 0.0055)\n"}
+,{"stream_name":"stdout","time":1694.804095977,"data":"F1 khen 0.9389 | F1 chê 0.8627\n"}
+,{"stream_name":"stdout","time":1694.804100222,"data":"CV mô phỏng ít chê hơn: {'che_0.7': 0.8977, 'che_0.5': 0.8928}\n"}
+,{"stream_name":"stdout","time":1694.804109524,"data":"Nhãn yếu: gia_tri_che=0.814;vi_tri_che=0.823;tien_nghi_che=0.826;tien_nghi_khen=0.840\n"}
+,{"stream_name":"stdout","time":1694.804113379,"data":"Tổng thời gian train: 26.4 phút | suy luận test: 11s\n"}
+,{"stream_name":"stdout","time":1694.804116344,"data":"VRAM đỉnh 3.30 GB | RAM đỉnh 3.13 GB\n"}
+,{"stream_name":"stdout","time":1694.80411929,"data":"\n"}
+,{"stream_name":"stdout","time":1732.325253491,"data":"=== GPU 0: configs/phobert_la_e10_aug_r5b.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":1732.325285216,"data":"fold 4 epoch 7: loss 0.0277 | ABSA-F1 0.9078 | 34s\n"}
+,{"stream_name":"stdout","time":1732.325290995,"data":"fold 4 epoch 8: loss 0.0203 | ABSA-F1 0.9089 | 34s\n"}
+,{"stream_name":"stdout","time":1732.325295862,"data":"fold 4 epoch 9: loss 0.0151 | ABSA-F1 0.9101 | 34s\n"}
+,{"stream_name":"stdout","time":1732.325300961,"data":"fold 4 epoch 10: loss 0.0118 | ABSA-F1 0.9089 | 34s\n"}
+,{"stream_name":"stdout","time":1732.325305403,"data":"fold 4: tốt nhất 0.9101 (epoch 9) | 5.6 phút | VRAM đỉnh 3.30 GB | RAM đỉnh 3.12 GB\n"}
+,{"stream_name":"stdout","time":1732.325310533,"data":"CV ABSA-F1 0.9038  CI95 [0.8983, 0.9093]\n"}
+,{"stream_name":"stdout","time":1732.325315452,"data":"Điểm fold: [0.9077, 0.9103, 0.895, 0.8961, 0.9101] (độ lệch chuẩn 0.0068)\n"}
+,{"stream_name":"stdout","time":1732.325320605,"data":"F1 khen 0.9409 | F1 chê 0.8667\n"}
+,{"stream_name":"stdout","time":1732.325325524,"data":"CV mô phỏng ít chê hơn: {'che_0.7': 0.9001, 'che_0.5': 0.8946}\n"}
+,{"stream_name":"stdout","time":1732.325330493,"data":"Nhãn yếu: tien_nghi_che=0.819;gia_tri_che=0.830;vi_tri_che=0.832;tien_nghi_khen=0.845\n"}
+,{"stream_name":"stdout","time":1732.32533566,"data":"Tổng thời gian train: 27.0 phút | suy luận test: 11s\n"}
+,{"stream_name":"stdout","time":1732.325340583,"data":"VRAM đỉnh 3.30 GB | RAM đỉnh 3.12 GB\n"}
+,{"stream_name":"stdout","time":1732.325345285,"data":"\n"}
+,{"stream_name":"stdout","time":1732.325430396,"data":"=== GPU 0: configs/phobert_la_e10_aug_r2b.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":3312.95239303,"data":"=== GPU 0: configs/phobert_la_e10_aug_r2b.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":3312.952433459,"data":"fold 4 epoch 5: loss 0.0443 | ABSA-F1 0.8984 | 34s\n"}
+,{"stream_name":"stdout","time":3312.952459132,"data":"fold 4 epoch 6: loss 0.0317 | ABSA-F1 0.8971 | 34s\n"}
+,{"stream_name":"stdout","time":3312.952464177,"data":"fold 4 epoch 7: loss 0.0238 | ABSA-F1 0.9004 | 34s\n"}
+,{"stream_name":"stdout","time":3312.95246746,"data":"fold 4: dừng sớm ở epoch 7\n"}
+,{"stream_name":"stdout","time":3312.952472024,"data":"fold 4: tốt nhất 0.9016 (epoch 4) | 3.9 phút | VRAM đỉnh 3.30 GB | RAM đỉnh 3.10 GB\n"}
+,{"stream_name":"stdout","time":3312.952475988,"data":"CV ABSA-F1 0.9013  CI95 [0.8961, 0.9067]\n"}
+,{"stream_name":"stdout","time":3312.952479256,"data":"Điểm fold: [0.9026, 0.906, 0.8933, 0.903, 0.9016] (độ lệch chuẩn 0.0043)\n"}
+,{"stream_name":"stdout","time":3312.952482786,"data":"F1 khen 0.9390 | F1 chê 0.8636\n"}
+,{"stream_name":"stdout","time":3312.952486368,"data":"CV mô phỏng ít chê hơn: {'che_0.7': 0.898, 'che_0.5': 0.8929}\n"}
+,{"stream_name":"stdout","time":3312.952490369,"data":"Nhãn yếu: gia_tri_che=0.809;vi_tri_che=0.818;tien_nghi_che=0.828;tien_nghi_khen=0.837\n"}
+,{"stream_name":"stdout","time":3312.952494734,"data":"Tổng thời gian train: 25.3 phút | suy luận test: 11s\n"}
+,{"stream_name":"stdout","time":3312.95249873,"data":"VRAM đỉnh 3.30 GB | RAM đỉnh 3.10 GB\n"}
+,{"stream_name":"stdout","time":3312.952502812,"data":"\n"}
+,{"stream_name":"stdout","time":3312.952590432,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":3314.991821132,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3314.991845343,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3315.220414829,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3315.220441386,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3315.973868971,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3316.877759187,"data":"[NbConvertApp] Writing 289560 bytes to __results__.html\n"}
+]

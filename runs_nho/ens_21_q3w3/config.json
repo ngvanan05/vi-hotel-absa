@@ -1,0 +1,24 @@
+{
+  "name": "ens_21_q3w3",
+  "base": "ens_19",
+  "k": 12,
+  "add": [
+    "qwen3_8b_last_v2:3"
+  ],
+  "ensemble_of": [
+    "phobert_la_e10_aug",
+    "xlmr_large_mean_e10",
+    "xlmr_large_la_e10",
+    "xlmr_large_la_e15_aug_synthABD_w",
+    "xlmr_large_la_e15_s7",
+    "xlmr_large_aq2_e5_aug_w",
+    "xlmr_large_la_e15_aug_synthABD_w_320",
+    "xlmr_large_la_e15_aug_synthABD_w_s7_320",
+    "xlmr_large_la_e15_aug_synthABD_w_s13_320",
+    "xlmr_large_la_e15_aug12_v2",
+    "phobert_la_e10_clause",
+    "xlmr_large_la_e10_clause_avg2",
+    "qwen3_8b_last_v2"
+  ],
+  "weights": "đều (z-score); thêm theo --add"
+}

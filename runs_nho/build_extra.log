@@ -1,0 +1,17 @@
+batch_0: đầu vào 205, đầu ra 205 (1 file)
+batch_1: đầu vào 205, đầu ra 205 (1 file)
+batch_2: đầu vào 205, đầu ra 205 (1 file)
+batch_3: đầu vào 205, đầu ra 205 (1 file)
+batch_4: đầu vào 204, đầu ra 204 (1 file)
+batch_5: đầu vào 204, đầu ra 204 (1 file)
+batch_6: đầu vào 204, đầu ra 204 (1 file)
+batch_7: đầu vào 204, đầu ra 204 (1 file)
+Lớp 1 (hình thức): {'đổi có dấu/không dấu': 4, 'độ dài lệch': 1, 'source_id lạ': 1} → đạt 1630
+Lớp 2 (ý nghĩa): 37 câu bị đảo chiều ít nhất 1 nhãn → loại; giữ 1593
+  tien_nghi_khen: 8 câu đảo chiều
+  phong_khen: 6 câu đảo chiều
+  an_uong_che: 6 câu đảo chiều
+  tien_nghi_che: 6 câu đảo chiều
+  gia_tri_khen: 5 câu đảo chiều
+Đã ghi data/du_lieu_them.csv: 1593 dòng
+KẾT THÚC 14:59

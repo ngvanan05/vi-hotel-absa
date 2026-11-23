@@ -1,0 +1,22 @@
+{
+  "name": "ens_v4",
+  "ensemble_of": [
+    "phobert_la_e10_aug",
+    "xlmr_large_mean_e10",
+    "xlmr_large_la_e10",
+    "xlmr_large_la_e15_aug",
+    "xlmr_large_la_e15_s7",
+    "phobert_aq_e5_aug",
+    "xlmr_large_la_e15_aug_synthABD_w",
+    "xlmr_large_la_e15_aug12_v2",
+    "phobert_la_e10_aug_full",
+    "xlmr_large_mean_e10_full",
+    "xlmr_large_la_e10_full",
+    "xlmr_large_la_e15_aug_full",
+    "xlmr_large_la_e15_s7_full",
+    "phobert_aq_e5_aug_full",
+    "xlmr_large_la_e15_aug_synthABD_w_full",
+    "xlmr_large_la_e15_aug12_v2_full"
+  ],
+  "weights": "đều theo model; test = 0,5 bản 5 fold + 0,5 bản full; OOF và ngưỡng từ bản 5 fold. = bản 05 + xlmr_large_la_e15_aug_synthABD_w + xlmr_large_la_e15_aug12_v2 (ứng viên S0 V4, docs/PLAN_S0_S3.md mục 7)"
+}

@@ -1,0 +1,38 @@
+[{"stream_name":"stdout","time":18.520365736,"data":"=== GPU 0: configs/xlmr_large_hybrid_e10_f2.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":18.520738729,"data":"=== GPU 1: configs/xlmr_large_hybrid_e10_f3.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":25140.740022786,"data":"=== GPU 1: configs/xlmr_large_hybrid_e10_f3.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":25140.740097109,"data":"fold 4 epoch 6: loss 0.0441 | F1 TB 0.9151 (review 0.9131, mệnh đề 0.8980) | 567s\n"}
+,{"stream_name":"stdout","time":25140.740109392,"data":"fold 4 epoch 7: loss 0.0356 | F1 TB 0.9143 (review 0.9101, mệnh đề 0.8973) | 567s\n"}
+,{"stream_name":"stdout","time":25140.74011319,"data":"fold 4 epoch 8: loss 0.0265 | F1 TB 0.9150 (review 0.9142, mệnh đề 0.9039) | 565s\n"}
+,{"stream_name":"stdout","time":25140.740116171,"data":"fold 4: dừng sớm ở epoch 8\n"}
+,{"stream_name":"stdout","time":25140.740119184,"data":"fold 4: tốt nhất 0.9188 (epoch 5) | 75.5 phút | VRAM đỉnh 10.98 GB\n"}
+,{"stream_name":"stdout","time":25140.740122233,"data":"CV ABSA-F1 0.9151  CI95 [0.9101, 0.9202]\n"}
+,{"stream_name":"stdout","time":25140.740125119,"data":"Điểm fold: [0.9151, 0.917, 0.9118, 0.9132, 0.9188] (độ lệch chuẩn 0.0025)\n"}
+,{"stream_name":"stdout","time":25140.740128071,"data":"F1 khen 0.9470 | F1 chê 0.8833\n"}
+,{"stream_name":"stdout","time":25140.740130916,"data":"CV mô phỏng ít chê hơn: {'che_0.7': 0.9101, 'che_0.5': 0.9032}\n"}
+,{"stream_name":"stdout","time":25140.740133954,"data":"Nhãn yếu: vi_tri_che=0.825;gia_tri_che=0.844;tien_nghi_khen=0.849;tien_nghi_che=0.856\n"}
+,{"stream_name":"stdout","time":25140.740136898,"data":"Tổng thời gian train: 449.0 phút | suy luận test: 97s\n"}
+,{"stream_name":"stdout","time":25140.740139906,"data":"VRAM đỉnh 11.01 GB | RAM đỉnh 8.08 GB\n"}
+,{"stream_name":"stdout","time":25140.740155653,"data":"\n"}
+,{"stream_name":"stdout","time":27853.920678694,"data":"=== GPU 0: configs/xlmr_large_hybrid_e10_f2.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":27853.920727954,"data":"fold 4 epoch 6: loss 0.0440 | F1 TB 0.9150 (review 0.9130, mệnh đề 0.9000) | 569s\n"}
+,{"stream_name":"stdout","time":27853.920732656,"data":"fold 4 epoch 7: loss 0.0349 | F1 TB 0.9094 (review 0.9086, mệnh đề 0.8938) | 568s\n"}
+,{"stream_name":"stdout","time":27853.920736162,"data":"fold 4 epoch 8: loss 0.0271 | F1 TB 0.9155 (review 0.9124, mệnh đề 0.8958) | 569s\n"}
+,{"stream_name":"stdout","time":27853.920756168,"data":"fold 4: dừng sớm ở epoch 8\n"}
+,{"stream_name":"stdout","time":27853.920761528,"data":"fold 4: tốt nhất 0.9188 (epoch 5) | 76.1 phút | VRAM đỉnh 10.98 GB\n"}
+,{"stream_name":"stdout","time":27853.920766052,"data":"CV ABSA-F1 0.9151  CI95 [0.9101, 0.9202]\n"}
+,{"stream_name":"stdout","time":27853.920770738,"data":"Điểm fold: [0.9151, 0.917, 0.9118, 0.9132, 0.9188] (độ lệch chuẩn 0.0025)\n"}
+,{"stream_name":"stdout","time":27853.920775748,"data":"F1 khen 0.9470 | F1 chê 0.8833\n"}
+,{"stream_name":"stdout","time":27853.920780419,"data":"CV mô phỏng ít chê hơn: {'che_0.7': 0.9101, 'che_0.5': 0.9032}\n"}
+,{"stream_name":"stdout","time":27853.920785564,"data":"Nhãn yếu: vi_tri_che=0.825;gia_tri_che=0.844;tien_nghi_khen=0.849;tien_nghi_che=0.856\n"}
+,{"stream_name":"stdout","time":27853.920790519,"data":"Tổng thời gian train: 449.6 phút | suy luận test: 101s\n"}
+,{"stream_name":"stdout","time":27853.920795823,"data":"VRAM đỉnh 11.01 GB | RAM đỉnh 8.08 GB\n"}
+,{"stream_name":"stdout","time":27853.920800178,"data":"\n"}
+,{"stream_name":"stdout","time":27853.9210324,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":27856.30514756,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27856.305261792,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27856.536263277,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27856.536290928,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27860.328924472,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27861.438038839,"data":"[NbConvertApp] Writing 289462 bytes to __results__.html\n"}
+]

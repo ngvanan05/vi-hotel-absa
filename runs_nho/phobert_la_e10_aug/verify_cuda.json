@@ -1,0 +1,5 @@
+{
+  "device": "cuda",
+  "max_abs_diff": 1.5139579772949219e-05,
+  "changed_cells": 0
+}

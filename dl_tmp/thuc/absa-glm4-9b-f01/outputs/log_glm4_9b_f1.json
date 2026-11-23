@@ -1,0 +1,87 @@
+{
+ "best_val": 0.9216947480356563,
+ "history": [
+  {
+   "epoch": 0.5,
+   "val_absa_f1_tuned": 0.7619905578326166,
+   "val_absa_f1_05": 0.6567457523273469,
+   "t": 1049.6753325462341
+  },
+  {
+   "epoch": 1.0,
+   "val_absa_f1_tuned": 0.8676954805670477,
+   "val_absa_f1_05": 0.815151367463363,
+   "t": 2106.9405200481415
+  },
+  {
+   "epoch": 1.5,
+   "val_absa_f1_tuned": 0.9042636163978454,
+   "val_absa_f1_05": 0.8618550621130064,
+   "t": 3161.0497727394104
+  },
+  {
+   "epoch": 2.0,
+   "val_absa_f1_tuned": 0.9145573073921779,
+   "val_absa_f1_05": 0.9004545972441012,
+   "t": 4224.69780921936
+  },
+  {
+   "epoch": 2.5,
+   "val_absa_f1_tuned": 0.9210510186393437,
+   "val_absa_f1_05": 0.9104718539647925,
+   "t": 5286.020079612732
+  },
+  {
+   "epoch": 3.0,
+   "val_absa_f1_tuned": 0.9216947480356563,
+   "val_absa_f1_05": 0.9146569815654922,
+   "t": 6345.18541097641
+  }
+ ],
+ "train_time_s": 6346.395069599152,
+ "test_infer_time_s": 85.01030683517456,
+ "n_train": 3750,
+ "seed": 52,
+ "peak_vram_gb": 8.81,
+ "fold": 1,
+ "args": {
+  "model": "THUDM/glm-4-9b-hf",
+  "tag": "glm4_9b",
+  "data_dir": "data",
+  "out_dir": "outputs",
+  "model_dir": "models/glm4_9b",
+  "folds": [
+   1
+  ],
+  "max_len": 320,
+  "bs": 4,
+  "accum": 2,
+  "epochs": 3.0,
+  "lr": 0.0001,
+  "head_lr": 0.001,
+  "wd": 0.01,
+  "warmup": 0.05,
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "evals_per_epoch": 2,
+  "seed": 51,
+  "no_4bit": false,
+  "extra_csv": null,
+  "extra_repeat": 1,
+  "label_fix": null,
+  "max_train": 0
+ },
+ "hardware": {
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "vram_gb": 14.6,
+  "transformers": "5.20.2",
+  "python": "3.13.16",
+  "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "ram_gb": 31.3
+ },
+ "prompt": "Đánh giá khách sạn: {text}\nPhân loại khen/chê theo 7 khía cạnh: nhân viên, sạch sẽ, vị trí, phòng, giá trị, ăn uống, tiện nghi."
+}

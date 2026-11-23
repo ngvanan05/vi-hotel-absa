@@ -1,0 +1,37 @@
+=== 22/11 12:20 chờ tải run cuối
+=== 22/11 12:49 đóng gói 3 run thô vào dl_tmp/pack21b
+xlmr_large_la_e15_aug_synthABD_w: giữ 3706 dòng từ vựng | 2.87 GB
+xlmr_large_la_e15_aug_synthABD_w_full: giữ 3706 dòng từ vựng | 0.57 GB
+xlmr_large_aq2_e5_aug_w: giữ 3693 dòng từ vựng | 2.87 GB
+xlmr_large_aq2_e5_aug_w_full: giữ 3693 dòng từ vựng | 0.57 GB
+xlmr_large_la_e15_aug12_v2: giữ 3706 dòng từ vựng | 2.87 GB
+xlmr_large_la_e15_aug12_v2_full: giữ 3706 dòng từ vựng | 0.57 GB
+=== 22/11 12:51 dựng gói tổng dl_tmp/pack_b21
+21
+=== 22/11 12:51 chạy reproduce.py (GPU laptop)
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+  phobert_la_e10_aug: 12s
+  phobert_la_e10_aug_full: 4s
+  xlmr_large_mean_e10: 36s
+  xlmr_large_mean_e10_full: 9s
+  xlmr_large_la_e10: 37s
+  xlmr_large_la_e10_full: 12s
+  xlmr_large_la_e15_aug_synthABD_w: 31s
+  xlmr_large_la_e15_aug_synthABD_w_full: 9s
+  xlmr_large_la_e15_s7: 34s
+  xlmr_large_la_e15_s7_full: 9s
+  xlmr_large_aq2_e5_aug_w: 236s
+  xlmr_large_aq2_e5_aug_w_full: 50s
+  xlmr_large_la_e15_aug_synthABD_w_320: 34s
+  xlmr_large_la_e15_aug_synthABD_w_s7_320: 32s
+  xlmr_large_la_e15_aug_synthABD_w_s13_320: 32s
+  xlmr_large_la_e15_aug12_v2: 36s
+  xlmr_large_la_e15_aug12_v2_full: 9s
+  phobert_la_e10_clause: 14s
+  xlmr_large_la_e10_clause: 39s
+  xlmr_large_la_e10_clause_s7: 38s
+Đã ghi /home/an/Workspace/Learning/KPW/vi-hotel-absa/dl_tmp/repro21_out/submission.csv
+Khác file tham chiếu: 0 / 10248 ô nhãn chính
+=== 22/11 13:03 HẾT (mã 0)
+11G	/home/an/Workspace/Learning/KPW/vi-hotel-absa/dl_tmp/pack21b
+ĐÃ BÁO

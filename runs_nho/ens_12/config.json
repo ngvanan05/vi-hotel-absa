@@ -1,0 +1,20 @@
+{
+  "name": "ens_12",
+  "ensemble_of": [
+    "phobert_la_e10_aug",
+    "xlmr_large_mean_e10",
+    "xlmr_large_la_e10",
+    "xlmr_large_la_e15_aug_synthABD_w",
+    "xlmr_large_la_e15_s7",
+    "xlmr_large_aq2_e5_aug_w",
+    "xlmr_large_la_e15_aug12_v2",
+    "phobert_la_e10_aug_full",
+    "xlmr_large_mean_e10_full",
+    "xlmr_large_la_e10_full",
+    "xlmr_large_la_e15_aug_synthABD_w_full",
+    "xlmr_large_la_e15_s7_full",
+    "xlmr_large_aq2_e5_aug_w_full",
+    "xlmr_large_la_e15_aug12_v2_full"
+  ],
+  "weights": "đều theo model; test = 0,5 bản 5 fold + 0,5 bản full (blend_with_full); = ens_10 + xlmr_large_la_e15_aug12_v2 (V1 plan 13/11)"
+}

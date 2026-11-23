@@ -1,0 +1,19 @@
+{
+  "name": "phobert_la_llrd",
+  "backbone": "vinai/phobert-base-v2",
+  "head": "label_attention",
+  "max_len": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "epochs": 10,
+  "patience": 3,
+  "lr_encoder": 2e-05,
+  "lr_head": 0.001,
+  "warmup": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "seed": 42,
+  "segment": true,
+  "llrd": 0.9,
+  "save_weights": false
+}

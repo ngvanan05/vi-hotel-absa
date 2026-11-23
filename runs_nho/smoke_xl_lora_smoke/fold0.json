@@ -1,0 +1,25 @@
+{
+  "fold": 0,
+  "best_f1": 0.0,
+  "best_epoch": 1,
+  "train_seconds": 3.9000000000000004,
+  "test_infer_seconds": 0.009522676467895508,
+  "peak_vram_gb": 0.03965950012207031,
+  "peak_ram_gb": 1.7997245788574219,
+  "log": [
+    {
+      "fold": 0,
+      "epoch": 1,
+      "loss": 0.7561,
+      "absa_f1": 0.0,
+      "seconds": 2.6
+    },
+    {
+      "fold": 0,
+      "epoch": 2,
+      "loss": 0.7463,
+      "absa_f1": 0.0,
+      "seconds": 1.3
+    }
+  ]
+}

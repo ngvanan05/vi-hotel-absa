@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":20.268202312,"data":"=== GPU 0: configs/xlmr_large_la_e10_clause_full.yaml bắt đầu=== GPU 1: configs/xlmr_large_la_e15_aug_synthABD_w_320_full.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":20.268259219,"data":"\n"}
+,{"stream_name":"stdout","time":1780.579825482,"data":"=== GPU 1: configs/xlmr_large_la_e15_aug_synthABD_w_320_full.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":1780.579883618,"data":"fold -1: tốt nhất -1.0000 (epoch 9) | 27.7 phút | VRAM đỉnh 11.58 GB | RAM đỉnh 8.03 GB\n"}
+,{"stream_name":"stdout","time":1780.579890482,"data":"\n"}
+,{"stream_name":"stdout","time":1780.579981197,"data":"=== GPU 1: configs/xlmr_large_la_e15_aug_synthABD_w_s7_320_full.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":4066.477767206,"data":"=== GPU 1: configs/xlmr_large_la_e15_aug_synthABD_w_s7_320_full.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":4066.477811448,"data":"fold -1: tốt nhất -1.0000 (epoch 12) | 37.0 phút | VRAM đỉnh 11.54 GB | RAM đỉnh 7.94 GB\n"}
+,{"stream_name":"stdout","time":4066.477818418,"data":"\n"}
+,{"stream_name":"stdout","time":5301.066218801,"data":"=== GPU 0: configs/xlmr_large_la_e10_clause_full.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":5301.066273084,"data":"fold -1: tốt nhất -1.0000 (epoch 10) | 86.3 phút | VRAM đỉnh 10.45 GB\n"}
+,{"stream_name":"stdout","time":5301.066279721,"data":"\n"}
+,{"stream_name":"stdout","time":5301.06628434,"data":"=== GPU 0: configs/phobert_la_e10_clause_full.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":6181.834272462,"data":"=== GPU 0: configs/phobert_la_e10_clause_full.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":6181.834314254,"data":"fold -1: tốt nhất -1.0000 (epoch 7) | 14.0 phút | VRAM đỉnh 2.56 GB\n"}
+,{"stream_name":"stdout","time":6181.834321887,"data":"\n"}
+,{"stream_name":"stdout","time":6181.83470129,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":6184.032411892,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6184.032450686,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6184.308089379,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6184.308129413,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6185.121093403,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6186.190987564,"data":"[NbConvertApp] Writing 289689 bytes to __results__.html\n"}
+]

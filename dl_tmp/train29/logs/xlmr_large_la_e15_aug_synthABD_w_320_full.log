@@ -1,0 +1,28 @@
+Dữ liệu thêm: 1920 dòng từ ['du_lieu_them.csv', 'du_lieu_them_tonghop_abd.csv'] (333 câu tổng hợp)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 209/391 [00:00<00:00, 2088.15it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2355.83it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+/tmp/absa_code/src/train.py:427: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+toàn bộ dữ liệu, epoch 1: loss 0.5339 | 185s
+toàn bộ dữ liệu, epoch 2: loss 0.1816 | 185s
+toàn bộ dữ liệu, epoch 3: loss 0.1265 | 185s
+toàn bộ dữ liệu, epoch 4: loss 0.0905 | 184s
+toàn bộ dữ liệu, epoch 5: loss 0.0673 | 184s
+toàn bộ dữ liệu, epoch 6: loss 0.0503 | 185s
+toàn bộ dữ liệu, epoch 7: loss 0.0376 | 184s
+toàn bộ dữ liệu, epoch 8: loss 0.0276 | 184s
+toàn bộ dữ liệu, epoch 9: loss 0.0231 | 185s
+fold -1: tốt nhất -1.0000 (epoch 9) | 27.7 phút | VRAM đỉnh 11.58 GB | RAM đỉnh 8.03 GB
+Xong train toàn bộ dữ liệu: 27.7 phút

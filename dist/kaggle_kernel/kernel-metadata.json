@@ -1,0 +1,16 @@
+{
+  "id": "anhxuntrn/absa-kpw218-train25",
+  "title": "absa-kpw218-train25",
+  "code_file": "run_train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "anhxuntrn/absa-kpw218-data",
+    "anhxuntrn/absa-kpw218-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

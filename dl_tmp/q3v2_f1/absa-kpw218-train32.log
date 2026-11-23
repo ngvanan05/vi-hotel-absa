@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":19.170694704,"data":"=== GPU 0: configs/qwen3_8b_last_v2_f1.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":18098.321941788,"data":"=== GPU 0: configs/qwen3_8b_last_v2_f1.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":18098.32202045,"data":"fold 1 epoch 1: loss 0.3846 | ABSA-F1 0.8686 | 3679s\n"}
+,{"stream_name":"stdout","time":18098.322027286,"data":"fold 1 epoch 2: loss 0.0906 | ABSA-F1 0.9093 | 3657s\n"}
+,{"stream_name":"stdout","time":18098.322032663,"data":"fold 1 epoch 3: loss 0.0265 | ABSA-F1 0.9054 | 3583s\n"}
+,{"stream_name":"stdout","time":18098.322037567,"data":"fold 1 epoch 4: loss 0.0054 | ABSA-F1 0.9106 | 3478s\n"}
+,{"stream_name":"stdout","time":18098.322042351,"data":"fold 1 epoch 5: loss 0.0013 | ABSA-F1 0.9117 | 3403s\n"}
+,{"stream_name":"stdout","time":18098.32204693,"data":"fold 1: tốt nhất 0.9117 (epoch 5) | 296.7 phút | VRAM đỉnh 9.45 GB | RAM đỉnh 15.62 GB\n"}
+,{"stream_name":"stdout","time":18098.322051978,"data":"\n"}
+,{"stream_name":"stdout","time":18098.322184866,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":18100.498780882,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":18100.49881107,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":18100.72728997,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":18100.727319535,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":18101.544551457,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":18102.50874439,"data":"[NbConvertApp] Writing 289338 bytes to __results__.html\n"}
+]

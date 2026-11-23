@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":23.164968581,"data":"=== GPU 0: configs/qwen25_7b_lora_la_e7_f4.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":8524.086919623,"data":"=== GPU 0: configs/qwen25_7b_lora_la_e7_f4.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":8524.086985488,"data":"fold 4 epoch 1: loss 0.5866 | ABSA-F1 0.8286 | 1192s\n"}
+,{"stream_name":"stdout","time":8524.086992321,"data":"fold 4 epoch 2: loss 0.1840 | ABSA-F1 0.8524 | 1196s\n"}
+,{"stream_name":"stdout","time":8524.086996797,"data":"fold 4 epoch 3: loss 0.1142 | ABSA-F1 0.8916 | 1194s\n"}
+,{"stream_name":"stdout","time":8524.08700282,"data":"fold 4 epoch 4: loss 0.0635 | ABSA-F1 0.8934 | 1191s\n"}
+,{"stream_name":"stdout","time":8524.087010353,"data":"fold 4 epoch 5: loss 0.0299 | ABSA-F1 0.9088 | 1185s\n"}
+,{"stream_name":"stdout","time":8524.087013222,"data":"fold 4 epoch 6: loss 0.0132 | ABSA-F1 0.9066 | 1183s\n"}
+,{"stream_name":"stdout","time":8524.087016222,"data":"fold 4 epoch 7: loss 0.0051 | ABSA-F1 0.9096 | 1179s\n"}
+,{"stream_name":"stdout","time":8524.087019165,"data":"fold 4: tốt nhất 0.9096 (epoch 7) | 138.7 phút | VRAM đỉnh 6.05 GB | RAM đỉnh 14.66 GB\n"}
+,{"stream_name":"stdout","time":8524.087022476,"data":"\n"}
+,{"stream_name":"stdout","time":8524.087232285,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":8526.273266931,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8526.273295207,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8526.550192394,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8526.550218362,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8527.325159627,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8528.313892287,"data":"[NbConvertApp] Writing 289342 bytes to __results__.html\n"}
+]

@@ -1,0 +1,4 @@
+run_name,config,cv_absa_f1,ci_low,ci_high,f1_khen,f1_che,weak_labels,train_time,note
+phobert_la_e10_aug_r3b,"vinai/phobert-base-v2, label_attention",0.9008,0.8957,0.9063,0.9389,0.8627,gia_tri_che=0.814;vi_tri_che=0.823;tien_nghi_che=0.826;tien_nghi_khen=0.840,1583,"ngưỡng 0,5"
+phobert_la_e10_aug_r5b,"vinai/phobert-base-v2, label_attention",0.9038,0.8983,0.9093,0.9409,0.8667,tien_nghi_che=0.819;gia_tri_che=0.830;vi_tri_che=0.832;tien_nghi_khen=0.845,1620,"ngưỡng 0,5"
+phobert_la_e10_aug_r2b,"vinai/phobert-base-v2, label_attention",0.9013,0.8961,0.9067,0.939,0.8636,gia_tri_che=0.809;vi_tri_che=0.818;tien_nghi_che=0.828;tien_nghi_khen=0.837,1515,"ngưỡng 0,5"

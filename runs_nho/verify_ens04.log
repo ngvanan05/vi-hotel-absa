@@ -1,0 +1,10 @@
+chờ tải xong 11:44
+== xlmr_large_la_e15 12:12
+{'device': 'cuda', 'max_abs_diff': 6.264448165893555e-05, 'changed_cells': 0}
+== phobert_aq_e5 12:13
+{'device': 'cuda', 'max_abs_diff': 6.3478946685791016e-06, 'changed_cells': 0}
+== xlmr_large_la_e15_s7 12:15
+{'device': 'cuda', 'max_abs_diff': 6.29425048828125e-05, 'changed_cells': 0}
+File hợp lệ, có thể nộp.
+CV ngưỡng 0,5: 0.7497 | CV ngưỡng tối ưu theo nested: 0.9173
+KẾT THÚC 12:16

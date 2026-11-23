@@ -1,0 +1,362 @@
+{"id": "train_0006", "bang_chung": {"sach_se_che": ["Phòng kh được sạch", "nghe mùi ẩm", "Có chuột"]}}
+{"id": "train_0051", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "sach_se_khen": ["sạch sẽ"], "tien_nghi_khen": ["Tiện nghi", "có chỗ đậu oto"]}}
+{"id": "train_0054", "bang_chung": {"nhan_vien_khen": ["lễ tân siêu dễ thương, nhiệt tình", "Anh bellman nam cũng rất nhiệt tình", "Chúng tôi được hỗ trợ nâng cấp phòng miễn phí"], "sach_se_khen": ["Phòng của tôi luôn được chuẩn bị gọn gàng, sạch sẽ"], "vi_tri_khen": ["Cạnh khách sạn có siêu thị", "chỉ mất 3 phút là đến bãi biển"], "phong_khen": ["Chúng tôi được hỗ trợ nâng cấp phòng miễn phí"], "an_uong_khen": ["đồ ăn nhà hàng rất ngon"], "tien_nghi_khen": ["hồ bơi tầng 15 có view đẹp, gió mát"]}}
+{"id": "train_0060", "bang_chung": {"vi_tri_khen": ["nằm trên trục đường thuận tiện"], "an_uong_che": ["ăn sáng ko được ngon lắm"]}}
+{"id": "train_0067", "bang_chung": {"nhan_vien_khen": ["Dịch vụ tại đây rất ok", "nhân viên chuyên nghiệp"], "vi_tri_khen": ["vị trí đắc địa, đối diện bãi biển Mỹ Khê tuyệt đẹp"], "an_uong_khen": ["Bữa sáng đa dạng và ngon miệng"], "tien_nghi_khen": ["Hồ bơi ở tầng 28 nhìn ra biển, có quanh cảnh đẹp"]}}
+{"id": "train_0083", "bang_chung": {"vi_tri_khen": ["vị trí rất đắt địa, gần mall, gần biển đi 2-3p là tới"]}}
+{"id": "train_0095", "bang_chung": {"vi_tri_khen": ["các nhà hàng nhật nằm gần kề", "Vị trí ngay trung tâm quân 1 tp HCM", "đi làm việc tham quan và mua sắm rất tiện"], "tien_nghi_khen": ["Phòng tập thể dục với dụng cụ thiết bị hiện tai", "hồ bơi và phòng xông hơi tuyệt vời"]}}
+{"id": "train_0097", "bang_chung": {"nhan_vien_khen": ["nhân viên nơi đây rất niềm nở và nhiệt tình"], "phong_khen": ["phòng rộng rãi"], "tien_nghi_khen": ["không gian toàn cây xanh", "có phòng xông hơi"]}}
+{"id": "train_0107", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình vui vẻ"], "sach_se_khen": ["Sạch sẽ"], "phong_che": ["Nội thất hơi xuống cấp"]}}
+{"id": "train_0120", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện", "Nhân viên lể tân thận thiện", "quản lý chuyển nghiệp"], "phong_khen": ["phòng rộng"]}}
+{"id": "train_0147", "bang_chung": {"nhan_vien_khen": ["phục vụ tận tình"], "sach_se_khen": ["sạch sẽ"], "phong_khen": ["phòng tiện nghi", "đẹp"]}}
+{"id": "train_0151", "bang_chung": {"phong_khen": ["Phòng rộng rãi có ban công thoáng mát"], "phong_che": ["Sẽ tốt hơn nêu TV có kết nối internet"]}}
+{"id": "train_0162", "bang_chung": {"phong_che": ["Giường hơi khó ngủ"]}}
+{"id": "train_0184", "bang_chung": {"phong_che": ["Diện tích phòng", "còn khá hẹp nên chưa đạt chuẩn"]}}
+{"id": "train_0192", "bang_chung": {"vi_tri_che": ["Hẻm vô nhà nghỉ vô cùng kinh khủng, dơ và phức tạp", "taxi chạy lòng vòng hơn 1 tiếng mới tìm ra chỗ nghỉ"]}}
+{"id": "train_0230", "bang_chung": {"nhan_vien_che": ["nhân viên không thân thiện và không hỗ trợ"], "sach_se_che": ["Phòng không được sạch sẽ"], "vi_tri_che": ["không dễ dàng đi bộ đến các khu mua sắm"], "phong_che": ["Nước nóng không hoạt động tốt", "kích cỡ phòng nhỏ"], "gia_tri_che": ["Không đáng tiên"], "tien_nghi_che": ["Các tiện nghi cũng không đáp ứng được nhu cầu của tôi", "-Fi yếu"]}}
+{"id": "train_0250", "bang_chung": {"nhan_vien_khen": ["nhân viên vui vẻ, nhiệt tình"], "vi_tri_khen": ["bải biển đẹp"], "phong_khen": ["phòng tốt"], "tien_nghi_khen": ["Resort đẹp"]}}
+{"id": "train_0264", "bang_chung": {"gia_tri_che": ["Bữa sáng hơi đăt"], "an_uong_che": ["Thức ăn không ngon", "không hợp khẩu vị"]}}
+{"id": "train_0280", "bang_chung": {"phong_khen": ["Nội thất mới"], "phong_che": ["hơi mùi thuốc tẩy javen nên hơi ngạt thở"]}}
+{"id": "train_0282", "bang_chung": {"nhan_vien_khen": ["lịch sự thân thiện"], "sach_se_khen": ["Khách sạn sạch đẹp", "Khách sạn sạch sẽ"], "tien_nghi_khen": ["tiện nghi đầy đủ"]}}
+{"id": "train_0290", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "sach_se_khen": ["Sạch sẽ"], "vi_tri_khen": ["thuận tiện các điểm du lịch"], "an_uong_khen": ["ăn sáng ok"]}}
+{"id": "train_0297", "bang_chung": {"nhan_vien_khen": ["sự nhiệt tình thân thiện của nhân viên", "nhân viên tại tiền sảnh rất rất nhiệt tình và thân thiện niềm nở"], "sach_se_che": ["phòng hơi có mùi", "nước trong hồ khá bẩn"], "an_uong_khen": ["ăn sáng đa dạng món nóng thay đổi theo ngày"], "tien_nghi_che": ["hồ bơi trên cao chưa được chỉn chu", "gạch bị bung lên"]}}
+{"id": "train_0304", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "sach_se_khen": ["Phòng ốc sạch sẽ"], "vi_tri_che": ["đường vào không rộng lắm", "ven đường khá nhiều cây cỏ dại mọc um tùm"], "phong_khen": ["Không gian yên tĩnh", "Phòng ốc sạch sẽ"], "an_uong_khen": ["đồ ăn sáng ít mà cũng vừa miệng"], "an_uong_che": ["đồ ăn sáng ít"], "tien_nghi_khen": ["wifi ổn"], "tien_nghi_che": ["không có chỗ đỗ ô tô"]}}
+{"id": "train_0317", "bang_chung": {"sach_se_khen": ["Phòng sạch sẽ"], "phong_khen": ["view biển rất đẹp"], "an_uong_khen": ["Đồ ăn sáng đa dạng món ăn, ngon, sạch"], "tien_nghi_che": ["bể bơi ko sử dụng vào mùa lạnh được nên hơi tiếc"]}}
+{"id": "train_0327", "bang_chung": {"nhan_vien_khen": ["cô chủ nhà tốt bụng"], "vi_tri_khen": ["không cách xa biển"], "phong_che": ["Phòng rất mùi gỗ", "nước chảy bé", "điều hòa quá lâu làm mát"]}}
+{"id": "train_0329", "bang_chung": {"nhan_vien_khen": ["anh chị chủ nhà cực thân thiện"], "sach_se_khen": ["phòng ốc sạch sẽ"], "vi_tri_khen": ["gần bãi biển"]}}
+{"id": "train_0337", "bang_chung": {"nhan_vien_khen": ["nhân viên rất hiếu khách và thân thiện"]}}
+{"id": "train_0350", "bang_chung": {"sach_se_khen": ["rất sạch", "ga gối sạch sẽ"], "phong_khen": ["phòng ở sạch đẹp rộng rãi", "bố trí rất hợp lý với ga gối sạch sẽ và êm"], "an_uong_khen": ["Ăn sáng ngon"], "tien_nghi_khen": ["Không gian đẹp", "nhiều cây xanh"]}}
+{"id": "train_0408", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện, nhiệt tình"], "sach_se_khen": ["Chỗ nghỉ sạch sẽ", "Phòng sạch sẽ"], "phong_khen": ["View hoàng hôn trực diện rất đẹp", "rộng rãi thoải mái"], "tien_nghi_khen": ["an toàn, riêng tư và tiện lợi"]}}
+{"id": "train_0421", "bang_chung": {"an_uong_khen": ["Bữa sáng ngon tuyệt"]}}
+{"id": "train_0430", "bang_chung": {"nhan_vien_che": ["không tìm hiểu nguyên nhân do đâu mà cứ đùn đẩy cho bên khác", "chưa nhận được chỉ đạo cấp trên", "không nhận trách nhiệm giải quyết cho khách hàng thoả đáng"], "phong_che": ["không có ban công.sàn xi măng", "KS đăng tải không đúng mô tả phòng"]}}
+{"id": "train_0439", "bang_chung": {"sach_se_khen": ["Khách sạn sạch thoáng"], "vi_tri_khen": ["không quá xa biển mình thấy hợp lý"], "phong_khen": ["phòng có cửa sổ"]}}
+{"id": "train_0444", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình nhanh nhẹn"], "vi_tri_khen": ["Vị trí rất đẹp, đối diện Sunworld"], "phong_khen": ["Phòng rộng rãi, rất thoải mái"], "an_uong_khen": ["Phần ăn trưa tự order ok"], "an_uong_che": ["đồ ăn sáng hơi ít, ko đa dạng", "không còn lựa chọn, lưa thưa kể cả tráng miệng"], "tien_nghi_khen": ["khách sạn rộng"]}}
+{"id": "train_0446", "bang_chung": {"nhan_vien_khen": ["cung cách phục vụ rất ư là tốt"], "vi_tri_khen": ["rất ư là thoáng đãng, êm ả", "cảnh vật ở Resort Thành Đạt rất thơ mộng"], "tien_nghi_khen": ["rất tiện nghi", "đầy đủ không gian cho một kì nghỉ ngơi"]}}
+{"id": "train_0448", "bang_chung": {"phong_khen": ["Giường thoải mái"], "phong_che": ["Ổ điện không cắm được sạc chân dẹt"], "an_uong_che": ["Không phục vụ bữa sáng"], "tien_nghi_khen": ["đầy đủ tiện nghi"]}}
+{"id": "train_0450", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện dễ mến"], "an_uong_khen": ["bữa sáng ngon"]}}
+{"id": "train_0454", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện"], "sach_se_khen": ["khách sạn sạch sẽ"], "tien_nghi_khen": ["Xe khách sạn bảo dưỡng thường xuyên khách đi an toàn"]}}
+{"id": "train_0458", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình thân thiện"], "sach_se_che": ["dọn chưa sạch", "tolet hơi nghe mùi ẩm mốc"], "vi_tri_khen": ["Không gian xung quanh xanh đẹp"], "phong_che": ["phòng bị cũ"]}}
+{"id": "train_0470", "bang_chung": {"phong_khen": ["ngủ ngon tuyệt"], "an_uong_khen": ["bư˜a sa´ng"]}}
+{"id": "train_0497", "bang_chung": {"phong_khen": ["Tivi đủ các kênh", "giường khá thoải mái"], "phong_che": ["Cửa sổ bé"]}}
+{"id": "train_0504", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, chuyên nghiệp"], "vi_tri_khen": ["Tiện di chuyển"], "an_uong_khen": ["Ăn uống"]}}
+{"id": "train_0508", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện"], "sach_se_khen": ["phòng rộng và sạch"], "vi_tri_khen": ["Gần khu ăn uống"], "phong_khen": ["phòng rộng và sạch"]}}
+{"id": "train_0517", "bang_chung": {"nhan_vien_khen": ["nhân viên ở đây. Họ nhiệt tình, tinh tế và dễ thương vô cùng"]}}
+{"id": "train_0529", "bang_chung": {"vi_tri_khen": ["vị trí tốt"]}}
+{"id": "train_0542", "bang_chung": {"nhan_vien_khen": ["lễ tân và anh bảo vệ ai cũng dễ thương, vui vẻ và nhiệt tình"], "sach_se_khen": ["Phòng sạch"], "gia_tri_khen": ["rẻ so với mức giá thị trường"]}}
+{"id": "train_0570", "bang_chung": {"sach_se_khen": ["Phòng, giường rộng sạch sẽ"], "phong_khen": ["phòng rộng", "giường rộng sạch sẽ tiện nghi và rất thoải mái"], "an_uong_khen": ["Đồ an thì OK"], "tien_nghi_khen": ["tiện nghi"]}}
+{"id": "train_0577", "bang_chung": {"nhan_vien_khen": ["Thân thiện, hoà nhã, vui vẻ, nhiệt tình"]}}
+{"id": "train_0658", "bang_chung": {"nhan_vien_che": ["khi nhận phòng thì xa thiệt xa"]}}
+{"id": "train_0683", "bang_chung": {"nhan_vien_khen": ["nhân viên vui vẻ, nhiệt tình"], "vi_tri_khen": ["vị trí khách sạn tốt thuận tiện"], "an_uong_khen": ["Bữa sáng khá ngon"]}}
+{"id": "train_0686", "bang_chung": {"sach_se_che": ["khâu vệ sinh không được làm tốt", "rất ngột ngạt mùi của bụi sơn hay bụi thạch cao"], "vi_tri_khen": ["Vị trí thuận tiện"], "phong_che": ["khi bật lên cũng thấy khó chịu", "Mình mất ngủ trắng đêm"]}}
+{"id": "train_0692", "bang_chung": {"nhan_vien_khen": ["nhân viên dọn phòng hằng ngày"], "sach_se_khen": ["khá sạch sẽ"], "vi_tri_khen": ["Vị trí tốt"], "phong_khen": ["Phòng mới"], "an_uong_khen": ["Ăn sáng ok"]}}
+{"id": "train_0709", "bang_chung": {"nhan_vien_che": ["nói chuyện cá nhân qua điện thoại khá lâu"], "sach_se_che": ["bị bẩn duvet", "Có côn trùng chết"], "phong_khen": ["Phòng rộng"]}}
+{"id": "train_0738", "bang_chung": {"nhan_vien_che": ["Nhân viên lười biếng"], "an_uong_che": ["Bữa ăn sáng khủng khiếp"]}}
+{"id": "train_0741", "bang_chung": {"nhan_vien_khen": ["nhân viên rất thân thiện và nhiệt tình", "check in nhanh chóng và hỗ trợ lên hạng phòng"], "an_uong_khen": ["Đồ ăn sáng và trà chiều rất ngon"], "tien_nghi_khen": ["đầy đủ tiện nghi"]}}
+{"id": "train_0752", "bang_chung": {"vi_tri_khen": ["cũng gần trung tâm"], "phong_che": ["trang thiết bị trong phòng nên được bảo dưỡng thêm"], "gia_tri_khen": ["Khách sạn giá rẻ", "với giá rẻ thì có lẽ thì cũng chấp nhận được"]}}
+{"id": "train_0770", "bang_chung": {"sach_se_che": ["k sạch lắm", "phòng có mùi hôi"], "phong_che": ["hơi cũ", "phòng có mùi hôi"]}}
+{"id": "train_0774", "bang_chung": {"sach_se_che": ["drap giường bị bụi cát"], "vi_tri_khen": ["Khách sạn cực gần biển Mỹ khê", "rất gần, có nhiều quán ăn ngon cạnh đó"], "phong_che": ["đồ nội thất cảm giác cũ"], "an_uong_che": ["đồ ăn sáng ít và k ngon"]}}
+{"id": "train_0782", "bang_chung": {"sach_se_khen": ["Khá sạch sẽ"], "vi_tri_khen": ["ngay trung tâm"], "phong_khen": ["Trang thiết bị mới, yên tĩnh"], "phong_che": ["phòng hơi nhỏ", "đèn hơi tối", "bàn trang điểm không có đèn"], "gia_tri_khen": ["Đáng tiền", "giá vừa tầm"]}}
+{"id": "train_0786", "bang_chung": {"nhan_vien_khen": ["phụ vụ rất tốt và chuyên nghiệp"]}}
+{"id": "train_0804", "bang_chung": {"nhan_vien_che": ["Lễ tân không chuyên nghiệp", "sử dụng 2 ngôn ngữ với khách"], "phong_khen": ["phòng đẹp"], "an_uong_khen": ["Bữa sáng ngon"]}}
+{"id": "train_0828", "bang_chung": {"vi_tri_khen": ["Vị trí đắc địa, dễ dàng di chuyển, đi dạo tại trung tâm"], "phong_khen": ["Phòng rộng rãi, thoải mái"], "phong_che": ["Nội thất cũ", "bồn tắm rất cũ"]}}
+{"id": "train_0832", "bang_chung": {"nhan_vien_che": ["cung cach phuc vu cua nhan vien chua tot"], "vi_tri_khen": ["vi tri thuan loi", "vi tri rat thuan loi cho mot ki nghi gia dinh"], "phong_che": ["phong chua duoc dep"], "gia_tri_che": ["phong chua duoc dep so voi gia phong"], "an_uong_khen": ["bua sang ngon"], "tien_nghi_khen": ["ho boi dep"]}}
+{"id": "train_0853", "bang_chung": {"nhan_vien_khen": ["Nhan vien vui ve nhiet tinh"], "sach_se_che": ["nuoc nong khong sach"]}}
+{"id": "train_0859", "bang_chung": {"sach_se_khen": ["sạch sẽ"], "vi_tri_khen": ["gần biển"], "phong_khen": ["sạch sẽ"], "phong_che": ["phòng ko mới"], "gia_tri_khen": ["ổn trong tầm giá", "giá ổn"], "an_uong_khen": ["ăn sáng ngon"]}}
+{"id": "train_0861", "bang_chung": {"nhan_vien_che": ["yêu cầu đặt cọc tiền hoặc để thẻ CCCD", "Không tôn trọng khách hàng"], "vi_tri_khen": ["Vị trí"]}}
+{"id": "train_0863", "bang_chung": {"nhan_vien_khen": ["Nhân viên cực kì thân thiện và nhiệt tình"], "phong_khen": ["Giường rất thoải mái"], "tien_nghi_khen": ["Khách sạn trang trí rất đẹp và sang trọng", "Không gian ấm cúng"]}}
+{"id": "train_0884", "bang_chung": {"nhan_vien_che": ["Phục vụ tại quầy ăn sáng không tốt, không vui vẻ trả lời câu hỏi của khách"], "an_uong_che": ["Buffet sáng nghèo nàn", "thực đơn không thay đổi"]}}
+{"id": "train_0890", "bang_chung": {"sach_se_khen": ["Khách sạn sạch sẽ"], "vi_tri_khen": ["đi lại thuận tiện"]}}
+{"id": "train_0911", "bang_chung": {"nhan_vien_khen": ["Nhân viên lể phép và thân thiện", "Phục vụ phòng nhanh chóng khi có yêu cầu"]}}
+{"id": "train_0978", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện"], "sach_se_khen": ["Phòng sạch sẽ"], "vi_tri_khen": ["gần biển, đi bộ chưa đến 5' là tới"], "tien_nghi_khen": ["có hầm để xe máy"]}}
+{"id": "train_0992", "bang_chung": {"nhan_vien_khen": ["chất lượng dịch vụ tốt"], "sach_se_khen": ["Sạch sẽ"], "gia_tri_khen": ["Đáng tiền"]}}
+{"id": "train_0996", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện vui vẻ"], "phong_che": ["Phòng khá ồn, cách âm không tốt lắm"]}}
+{"id": "train_1008", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện"], "sach_se_khen": ["Phòng ở sạch sẽ"], "vi_tri_khen": ["khá gần với các điểm du lịch"], "phong_khen": ["Phòng ở sạch sẽ, thoải mái", "Phòng ở khá tiện nghi và thoải mái"], "gia_tri_khen": ["Giá cả hợp lý"], "an_uong_khen": ["khá ngon miệng", "thưởng thức bữa sáng trong vườn"], "an_uong_che": ["Bữa sáng không có nhiều lựa chọn"], "tien_nghi_khen": ["được thiết kế hợp lý tạo không gian thanh bình và lãng mạn"], "tien_nghi_che": ["Khuôn viên không rộng"]}}
+{"id": "train_1017", "bang_chung": {"vi_tri_che": ["vị trí ks khó tìm"], "phong_che": ["Phòng hơi nhỏ"], "an_uong_khen": ["Bữa sáng ngon"]}}
+{"id": "train_1028", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "phong_khen": ["Yên bình, riêng tư"], "phong_che": ["phòng ốc hơi cũ"], "an_uong_che": ["bufet tối không đa dạng và tươi ngon"]}}
+{"id": "train_1037", "bang_chung": {"nhan_vien_khen": ["sự thân thiện của nhân viên khu vực sảnh"], "tien_nghi_khen": ["hồ bơi tuyệt vời"]}}
+{"id": "train_1053", "bang_chung": {"sach_se_che": ["Vệ sinh kém", "nhà vệ sinh rất hôi", "Lau dọn không sạch", "ko sạch"], "vi_tri_khen": ["Thuận tiện ăn uống đi lại"], "phong_che": ["ko cách âm", "hành lang tối tăm, ko thoát khí"], "tien_nghi_che": ["Bể bơi nhỏ"]}}
+{"id": "train_1058", "bang_chung": {"nhan_vien_khen": ["Nhân viên và quản lý ks rất vui vẻ niềm nở, quan tâm chu đáo với khách nghỉ"], "phong_che": ["điều hòa phòng mình ở bị hỏng", "ko mát, lúc thì lại lạnh quá"], "an_uong_khen": ["Bữa sáng khá ngon"]}}
+{"id": "train_1069", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, nhiệt tình"], "nhan_vien_che": ["cầm thẻ vứt lộp bộp xuống bàn, còn ko thèm nhìn 1 cái"], "phong_che": ["Phòng thì nóng, điều hòa 16 độ vẫn hầm"], "an_uong_che": ["Ăn sáng thịt gà hôi như thịt cũ"]}}
+{"id": "train_1071", "bang_chung": {"phong_khen": ["Giường rộng và thoải mái"], "phong_che": ["Phòng hơi nhỏ"]}}
+{"id": "train_1072", "bang_chung": {"nhan_vien_che": ["Mong chỉnh đốn lại nhân viên dọn phòng"], "sach_se_che": ["Phòng dọn không sạch", "ga giường hôi mùi nước tiểu"]}}
+{"id": "train_1076", "bang_chung": {"nhan_vien_khen": ["Phục vụ ăn sáng tốt"], "an_uong_khen": ["Phục vụ ăn sáng tốt", "salad ngon"]}}
+{"id": "train_1086", "bang_chung": {"nhan_vien_che": ["Nhân viên không nhiệt tình lắm"]}}
+{"id": "train_1088", "bang_chung": {"nhan_vien_che": ["Tự ý huỷ phòng khách", "họ báo k trả lời nên huỷ phòng"]}}
+{"id": "train_1111", "bang_chung": {"vi_tri_khen": ["Gần biển gần khu trung tâm mua sắm và gần các quán Bar"]}}
+{"id": "train_1145", "bang_chung": {"nhan_vien_khen": ["Phong cách phục vụ chuyên nghiệp, chu đáo, tận tình"], "phong_khen": ["Nội thật rất đẹp"]}}
+{"id": "train_1148", "bang_chung": {"nhan_vien_khen": ["nhân viên phục vụ rất xinh và tốt bụng"], "an_uong_khen": ["Bữa sáng ngon, đầy đủ"]}}
+{"id": "train_1169", "bang_chung": {"nhan_vien_khen": ["nhân viên hỗ trợ đặt phòng đều nhiệt tình đáp ứng"], "phong_khen": ["Phòng khách sạn cũng rất đẹp và đủ tiện nghi"], "gia_tri_khen": ["Giá phòng cũng rất bình dân"]}}
+{"id": "train_1178", "bang_chung": {"nhan_vien_khen": ["nhân viên phục vụ nhiệt tình, chu đáo"], "phong_khen": ["Phòng đẹp"], "an_uong_khen": ["Đồ ăn sáng ngon"], "tien_nghi_che": ["chỉ có 1 thang máy", "Mỗi lần đi phải đợi thang máy hơi lâu"]}}
+{"id": "train_1205", "bang_chung": {"nhan_vien_khen": ["thái độ phục vụ của nhân viên rất tốt"], "tien_nghi_che": ["phòng tập thể dục còn ít dụng cụ"]}}
+{"id": "train_1213", "bang_chung": {"nhan_vien_khen": ["ks chu đáo"], "gia_tri_khen": ["Giá cả tốt"]}}
+{"id": "train_1214", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình có hỗ trợ nhận phòng sớm"], "vi_tri_khen": ["Khách sạn gần Chợ đêm Sơn Trà và Cầu Rồng"]}}
+{"id": "train_1226", "bang_chung": {"sach_se_khen": ["Phòng sạch sẽ"], "vi_tri_khen": ["gần biển"], "phong_khen": ["Phòng sạch sẽ, gần biển, đẹp"]}}
+{"id": "train_1246", "bang_chung": {"nhan_vien_khen": ["nv thân thiện"], "vi_tri_khen": ["Vị trí thuận tiện"], "phong_che": ["phòng nội thất cũ"]}}
+{"id": "train_1251", "bang_chung": {"vi_tri_khen": ["Gần biển"], "phong_khen": ["book phòng view cả mặt nên ok"], "gia_tri_khen": ["giá rẻ"], "tien_nghi_che": ["ks hơi cũ"]}}
+{"id": "train_1272", "bang_chung": {"sach_se_khen": ["Phòng rộng rãi, sạch"], "vi_tri_khen": ["địa điểm trung tâm"], "phong_khen": ["Phòng rộng rãi"]}}
+{"id": "train_1285", "bang_chung": {"phong_khen": ["Mọi người trong phòng đều cố gắng giữ yên lặng nhất có thể"], "gia_tri_khen": ["trên cả mong đợi của mình với mức giá hostel như vậy"], "an_uong_khen": ["Bữa sáng tuyệt vời"]}}
+{"id": "train_1286", "bang_chung": {"nhan_vien_che": ["nhân viên thì hơi ko quan tâm tới khách hàng lắm", "trả lời mà ko thấy vui vẻ gì"], "sach_se_che": ["bị mốc nhìn rất gớm", "phòng không có mùi clean, mùi cứ kiểu hơi người"]}}
+{"id": "train_1292", "bang_chung": {"nhan_vien_khen": ["Cảm ơn các anh chị nhân viên", "đã hỗ trợ những yêu cầu"]}}
+{"id": "train_1311", "bang_chung": {"nhan_vien_khen": ["Thái độ nhân viên rất tốt và nhã nhặn"], "sach_se_khen": ["đồ dùng mới và sạch sẽ"], "phong_khen": ["đồ dùng mới và sạch sẽ"], "an_uong_khen": ["Bữa sáng phong phú"], "an_uong_che": ["ăn miếng dưa hấu, nên hai mẹ con bị miệng nôn chôn tháo cả ngày"]}}
+{"id": "train_1318", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện"], "vi_tri_khen": ["vị trí khá tốt"], "phong_che": ["gối ngủ quá cao"], "an_uong_che": ["Bữa ăn kém phong phú"]}}
+{"id": "train_1324", "bang_chung": {"nhan_vien_khen": ["nhân viên cũng oke"], "nhan_vien_che": ["không nhiệt tình lắm"], "sach_se_che": ["không được sạch lắm"], "vi_tri_khen": ["Vị trí ok, khá gần trung tâm"], "tien_nghi_che": ["resort khác cũ"]}}
+{"id": "train_1331", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình , vui vẻ , thân thiện và phục vụ chu đáo"], "vi_tri_khen": ["gần trung tâm", "rất thuận lợi trong việc tham quan, ăn uống và mua sắm"], "phong_che": ["Máy lạnh ở phòng family quá cũ kỹ không đủ lạnh"], "an_uong_che": ["không còn được cho mỗi khách 1 chai nước"]}}
+{"id": "train_1333", "bang_chung": {"nhan_vien_che": ["bị đổi sang khách sạn Trường Sơn"]}}
+{"id": "train_1391", "bang_chung": {"nhan_vien_khen": ["chủ lẫn nhân viên đều nhiệt tình dễ thương"], "sach_se_khen": ["sạch sẽ"], "vi_tri_khen": ["gần biển"], "phong_khen": ["Ks mới rất đẹp", "máy lạnh căng đét"], "gia_tri_khen": ["quá ổn trong tầm giá"], "tien_nghi_khen": ["wifi"]}}
+{"id": "train_1393", "bang_chung": {"nhan_vien_che": ["sếp cho phòng cạnh bể bơi"], "sach_se_che": ["Phòng rất bẩn", "chăn gối cũ bẩn", "nhiều mùi hoá chất tẩy rửa bể bơi"], "phong_che": ["bồn cầu bị tắc", "rất ồn ào, ướt át"]}}
+{"id": "train_1413", "bang_chung": {"nhan_vien_khen": ["nvien phục vụ"], "an_uong_khen": ["bữa sáng"], "tien_nghi_khen": ["tiện nghi"], "tien_nghi_che": ["hồ bơi hơi nhỏ"]}}
+{"id": "train_1419", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình chu đáo và support checkin sớm check out muộn"]}}
+{"id": "train_1423", "bang_chung": {"sach_se_che": ["Đồ dùng trong phòng cảm giác ko được sạch sẽ lắm"], "vi_tri_khen": ["Vị trí tốt"], "phong_khen": ["view đẹp"], "an_uong_che": ["Buffet sáng hơi ít món"]}}
+{"id": "train_1426", "bang_chung": {"nhan_vien_khen": ["Phục vụ tốt"], "gia_tri_khen": ["giá cả hợp lý"], "an_uong_khen": ["Thức ăn ngon"], "tien_nghi_khen": ["Bãi biển đẹp"]}}
+{"id": "train_1436", "bang_chung": {"nhan_vien_khen": ["Thái độ phục vụ của nhân viên cực tốt"], "an_uong_khen": ["Đồ ăn sáng ngon"], "an_uong_che": ["cần cải thiện về số lượng món ăn"]}}
+{"id": "train_1437", "bang_chung": {"nhan_vien_khen": ["Lễ tân dễ thương"], "nhan_vien_che": ["thời gian dọn phòng chưa phù hợp"], "vi_tri_khen": ["vị trí tốt"], "phong_khen": ["Phòng view đẹp"], "an_uong_che": ["Ăn sáng hơi ít món"]}}
+{"id": "train_1452", "bang_chung": {"nhan_vien_khen": ["thân thiện và hoà đồng"], "sach_se_khen": ["phòng rất sạch sẽ"]}}
+{"id": "train_1465", "bang_chung": {"sach_se_khen": ["phòng quá đẹp và sạch", "Rẻ-Sạch-Gần Biển"], "vi_tri_khen": ["ks cũng gần biển đi bộ mấy phút là tới"], "phong_khen": ["Phòng đẹp mà rộng"], "phong_che": ["k phải view biển thôi"], "gia_tri_khen": ["với giá tiền siêu rẻ này"]}}
+{"id": "train_1544", "bang_chung": {"vi_tri_khen": ["rat thich dia diem ks", "di bo doc duong bien rat mat va co nhieu hang quan vui nhon"], "phong_che": ["khan lau khong bi rach , cu", "khan cua ks 3 sao that dang tiec"], "gia_tri_khen": ["gia ca chap nhan dc"]}}
+{"id": "train_1554", "bang_chung": {"nhan_vien_khen": ["Nhân viên siêu nhiệt tình"], "vi_tri_khen": ["gần cầu Trường Tiền, có thể đi bộ ra", "Gần khách sạn có “phố đêm”"], "an_uong_khen": ["có bánh ngọt ngon"], "an_uong_che": ["đồ ăn sáng không hợp khẩu vị mình lắm"]}}
+{"id": "train_1560", "bang_chung": {"sach_se_khen": ["Phòng sạch sẽ"], "phong_khen": ["Phòng sạch sẽ, tiện nghi"]}}
+{"id": "train_1571", "bang_chung": {"phong_khen": ["Phòng phù hợp để ở", "có bồn tắm cho trẻ em chơi"], "phong_che": ["Phòng ở bình thường"]}}
+{"id": "train_1573", "bang_chung": {"sach_se_khen": ["Tất cả mọi thứ đều sạch sẽ"], "phong_khen": ["giường ngủ rất thoải mái"], "phong_che": ["Không có quạt điện mà chỉ có điều hòa nên có chút bất tiện"]}}
+{"id": "train_1579", "bang_chung": {"nhan_vien_khen": ["Nhân viên chu đáo"], "sach_se_che": ["phòng dơ", "có kha khá vết bẩn", "không được dọn dẹp, có rác, có côn trùng trong hồ bơi"], "vi_tri_khen": ["Địa điểm đẹp"], "phong_che": ["cửa toilet lại không để khép kín", "cũ kĩ, tường có chỗ bong, sơn tường trầy"], "an_uong_khen": ["Buffet 7/10"], "tien_nghi_che": ["Hồ bơi cũ kĩ", "gym cũng tương tự"]}}
+{"id": "train_1587", "bang_chung": {"nhan_vien_khen": ["nv ok"], "sach_se_che": ["phòng ám mùi hôi kiểu lâu ngày ko dùng"], "vi_tri_khen": ["Vị trí đẹp, tiện"]}}
+{"id": "train_1592", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình chu đáo"], "vi_tri_khen": ["gần khu phố cổ nên thuận lợi cho khách du lịch đi tham quan"], "phong_che": ["Tiện nghi phòng ốc xuống cấp", "toilet hơi cũ cần được nâng cấp"], "gia_tri_che": ["Giá cả so với chất lượng dịch vụ mà tôi nhận được thì hơi cao"]}}
+{"id": "train_1611", "bang_chung": {"nhan_vien_khen": ["hỗ trợ nhiệt tình, thân thiện", "Dịch vụ tốt"], "sach_se_khen": ["phòng sạch sẽ"], "vi_tri_khen": ["vị trí đẹp, gần biển"], "phong_khen": ["phòng sạch sẽ và tiện nghi"], "gia_tri_khen": ["giá hợp lý"]}}
+{"id": "train_1620", "bang_chung": {"nhan_vien_khen": ["Nhân viên hết sức thân thiện và vui vẻ"], "sach_se_che": ["Khu kid club có mùi từ nhà vệ sinh rất khó chịu", "sàn của phòng cũng không được vệ sinh thường xuyên"], "vi_tri_che": ["tiếng ồn vào ngày và đêm do khu dân cư gần đó có sự kiện hoặc hát karaoke"], "phong_khen": ["Khoảng cách giữa các bungalow đủ để mỗi căn có sự riêng tư"], "an_uong_khen": ["Bữa sáng ngon và nhiều lựa chọn"], "tien_nghi_khen": ["Suối nước nóng tuyệt vời", "Có nhiều không gian để khám phá"]}}
+{"id": "train_1642", "bang_chung": {"nhan_vien_khen": ["Nhân viên lịch sự và niềm nở"], "sach_se_khen": ["Khách sạn sạch sẽ"], "vi_tri_khen": ["Bãi biển an ninh và sạch sẽ"], "vi_tri_che": ["vẫn bị ảnh hưởng bởi tiếng ồn bên ngoài"], "phong_che": ["phòng ngủ tại khách sạn hơi nhỏ", "sự ngăn cách tiếng ồn trong phòng chưa tốt lắm"], "tien_nghi_khen": ["sãnh chờ và nhà háng thoáng đãng"]}}
+{"id": "train_1650", "bang_chung": {"nhan_vien_khen": ["Các nhân viên rất thân thiện và hữu ích", "dịch vụ tốt", "Anh ấy rất thân thiện và chu đáo"], "sach_se_khen": ["Rất sạch sẽ"], "phong_khen": ["Các phòng được trang bị đầy đủ", "Đồ nội thất đẹp"], "gia_tri_khen": ["giá thấp hơn so với trước đây"], "an_uong_khen": ["Bữa ăn sáng ngon, phù hợp với khẩu vị của tôi"]}}
+{"id": "train_1665", "bang_chung": {"vi_tri_khen": ["vua an duong vua mua sam that tuyet voi", "mua sam voi hang hoa phong phu va gia ca phai chang"]}}
+{"id": "train_1671", "bang_chung": {"sach_se_khen": ["phòng sạch đẹp"], "phong_khen": ["Giường to rộng, view biển", "phòng sạch đẹp"], "gia_tri_khen": ["Ngon bổ rẻ"]}}
+{"id": "train_1673", "bang_chung": {"nhan_vien_khen": ["dịch vụ tốt"], "sach_se_khen": ["Khách sạn cổ nhưng sạch sẽ"], "vi_tri_khen": ["Vị trí rất thuận tiện, ngay cạnh sông"]}}
+{"id": "train_1676", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "phong_khen": ["Phòng rất tuyệt vời"]}}
+{"id": "train_1680", "bang_chung": {"nhan_vien_khen": ["nv nhiệt tình thân thiện"], "sach_se_khen": ["phòng sạch sẽ"], "sach_se_che": ["chăn hơi ố, trông có vẻ chưa được sạch"], "phong_khen": ["tiện nghi đầy đủ"], "gia_tri_khen": ["giá cả vừa phải"]}}
+{"id": "train_1700", "bang_chung": {"nhan_vien_khen": ["nhân viên rất nhiệt tình", "Nhân viên lễ tân rất chu đáo", "cskh rất tốt", "nhân viên nhà hàng cũng rất quan tâm đến khách"]}}
+{"id": "train_1710", "bang_chung": {"sach_se_khen": ["sạch sẽ"], "phong_khen": ["Phòng rộng rãi,sạch sẽ, thoải mái"], "an_uong_che": ["buffet sáng tạm ổn,hơi ít món", "nên bổ sung nhiều món hơn"]}}
+{"id": "train_1713", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, nhiệt tình"], "sach_se_khen": ["Phòng sạch"], "vi_tri_khen": ["Vị trí thuận tiện"], "phong_che": ["cửa phòng không thể khóa trái khi khách ở trong phòng"], "tien_nghi_che": ["Wifi ở phòng hầu như không thể vào được"]}}
+{"id": "train_1721", "bang_chung": {"nhan_vien_khen": ["sự phục vụ tận tình", "luôn nở nụ cười thân thiện và sẵn sàng giúp đỡ với mọi yêu cầu", "rất chuyên nghiệp", "rất nhiệt tình, luôn sẵn sàng hỗ trợ"]}}
+{"id": "train_1724", "bang_chung": {"nhan_vien_khen": ["Su than Thien va chuyen [TEN] cua nhan Vien ks"]}}
+{"id": "train_1733", "bang_chung": {"phong_che": ["phòng hơi cũ", "trang thiết bị không được hiện đại so với tiêu chuẩn 4 sao"]}}
+{"id": "train_1786", "bang_chung": {"nhan_vien_khen": ["Nhân viên chu đáo thân thiện"]}}
+{"id": "train_1790", "bang_chung": {"phong_che": ["KS rất cũ", "Vòi hoa sen tụt dây, bồn tắm thì gỉ set"]}}
+{"id": "train_1792", "bang_chung": {"nhan_vien_che": [], "phong_khen": ["Nội thất phòng ấn tượng"], "an_uong_khen": ["Ăn sáng tốt"]}}
+{"id": "train_1797", "bang_chung": {"nhan_vien_khen": ["nhân viên cũng rất thân thiện và hỗ trợ tận tình"], "phong_khen": ["Phòng ốc siêu siêu đẹp với view biển"]}}
+{"id": "train_1801", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "vi_tri_khen": ["Địa điểm đẹp"], "gia_tri_khen": ["với giá tiền bỏ ra thì cũng không còn gì để chê"], "an_uong_khen": ["đồ ăn ở nhà hàng cùng tên ksan rất ngong", "đồ âu rất vừa miệng"], "tien_nghi_che": ["thang máy chậm"]}}
+{"id": "train_1831", "bang_chung": {"phong_khen": ["đầy đủ tiện nghi, thoáng mát, rộng rãi", "trang bị cả bếp và dụng cụ nấu ăn"]}}
+{"id": "train_1859", "bang_chung": {"gia_tri_khen": ["ngon và rẻ hơn ăn vỉa hè"], "an_uong_khen": ["nhà hàng ngon"]}}
+{"id": "train_1867", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình thân thiện"], "an_uong_khen": ["bữa sáng rất ngon và phong phú"], "tien_nghi_khen": ["bãi đỗ xe rộng", "khuôn viên khách sạn rất đẹp"]}}
+{"id": "train_1872", "bang_chung": {"phong_che": ["phòng rộng hơn"], "an_uong_khen": ["bữa sáng phong phú"]}}
+{"id": "train_1882", "bang_chung": {"nhan_vien_che": ["Thái độ của nhân viên lễ tân kém", "không thông báo phòng giường đôi đã hết"], "phong_che": ["Phòng deluxe diện tích rất nhỏ"], "tien_nghi_che": ["Thang máy cũ và chậm"]}}
+{"id": "train_1894", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình, thân thiện, chỉ đường rất tận tình"], "phong_khen": ["Chất lượng phòng tốt", "rất đầy đủ tiện nghi, ở rất thoải mái"], "phong_che": ["hơi bí", "phòng nhỏ"], "gia_tri_khen": ["Giá khá tốt"]}}
+{"id": "train_1920", "bang_chung": {"nhan_vien_khen": ["Nhân viên tận tình, niềm nở với khách hàng"], "vi_tri_khen": ["Vị trí thuận lợi cho việc di chuyển"], "tien_nghi_khen": ["Linh động trong các dịch vụ thêm như thuê xe máy, xe đưa rước sân bay"]}}
+{"id": "train_1945", "bang_chung": {"nhan_vien_khen": ["nhân viên rất thân thiện"], "phong_khen": ["Phòng rộng rãi, thoải mái, tiện nghi"]}}
+{"id": "train_1962", "bang_chung": {"vi_tri_khen": ["Bải biễn ok, gần trung tâm thị trấn"]}}
+{"id": "train_1963", "bang_chung": {"phong_che": ["Phòng nghỉ không như kỳ vọng"]}}
+{"id": "train_1973", "bang_chung": {"nhan_vien_che": ["Nhân viên lễ tân tiếp đón không hướng dẫn khách cụ thể về giờ giấc thời gian"], "sach_se_khen": ["Khuân viên khách sạn thơm sạch sẽ"], "vi_tri_khen": ["gần giáp biển"]}}
+{"id": "train_2004", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "sach_se_khen": ["Phòng rất sạch sẽ"], "vi_tri_khen": ["Khách sạn nằm ngay trung tâm"], "phong_khen": ["Phòng rất sạch sẽ, hiện đại"], "an_uong_khen": ["đồ ăn sáng ngon"]}}
+{"id": "train_2013", "bang_chung": {"nhan_vien_khen": ["nhân viên phục vụ bữa sáng dễ chịu, kiên nhẫn"]}}
+{"id": "train_2015", "bang_chung": {"phong_che": ["máy lạnh phòng tôi đặt hơi yếu", "phải rất lâu sau mới mát"]}}
+{"id": "train_2030", "bang_chung": {"phong_che": ["Phòng ko kín, nghe tiếng ngoài hành lang nhiều"]}}
+{"id": "train_2033", "bang_chung": {"nhan_vien_khen": ["Thái độ phục vụ tốt, dịch vụ tốt"], "phong_che": ["Giá như phòng rộng hơn"], "an_uong_khen": ["nhà hàng nấu ngon miệng"]}}
+{"id": "train_2101", "bang_chung": {"phong_che": ["Diện tích phòng hơi nhỏ"]}}
+{"id": "train_2152", "bang_chung": {"vi_tri_khen": ["vịt trí nằm gần quảng trường biển", "vi trí tuyệt vời"], "phong_che": ["Phòng ốc tạm ổn"], "an_uong_khen": ["ăn sáng hợp khẩu vị"]}}
+{"id": "train_2173", "bang_chung": {"nhan_vien_khen": ["nhân viên rất thân thiện nhiệt tình"], "sach_se_khen": ["Phòng ở rất sạch"], "vi_tri_khen": ["Vị trí khá thuận tiện, chỉ cách bãi tắm đúng một con đường"]}}
+{"id": "train_2188", "bang_chung": {"nhan_vien_che": ["nhân viên thì các bạn không thân thiện và chuyên nghiệp cho lắm"], "sach_se_khen": ["thoải mái sạch sẽ"], "vi_tri_che": ["vị trí khá xa biển đi bộ mãi mới tới"], "phong_khen": ["phòng khá mới"], "gia_tri_che": ["vẫn tính phụ thu"], "an_uong_che": ["ăn buffet tôi không hài lòng lắm"]}}
+{"id": "train_2200", "bang_chung": {"nhan_vien_che": ["Thủ tục lâu và thiếu chuyên nghiệp sai phòng", "cách giải quyết thì đùn đẩy trách nhiệm"], "phong_che": ["view thì không bao giờ được như trong hình", "toàn là view xấu"], "gia_tri_che": ["mặc dù số tiền đóng nhiều hơn"]}}
+{"id": "train_2223", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện"], "sach_se_khen": ["Phòng rộng rãi sạch sẽ"], "vi_tri_che": ["Vị trí không gần trung tâm lắm", "ko nhìn đc ra biển"], "phong_khen": ["Phòng rộng, sạch sẽ", "Phòng rộng rãi sạch sẽ"], "gia_tri_khen": ["giá phòng khá mềm"]}}
+{"id": "train_2226", "bang_chung": {"sach_se_khen": ["phòng nghỉ còn rất mới sạch sẽ"], "vi_tri_khen": ["Xung quanh nhà hàng dịch vụ, trung tâm thương mại lottter ăn uống mua sắm thoải mái"], "phong_khen": ["phòng nghỉ còn rất mới sạch sẽ"], "gia_tri_khen": ["Giá cả hợp lý hơn so với các khách sạn gần biển"]}}
+{"id": "train_2227", "bang_chung": {"nhan_vien_khen": ["thân thiện nhiệt tình"]}}
+{"id": "train_2235", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, cởi mở, có thái độ tốt với khách nghỉ"], "phong_che": ["Nên thống nhất nhiệt độ điều hòa ở tất cả các phòng", "Công tắc đèn nên để ở vị trí cạnh giường nằm"], "tien_nghi_che": ["Nên cung cấp và quảng cáo các tua du lịch khác cho chuyến đi của khách phong phú hơn"]}}
+{"id": "train_2240", "bang_chung": {"phong_khen": ["giương ngủ tốt"], "phong_che": ["phòng vệ sinh chật hẹp"], "an_uong_khen": ["Bữa sáng ngon"]}}
+{"id": "train_2259", "bang_chung": {"nhan_vien_khen": ["Cô chủ dễ thương"], "sach_se_khen": ["Giường rất sạch sẽ"], "vi_tri_khen": ["vị trí tiện lợi"], "phong_khen": ["Giường rất sạch sẽ và thoải mái", "giường rộng ngủ đến 2 ng còn được"], "phong_che": ["Nếu có xà bông, dầu gội và kem đánh răng trong phòng nữa thì tuyệt hơn"], "an_uong_khen": ["bữa sáng ngon"]}}
+{"id": "train_2283", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện"], "vi_tri_khen": ["Khách sạn đối diện biển ra vài bước là tắm được"]}}
+{"id": "train_2285", "bang_chung": {"sach_se_khen": ["sạch sẽ, hồ bơi sạch"], "phong_khen": ["Phòng mới"], "phong_che": ["phòng [TEN] thì rất nhỏ", "Thiếu những tiện nghi tối thiểu như điện thoại, nước uống, bình trà hay nước sôi"], "gia_tri_che": ["Không xứng với số tiền đã trả"]}}
+{"id": "train_2288", "bang_chung": {"nhan_vien_khen": ["Dịch vụ tốt, thái độ phục vụ tốt"]}}
+{"id": "train_2295", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện hoà đồng"], "vi_tri_khen": ["khách sạn gần biển"]}}
+{"id": "train_2297", "bang_chung": {"sach_se_khen": ["phòng ốc sạch sẽ"], "vi_tri_khen": ["Chỗ ở thuận tiện"]}}
+{"id": "train_2300", "bang_chung": {"nhan_vien_khen": ["đội ngũ nhân viên tuyệt vời"], "an_uong_khen": ["bữa ăn sáng"]}}
+{"id": "train_2308", "bang_chung": {"nhan_vien_khen": ["Nhân viên khách sạn rất nhiệt tình và thân thiện"], "sach_se_khen": ["Phòng sạch sẽ"], "vi_tri_khen": ["khách sạn rất gần bãi biển"]}}
+{"id": "train_2310", "bang_chung": {"nhan_vien_khen": ["Chị chủ, nhân viên thân thiện, chỉ dẫn nhiệt tình"], "vi_tri_khen": ["Địa điểm khách sạn rất tuyệt, gần tất cả khu vui chơi, giải trí"]}}
+{"id": "train_2320", "bang_chung": {"an_uong_khen": ["mon an", "Thuc an da dang"], "tien_nghi_khen": ["Khu vui choi gianh cho thieu nhi dep va an toan", "Ho boi rong va dep"]}}
+{"id": "train_2327", "bang_chung": {"phong_che": ["Phòng hơi nhỏ"], "tien_nghi_khen": ["Đầy đủ tiện ích"]}}
+{"id": "train_2332", "bang_chung": {"nhan_vien_khen": ["nhân viên [TEN] nhiệt tình"]}}
+{"id": "train_2335", "bang_chung": {"nhan_vien_khen": ["Các nhân viên rất thân thiện và dịch vụ phòng tuyệt vời", "ngay lập tức họ đã sửa chữa cùng lời xin lỗi"], "sach_se_khen": ["rất sạch sẽ"], "phong_khen": ["đủ cho 2 người", "đầy đủ vật dụng"], "an_uong_khen": ["Nhà hàng cũng rất tuyệt vời , có buffet mỗi buổi sáng"], "tien_nghi_khen": ["Internet là miễn phí và hoạt động tốt"]}}
+{"id": "train_2347", "bang_chung": {"sach_se_khen": ["Phòng sạch sẽ"], "tien_nghi_khen": ["Internet tốt"]}}
+{"id": "train_2362", "bang_chung": {"nhan_vien_che": ["Lên chỉ kịp kéo vali xuống, và trả thêm tiền phụ thu"], "phong_che": ["chỉ thấy biển 1 phần", "tivi phải nhờ kỹ thuật điều chỉnh mấy lần"], "gia_tri_che": ["không đáng giá với số tiền mình bỏ ra", "trả thêm tiền phụ thu"], "tien_nghi_che": ["Wifi chập chờn", "wifi ngủm Luôn"]}}
+{"id": "train_2366", "bang_chung": {"sach_se_khen": ["Phòng sạch sẽ"], "phong_che": ["gối nằm cao"], "an_uong_khen": ["món ăn cơm cá Hồi chế biến ngon"], "tien_nghi_khen": ["hồ bơi thoả mái"]}}
+{"id": "train_2369", "bang_chung": {"sach_se_khen": ["phong sach se"], "phong_khen": ["tien nghi"], "an_uong_khen": ["Bua sang an tuong"]}}
+{"id": "train_2371", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, nhiệt tình, chu đáo, dọn dẹp phòng hàng ngày"], "sach_se_khen": ["Phòng đẹp, rộng, sạch sẽ", "dọn dẹp phòng hàng ngày"], "vi_tri_khen": ["Gần biển, gần trung tâm, đi đâu và làm gì cũng tiện lợi"], "phong_khen": ["Phòng đẹp, rộng, sạch sẽ, mọi thứ đều còn mới"]}}
+{"id": "train_2386", "bang_chung": {"gia_tri_khen": ["với số tiền bạn bỏ ra như thế thì khách sạn [TEN] [TEN] 2 rất okie"]}}
+{"id": "train_2390", "bang_chung": {"nhan_vien_khen": ["Nhân viên phục vụ tốt, chu đáo"], "gia_tri_khen": ["Giá cả OK"]}}
+{"id": "train_2407", "bang_chung": {"nhan_vien_khen": ["Dịch vụ tốt"], "nhan_vien_che": ["nhân viên nên dùng các cách từ chối khéo hơn là thẳng thắn", "cần improve trong việc làm khách hàng thất vọng"], "sach_se_khen": ["Phòng sạch đẹp"], "vi_tri_khen": ["vị trí đẹp"], "phong_khen": ["Phòng sạch đẹp"], "phong_che": ["Rèm hơi rách"]}}
+{"id": "train_2416", "bang_chung": {"nhan_vien_khen": ["lễ tân lễ phép, nói năng nhỏ nhẹ"], "sach_se_khen": ["sạch sẽ"], "sach_se_che": ["tủ lạnh hơi có mùi hôi"], "vi_tri_khen": ["gần biển"], "phong_che": ["Ko có cốc nước để đánh răng", "tủ quần áo ko có gương", "phòng đặt ko đúng yêu cầu"]}}
+{"id": "train_2431", "bang_chung": {"nhan_vien_khen": ["nhân viên siêu thân thiện"], "an_uong_khen": ["Đồ ăn rất ngon"]}}
+{"id": "train_2433", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, nhiệt tình, khi có yêu cầu thì phục vụ nhanh chóng"], "sach_se_khen": ["Phòng rộng và sạch"], "vi_tri_khen": ["nằm gần biển, phong cảnh đẹp và lãng mạn", "đi dạo ngắm cảnh và thưởng thức các đặc sản nổi tiếng"], "phong_khen": ["Phòng rộng và sạch, đầy đủ tiện nghi"]}}
+{"id": "train_2450", "bang_chung": {"phong_che": ["Nhà tắm quá chật , không có bồn tắm"]}}
+{"id": "train_2456", "bang_chung": {"phong_khen": ["Phòng đẹp ok"]}}
+{"id": "train_2469", "bang_chung": {"nhan_vien_khen": ["Nhân viên rất nhiệt tình mà dễ mến"], "phong_che": ["Nên trang bị thêm bàn trang điểm, gương trong phòng"]}}
+{"id": "train_2481", "bang_chung": {"nhan_vien_khen": ["tương đối nhiệt tình"], "sach_se_che": ["Nhà vệ sinh có mùi không khắc phục được", "ga cũng bẩn"], "phong_che": ["phòng ốc và cơ sở vật chất khách sạn hơi cũ kỹ"], "tien_nghi_che": ["cơ sở vật chất khách sạn hơi cũ kỹ"]}}
+{"id": "train_2495", "bang_chung": {"nhan_vien_che": ["nhân viên chưa được thân thiện lắm"], "sach_se_che": ["Phòng chưa được sạch lắm"], "phong_khen": ["Ở được với những người thích view đẹp"], "tien_nghi_che": ["wifi yếu"]}}
+{"id": "train_2498", "bang_chung": {"phong_khen": ["Giường rất thoải mái"], "an_uong_che": ["Đồ ăn sáng không phong phú"]}}
+{"id": "train_2515", "bang_chung": {"phong_che": ["không có bàn ủi"]}}
+{"id": "train_2527", "bang_chung": {"phong_che": ["Cải thiện cách âm nữa thì tốt hơn"]}}
+{"id": "train_2530", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình", "họ sẽ mang lên tận phòng"], "vi_tri_khen": ["khách sạn gần chợ [TEN], siêu thị, trung tâm thương mại"], "gia_tri_khen": ["Chi phí hợp lý"]}}
+{"id": "train_2534", "bang_chung": {"nhan_vien_khen": ["Dịch vụ tốt", "người phục vụ chuyển hành lý rất tốt"], "vi_tri_khen": ["có vị trí đẹp"], "gia_tri_khen": ["Ăn uống giá cả hợp lý"]}}
+{"id": "train_2551", "bang_chung": {"nhan_vien_khen": ["dịch vụ tốt"], "sach_se_khen": ["sạch sẽ"], "phong_khen": ["Phòng view đẹp"], "phong_che": ["cách âm phòng tệ"], "an_uong_khen": ["bữa sáng phong phú nấu ngon"]}}
+{"id": "train_2566", "bang_chung": {"sach_se_khen": ["Phòng sạch"], "vi_tri_khen": ["Vị trí thuận tiện, rất gần cầu rồng"], "phong_khen": ["thiết kế đẹp, tiện lợi"], "tien_nghi_che": ["Không có thang máy"]}}
+{"id": "train_2575", "bang_chung": {"nhan_vien_khen": ["Sự chu đáo của khách sạn", "chuẩn bị phòng khá nhanh và kỹ"], "phong_khen": ["chuẩn bị phòng khá nhanh và kỹ"]}}
+{"id": "train_2576", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện nhiệt tình"], "sach_se_khen": ["Phòng ốc sạch sẽ"]}}
+{"id": "train_2589", "bang_chung": {"nhan_vien_khen": ["Nhân viên rất thân thiện, vui vẻ và nhiệt tình"], "vi_tri_khen": ["hostel ở trung tâm thành phố rất tiện cho việc tham quan các địa điểm, kể cả đi bộ"]}}
+{"id": "train_2606", "bang_chung": {"sach_se_khen": ["Sạch"], "tien_nghi_che": ["Không có thang máy"]}}
+{"id": "train_2612", "bang_chung": {"nhan_vien_khen": ["Các nhân viên đều thân thiện và chuyên nghiệp", "Họ chào đón khách rất nồng hậu"], "sach_se_khen": ["phòng sạch sẽ"], "vi_tri_khen": ["Khách sạn này ở phố Cổ"], "phong_khen": ["phòng sạch sẽ có rất nhiều tính năng giúp tôi cảm thấy vô cùng dễ chịu"]}}
+{"id": "train_2622", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện"], "sach_se_khen": ["phòng rộng và sạch sẽ"], "vi_tri_che": ["Vị trí hơi xa biển và các khu ăn uống trung tâm"], "phong_khen": ["phòng rộng và sạch sẽ"], "gia_tri_khen": ["rất đáng giá tiền so với các khách sạn cùng giá khác"], "an_uong_khen": ["Ăn sáng khá ngon"], "an_uong_che": ["hơi ít món, quầy buffet hơi nhỏ"], "tien_nghi_khen": ["khu spa xông hơi kiểu hàn nhỏ nhưng tiện nghi và phục vụ chu đáo"], "tien_nghi_che": ["khu spa xông hơi kiểu hàn nhỏ"]}}
+{"id": "train_2650", "bang_chung": {"an_uong_khen": ["Bữa sáng tuyệt vời"]}}
+{"id": "train_2686", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện"], "sach_se_khen": ["phòng sạch sẽ"], "phong_khen": ["phòng sạch sẽ, tiện nghi"], "an_uong_khen": ["thức ăn ngon", "buffet sáng phong phú, nhiều món lựa chọn"], "tien_nghi_khen": ["Tiện nghi"]}}
+{"id": "train_2695", "bang_chung": {"nhan_vien_khen": ["nhân viên nhẹ nhàng"], "sach_se_khen": ["Sạch sẽ"], "vi_tri_che": ["Xa các điểm vui chơi"], "an_uong_khen": ["bữa sáng ngon miệng"]}}
+{"id": "train_2701", "bang_chung": {"nhan_vien_khen": ["lễ tân rất nhiệt tình"], "an_uong_khen": ["bữa sang ngon"], "tien_nghi_che": ["có thể xây bể bơi to hơn được không"]}}
+{"id": "train_2702", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện, lễ tân nhẹ nhàng chu đáo"], "sach_se_khen": ["Khách sạn thơm, sạch sẽ"], "vi_tri_khen": ["ở trung tâm thành phố, gần Đại nội và cầu Trường Tiền"], "tien_nghi_khen": ["Khách sạn có bể bơi và phòng gym"]}}
+{"id": "train_2713", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, chuyên nghiệp, nhiệt tình hỗ trợ khách hàng khi có vướng mắc"], "sach_se_khen": ["khuôn viên sạch sẽ, đẹp"], "an_uong_khen": ["ngon và chất lượng"], "an_uong_che": ["món ăn tuy không nhiều"], "tien_nghi_khen": ["khuôn viên sạch sẽ, đẹp"]}}
+{"id": "train_2716", "bang_chung": {"sach_se_khen": ["phòng sạch sẽ"], "phong_khen": ["Giường ngủ êm thoải mái"], "phong_che": ["Phòng bí ko có cửa sổ"], "gia_tri_che": ["giá hơi cao"]}}
+{"id": "train_2724", "bang_chung": {"an_uong_khen": ["Buffet sáng khá phong phú, nhiều thức ăn, món phở nấu rất ngon"]}}
+{"id": "train_2727", "bang_chung": {"nhan_vien_khen": ["11/10 về nhân viên"], "vi_tri_khen": ["9/10 về địa điểm"], "phong_khen": ["10/10 về phòng"], "an_uong_khen": ["9/10 về ăn sáng"]}}
+{"id": "train_2730", "bang_chung": {"nhan_vien_che": ["việc check in của đoàn bị trễ", "khách sạn vẫn chưa có phòng cho đoàn"], "phong_khen": ["Chất lượng phòng ốc khá tốt"]}}
+{"id": "train_2747", "bang_chung": {"nhan_vien_khen": ["nhân viên rất thân thiện"], "sach_se_khen": ["Phòng sạch sẽ, lau chùi tương đối cẩn thận"], "phong_che": ["Điều hòa phòng 502 hơi yếu"]}}
+{"id": "train_2751", "bang_chung": {"nhan_vien_khen": ["nv thì ok"], "phong_che": ["phòng k được cách âm", "cách âm rất là mất tự nhiên"]}}
+{"id": "train_2767", "bang_chung": {"vi_tri_che": ["Đảo [TEN] bẩn và không có gì ở đó"]}}
+{"id": "train_2768", "bang_chung": {"sach_se_khen": ["Phòng sạch sẽ"], "vi_tri_khen": ["Vị trí thuận tiện"]}}
+{"id": "train_2775", "bang_chung": {"tien_nghi_che": ["Wifi quá yếu, không thể làm việc trong phòng"]}}
+{"id": "train_2788", "bang_chung": {"phong_khen": ["Giường rất thoải mái"], "an_uong_che": ["Đồ ăn sáng không hợp lắm"]}}
+{"id": "train_2797", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện", "dịch vụ khách sạn tốt"], "vi_tri_khen": ["khách sạn gần biển"]}}
+{"id": "train_2825", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình và dễ thương"], "vi_tri_khen": ["Địa điểm gần trung tâm và các khu vực ăn uống ngon, thuận tiện cho việc đi lại trong phố cổ"]}}
+{"id": "train_2853", "bang_chung": {"phong_che": ["Cần có thêm bàn là đồ"]}}
+{"id": "train_2859", "bang_chung": {"nhan_vien_khen": ["Thái độ nhân viên tích cực"], "sach_se_khen": ["Phòng sạch sẽ"], "gia_tri_khen": ["Đáng tiền"], "tien_nghi_khen": ["nhiều tiện ích"]}}
+{"id": "train_2862", "bang_chung": {"nhan_vien_khen": ["Nhân viên lễ tân, chị chủ khách sạn và 2 chú bảo vệ rất vui vẻ, thân thiện và tốt bụng"], "phong_che": ["phòng đôi không có cửa sổ", "điều hòa hơi nóng"]}}
+{"id": "train_2882", "bang_chung": {"nhan_vien_khen": ["Nhân viên buổi ngày rất thân thiện"], "nhan_vien_che": ["nhân viên ban đêm thì thái độ khó chịu, và thường ngủ để cửa"], "vi_tri_khen": ["ở vị trí thuận lợi sát biển"], "phong_che": ["Cách âm không tốt"]}}
+{"id": "train_2902", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, nhiệt tình"], "sach_se_che": ["Bình thủy tinh đựng nước uống có rêu bên trong"], "phong_che": ["cống trong toilet rút nước chậm"]}}
+{"id": "train_2903", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện"], "gia_tri_khen": ["Giá cả quá rẻ so với khu vực xung quanh"], "an_uong_khen": ["bữa sáng tương đối đầy đủ"]}}
+{"id": "train_2913", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện"], "sach_se_khen": ["phòng tắm rộng và sạch"], "vi_tri_khen": ["Xung quanh có nhiều quán ăn", "Gần biển"], "phong_khen": ["phòng tắm rộng và sạch"]}}
+{"id": "train_2923", "bang_chung": {"nhan_vien_khen": ["nhân viên lịch sự"], "vi_tri_khen": ["Địa thế đẹp"], "phong_khen": ["tiện nghị nhìn Chung ổn"], "phong_che": ["Phòng cửa khóa Hư", "đổi phòng thì phòng Hư Tivi"]}}
+{"id": "train_2933", "bang_chung": {"nhan_vien_khen": ["Nhân viên lịch sự và chuyên nghiệp"], "phong_khen": ["Phòng tiện nghi", "Bài trí đẹp mắt và hài hoà", "Trang thiết bị hiện đạu và phù hợp"]}}
+{"id": "train_2940", "bang_chung": {"nhan_vien_che": ["Nhân viên phục vụ quá tệ", "Khách sạn lừa dối khách", "đến tối thì từ chối k phục vụ", "nhưng k xuất"], "vi_tri_che": ["Vị trí không gần biển nên không thuận lợi cho việc tắm biển"]}}
+{"id": "train_2956", "bang_chung": {"nhan_vien_khen": ["Mấy bạn lễ tân thì dễ thương"], "sach_se_khen": ["phòng sạch sẽ"], "vi_tri_khen": ["Vị trí thuận tiện đi mọi khu vực"], "phong_khen": ["view biển siêu đẹp"], "an_uong_che": ["đồ ăn sáng ít đồ VN quá"], "tien_nghi_che": ["thang máy đợi lâu lắc", "lúc nào cũng trong tình trạng chật cứng"]}}
+{"id": "train_2960", "bang_chung": {"gia_tri_khen": ["Với mức giá 610.000 VNĐ : rất ok"]}}
+{"id": "train_2969", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiên, vui vẻ", "lễ tân hỗ trợ chúng tôi rất nhiều"]}}
+{"id": "train_2981", "bang_chung": {"nhan_vien_khen": ["nhân viên dễ thương nhiệt tình", "nhân viên đã hỗ trợ nhiệt tình"], "vi_tri_khen": ["ngay gần trung tâm"], "phong_khen": ["Phòng view đẹp"], "phong_che": ["cửa phòng lúc nhận phòng hơi trục trặc", "tivi ko hiểu sao ko vô mạng được"], "an_uong_che": ["Đồ ăn sáng bt"]}}
+{"id": "train_2991", "bang_chung": {"nhan_vien_khen": ["họ chăm chút tỉ mẩn", "tất cả các nhân viên, các bạn rất tuyệt"], "phong_khen": ["đồ nội thất được trang trí đẹp mắt", "phòng riêng của chúng tôi tiện nghi"], "an_uong_khen": ["các bữa ăn sáng ngon có nhiều sự lựa chọn"], "tien_nghi_khen": ["dịch vụ mát-xa chân"]}}
+{"id": "train_3005", "bang_chung": {"phong_khen": ["phòng ốc được"], "gia_tri_khen": ["với mức giá này thì tôi thấy rất ok"]}}
+{"id": "train_3026", "bang_chung": {"nhan_vien_khen": ["sạch sẽ thân thiện"], "nhan_vien_che": ["Giờ nhận phòng quá muộn", "gần 14h mới được nhận phòng"], "sach_se_khen": ["sạch sẽ"], "vi_tri_khen": ["ở vị trí trung tâm", "Khách sạn ở vị trí đẹp"]}}
+{"id": "train_3031", "bang_chung": {"nhan_vien_khen": ["nhân viên ở đây rất nhiệt tình và chu đáo"], "sach_se_khen": ["phòng sạch sẽ"], "gia_tri_khen": ["giá cả hợp lý"]}}
+{"id": "train_3094", "bang_chung": {"nhan_vien_che": ["nhân viên phục vụ ở nhà hàng (buffet sáng) chưa tốt", "Họ khó chịu trước yêu cầu của khách"], "sach_se_khen": ["phòng ốc khá sạch sẽ"], "vi_tri_khen": ["có vị trí gần trung tâm"]}}
+{"id": "train_3119", "bang_chung": {"nhan_vien_khen": ["Cô và chú chủ nhà rất thân thiện"], "sach_se_khen": ["Phòng sạch sẽ"], "phong_khen": ["giường rất thoải mái"], "gia_tri_khen": ["giá hợp lý và vừa túi tiền"]}}
+{"id": "train_3149", "bang_chung": {"nhan_vien_khen": ["lễ tân vui vẻ"], "sach_se_khen": ["Phòng sạch sẽ, dọn dẹp hằng ngày"]}}
+{"id": "train_3150", "bang_chung": {"phong_che": ["vòi nước phòng tắm chảy hơi nhỏ, nước nóng lạnh hơi kém"]}}
+{"id": "train_3160", "bang_chung": {"nhan_vien_khen": ["nhân viên nhẹ nhàng"], "nhan_vien_che": ["đợi check in hơi lâu"], "sach_se_khen": ["ksan mới sạch sẽ"]}}
+{"id": "train_3161", "bang_chung": {"phong_che": ["phòng set nhiệt độ 22 độ không chỉnh được rất nóng và khó chịu"]}}
+{"id": "train_3179", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "sach_se_khen": ["Khách sạn sạch sẽ"], "vi_tri_che": ["Hơi xa trung tâm thành phố"]}}
+{"id": "train_3190", "bang_chung": {"gia_tri_khen": ["Săn sale giá rẻ lun"]}}
+{"id": "train_3218", "bang_chung": {"tien_nghi_khen": ["Tết có các hoạt động nên gia đình đã có thời gian rất vui"]}}
+{"id": "train_3224", "bang_chung": {"nhan_vien_khen": ["2 bạn lễ tân khanh , vân rất nhiệt tình và chu đáo"], "sach_se_khen": ["phòng ốc sạch sẽ"], "vi_tri_khen": ["Khách sạn ngay biển , vị trí thuận lợi"], "phong_khen": ["phòng ốc sạch sẽ và đầy đủ tiện nghi"]}}
+{"id": "train_3230", "bang_chung": {"nhan_vien_khen": ["Khách sạn có dịch vụ tốt", "nhân viên hỗ trợ nhiệt tình"], "vi_tri_khen": ["Vị trí thuận tiện di chuyển quanh thành phố Đà Nẵng"], "tien_nghi_khen": ["khách sạn mới"]}}
+{"id": "train_3234", "bang_chung": {"nhan_vien_khen": ["Thái độ phục vụ tốt nhân viên chu đáo"]}}
+{"id": "train_3237", "bang_chung": {"vi_tri_khen": ["Tôi rất thích ở lại khách sạn này mặc dù nó không nằm ở trung tâm thành phố", "Các nhà hàng ăn gần đó phục vụ cho người dân và bạn có thể chắc chắn rằng thực phẩm tốt và giá rẻ"]}}
+{"id": "train_3243", "bang_chung": {"nhan_vien_khen": ["Nhân viên tận tình", "nhân viên chu đáo vui vẻ"], "sach_se_khen": ["khu vực ăn sáng rất sạch sẽ"], "sach_se_che": ["Nền sàn lót gỗ nhìn tối và không sạch"], "phong_che": ["Phòng nhỏ, cũ", "Keo dán thì bung lun"], "an_uong_khen": ["khu vực ăn sáng rất sạch sẽ"], "tien_nghi_che": ["Không có chỗ gửi xe phải gửi ngoài ks nên bất tiện"]}}
+{"id": "train_3256", "bang_chung": {"nhan_vien_khen": ["Nhân viên rất thân thiện và nhiệt tình giúp đỡ khách"], "sach_se_khen": ["phòng sạch sẽ"], "phong_che": ["hơi nhỏ, không có không gian cho gđ ngồi với nhau"], "an_uong_khen": ["món ăn ngon"]}}
+{"id": "train_3261", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện", "luôn hỗ trợ"]}}
+{"id": "train_3283", "bang_chung": {"nhan_vien_khen": ["To chuc le hoi chuyen nghiep, dep"], "vi_tri_khen": ["Bai bien dep"], "an_uong_khen": ["Thuc an ngon,co nhieu lua chon"]}}
+{"id": "train_3320", "bang_chung": {"nhan_vien_che": ["chất lượng phục vụ bình thường, nhân viên không được niềm nở và thân thiện lắm"], "sach_se_khen": ["Thoáng mát và khá sạch sẽ"], "vi_tri_khen": ["vị trí lý tưởng nhìn thẳng ra quảng trường Trung tâm Trần Phú"]}}
+{"id": "train_3332", "bang_chung": {"nhan_vien_che": ["tân lờ đờ, hỏi không trả lời", "gọi phục vụ, hẹn 2 lần mới xuống, và nói là không sửa được và không đổi phòng khác"], "sach_se_khen": ["phòng ốc sạch sẽ"], "vi_tri_khen": ["Địa điểm [TEN] trí resort khá tốt"], "phong_khen": ["phòng ốc sạch sẽ, thoáng mát"], "phong_che": ["Không có extra bed khi khách yêu cầu", "Tivi trong phòng hư, không xem được"], "gia_tri_che": ["thu thêm tiền cho khách nước ngoài, mặc dù đã đăng ký qua Agoda"], "an_uong_khen": ["ăn sáng buffet ngon và đầy đủ"], "tien_nghi_che": ["bơi nước đục ngầu", "Không có phòng cho tài xế", "không có bãi biển riêng"]}}
+{"id": "train_3349", "bang_chung": {"nhan_vien_khen": ["nhân viên lễ tân cực kì nhiệt tình, có welcome drink mát lạnh"], "sach_se_che": ["chỉ hơi có mùi khi vừa bước vào"], "phong_khen": ["Phòng ổn áp với tầm giá"], "gia_tri_khen": ["ổn áp với tầm giá"], "an_uong_khen": ["Ăn sáng cũng được"]}}
+{"id": "train_3382", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình chu đáo"], "sach_se_khen": ["ks sạc sẽ"], "vi_tri_khen": ["gần biển và chợ đầm"], "an_uong_khen": ["ăn sáng ngon"]}}
+{"id": "train_3383", "bang_chung": {"nhan_vien_khen": ["Nhân viên thân thiện, thái độ nhiệt tình"], "phong_che": ["Cần chỉnh sửa lại những thiết bị đã lỗi hay hỏng như rèm cửa, vòi hoa sen"]}}
+{"id": "train_3385", "bang_chung": {"phong_khen": ["Sự riêng tư khi ở giường", "Mỗi giường đều có cửa và khoá cho cảm giác giống như ở phòng riêng"], "an_uong_che": ["K có loại nước khác như cà phê"], "tien_nghi_khen": ["Trang trí phòng sinh hoạt chung đẹp mắt", "Có bếp ăn thuận tiện để nấu nướng"]}}
+{"id": "train_3400", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "sach_se_khen": ["Ks sạch sẽ"], "an_uong_khen": ["ăn sáng ngon"]}}
+{"id": "train_3428", "bang_chung": {"phong_che": ["Phong khong duoc rong rai"], "an_uong_che": ["Khong co bua an sang"]}}
+{"id": "train_3430", "bang_chung": {"nhan_vien_che": ["Dịch vụ dọn phòng chậm chạp", "khi về vẫn chưa dọn", "nv dọn phòng lại tìm khách để phàn nàn"]}}
+{"id": "train_3442", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện"], "sach_se_khen": ["Phòng sạch"], "vi_tri_che": ["Xa biển, xa trung tâm", "đủ thấy xa thế nào"]}}
+{"id": "train_3453", "bang_chung": {"nhan_vien_che": ["Nhân viên tiếp tân chưa tư vấn cho khách nhiệt tình"], "phong_che": ["Trang thiết bị trong phòng không tốt lắm", "tivi vẫn còn sử dụng model đời cũ"]}}
+{"id": "train_3458", "bang_chung": {"nhan_vien_khen": ["Thân thiện"], "sach_se_khen": ["Sạch sẽ"], "phong_khen": ["Thoáng mát. Nhìn ra biển"], "an_uong_che": ["Có thêm ăn sáng thì tốt hơn"]}}
+{"id": "train_3462", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "vi_tri_khen": ["Vị trí khách sạn đẹp, sát bờ biển"], "phong_che": ["phòng cách âm chưa tốt", "nhà vệ sinh nước yếu"], "an_uong_khen": ["bữa ăn sáng khá ổn"]}}
+{"id": "train_3472", "bang_chung": {"vi_tri_khen": ["Nằm trong khu phố cổ, đi lại thuận tiện"], "tien_nghi_che": ["Hotel không có thang máy", "ở tận lầu 5 thì lên xuống rất mệt"]}}
+{"id": "train_3479", "bang_chung": {"nhan_vien_khen": ["Thái độ nhân viên tốt"], "sach_se_khen": ["Khuôn viên có nhiều cây xanh, mát mẻ và sạch sẽ"], "an_uong_che": ["Đồ ăn sáng còn chưa phong phú"], "tien_nghi_khen": ["Khuôn viên có nhiều cây xanh", "Bể bơi có tạo sóng"], "tien_nghi_che": ["Bể bơi nhỏ và sử dụng hơi nhiều hoá chất", "Cứu hộ bãi biển chưa được quan tâm đúng mức"]}}
+{"id": "train_3495", "bang_chung": {"nhan_vien_khen": ["Dịch vụ tốt, nhân viên nhiệt tình và thân thiện, tốc độ xử lý kịp thời"]}}
+{"id": "train_3519", "bang_chung": {"nhan_vien_khen": ["các nhân viên nhiệt tình và thân thiện", "phong cách họ phục vụ trong bữa ăn sáng tự chọn"], "vi_tri_khen": ["Chúng tôi thích khu vực xung quanh khách sạn", "Rất tốt để đi bộ xung quanh"], "phong_khen": ["Các phòng rộng rãi với các tiện nghi cơ bản"], "an_uong_khen": ["bữa ăn sáng tự chọn, thực sự trơn tru và hoàn hảo"], "tien_nghi_che": ["Khu vực ăn sáng có chút nhỏ"]}}
+{"id": "train_3552", "bang_chung": {"vi_tri_khen": ["Địa điểm khá ổn, gần những tuyến phố nhộn nhịp của phố cổ"], "phong_che": ["Phòng cũ và không có cửa sổ"], "gia_tri_che": ["mức giá khá cao so với những khách sạn khác"]}}
+{"id": "train_3577", "bang_chung": {"nhan_vien_che": ["Điện thoại bàn hỏng, không sửa, cần việc gì phải tự xuống báo lễ tân"], "phong_che": ["Máy lạnh không điều khiển được", "quá yếu không thể tắm gội"]}}
+{"id": "train_3580", "bang_chung": {"sach_se_khen": ["Chỗ nghỉ sạch sẽ"], "phong_che": ["Chỉ có 1 phòng vệ sinh"], "gia_tri_khen": ["rẻ phù hợp vs giá tiền"]}}
+{"id": "train_3583", "bang_chung": {"sach_se_khen": ["bể bơi sạch"], "phong_khen": ["Phòng đẹp tiện nghi rộng rãi"], "an_uong_khen": ["mình rất ưng cafe sữa đá của ks"], "an_uong_che": ["đồ ăn sáng hơi thiếu đa dạng"], "tien_nghi_khen": ["bể bơi sạch"]}}
+{"id": "train_3590", "bang_chung": {"gia_tri_khen": ["Khá tốt trong tầm giá"]}}
+{"id": "train_3600", "bang_chung": {"nhan_vien_khen": ["Nhân viên vui vẻ nhiệt tình", "Chị trúc quản lí đã hỗ trợ gia đinh tôi rất chu đáo"]}}
+{"id": "train_3608", "bang_chung": {"nhan_vien_khen": ["Thân thiện", "Mọi thứ tốt, thân thiện"], "nhan_vien_che": ["Lẽ ra những sửa chữa này phải được báo"], "sach_se_khen": ["Phòng rất sach, lúc nào cũng có mùi thơm của chăn gối"], "phong_khen": ["Phòng rất tốt", "Yên tĩnh"], "phong_che": ["mở màn ra thì nhìn thấy phòng đối diện"], "gia_tri_che": ["Tổng cộng 700.000vnd / đêm thay vì 400.000vnd"], "tien_nghi_khen": ["ngồi ngoài vườn ăn sáng cũng lý tưởng"], "tien_nghi_che": ["đang sửa cổng nên hơi ồn vì hàn sắt và chà sơn tường"]}}
+{"id": "train_3610", "bang_chung": {"nhan_vien_che": ["lại bắt cọc để đền bù trong khi trả tiến trước khi nhận phòng"], "sach_se_che": ["mùi hôi khó chịu"]}}
+{"id": "train_3631", "bang_chung": {"vi_tri_khen": ["thuận tiện về lcoation"], "phong_che": ["Phòng nhỏ, air-conditioner không tốt"], "an_uong_che": ["breafeast không ngon"]}}
+{"id": "train_3643", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình, thân thiện"], "sach_se_khen": ["Khách sạn sạch sẽ"], "phong_che": ["nước ở bốn rửa mặt hơi yếu"]}}
+{"id": "train_3651", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình, dễ thương, hỗ trợ khách rất tốt", "có nhân viên dọn phòng mỗi ngày"], "sach_se_khen": ["Phòng sạch sẽ"], "vi_tri_khen": ["vị trí thuận lợi, đối diện biển Mỹ Khê và trung tâm thành phố"]}}
+{"id": "train_3663", "bang_chung": {"nhan_vien_khen": ["nhan vien phuc vu tan tinh"], "vi_tri_khen": ["Vi tri dep", "la vi tri dep"], "phong_che": ["noi that khong duoc dep, cu, xua"], "gia_tri_che": ["gia phong qua mac"], "an_uong_khen": ["Bua an sang ngon, day du"]}}
+{"id": "train_3664", "bang_chung": {"phong_che": ["k có dao cạo râu", "không có body lotion", "không có dầu xả", "nước uống chai nhỏ không đủ dùng"], "an_uong_che": ["đồ ăn sáng không ngon"]}}
+{"id": "train_3683", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình thân thiện"], "sach_se_che": ["có mùi ẩm mốc"], "vi_tri_khen": ["vị trí tiện lợi để đi tham quan vòng quanh bờ hồ, khu phố cổ"], "phong_che": ["giường nằm yếu, nghe cọt kẹt khi trở mình", "phòng nhỏ, ngợp, không thông thoáng"], "an_uong_khen": ["Bữa sáng phục vụ chu đáo"]}}
+{"id": "train_3696", "bang_chung": {"nhan_vien_khen": ["nhân viên cực kì thân thiện và trợ giúp tôi rất nhìu"], "sach_se_khen": ["Phòng sạch"], "vi_tri_khen": ["vị trí thuận tiện đi lại"], "phong_khen": ["Phòng sạch và đẹp như hình , rộng rãi và tiện nghi"]}}
+{"id": "train_3697", "bang_chung": {"sach_se_che": ["vệ sinh phòng không sạch lắm"], "vi_tri_khen": ["Khách sạn gần biển, gần trung tâm"], "phong_che": ["mạng truyền hình bình thường, không sử dụng được YouTube"], "tien_nghi_che": ["Mạng kết nối kém"]}}
+{"id": "train_3702", "bang_chung": {"nhan_vien_khen": ["Đội ngũ nhân viên chuyên nghiệp, thân thiện"], "phong_khen": ["Phòng ốc thoáng, đẹp và lịch sự"]}}
+{"id": "train_3708", "bang_chung": {"vi_tri_che": ["xung quanh cũng không có bar, coffee shop hay hàng quán gì"], "tien_nghi_che": ["resort không có hoạt động ban đêm nào"]}}
+{"id": "train_3713", "bang_chung": {"nhan_vien_khen": ["thái độ phục vụ tận tình chu đáo, niềm nở"], "tien_nghi_khen": ["Tiện nghi của khách sạn"]}}
+{"id": "train_3717", "bang_chung": {"gia_tri_khen": ["Khách sạn 3* với giá $ 24 thì rất tốt"]}}
+{"id": "train_3757", "bang_chung": {"nhan_vien_khen": ["Nhân viên và chị chủ rất dễ thương, rất tâm lý, nhiệt tình"], "sach_se_khen": ["Phòng rất tốt, sạch sẽ"], "phong_khen": ["Phòng rất tốt, sạch sẽ"]}}
+{"id": "train_3792", "bang_chung": {"nhan_vien_khen": ["phong cách phục vụ tốt", "nhân viên khách sạn thân thiện, nhiệt tình"], "sach_se_khen": ["phòng sạch sẽ"], "vi_tri_khen": ["gần trung tâm và chợ"], "an_uong_khen": ["Thưởng thức ẩm thực chay tuyệt vời"]}}
+{"id": "train_3798", "bang_chung": {"an_uong_khen": ["Đồ ăn thức uống và mọi thứ đều rất thuận lợi"]}}
+{"id": "train_3824", "bang_chung": {"phong_che": ["Trang thiết bị hơi cũ", "Cách âm không được tốt"]}}
+{"id": "train_3862", "bang_chung": {"nhan_vien_khen": ["nhân viên lễ tân rất nhiệt tình với khách"], "phong_che": ["toilet hơi nhỏ"]}}
+{"id": "train_3869", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình dễ thương, từ chú bảo vệ đến lễ tân"], "sach_se_khen": ["Ks sạch sẽ"], "phong_khen": ["view đẹp"], "phong_che": ["cửa phòng khá nặng và khi đóng lại đều gây ồn cho cả các phòng gần bên cạnh"], "tien_nghi_khen": ["đủ tiện nghi"]}}
+{"id": "train_3884", "bang_chung": {"nhan_vien_khen": ["phục vụ dọn phòng tốt, tiếp tân rất vui vẻ với khách"], "sach_se_che": ["nhà vệ sinh đôi khi có mùi hôi"], "vi_tri_khen": ["lại gần trung tâm"], "phong_che": ["phòng hơi bé"], "gia_tri_khen": ["giá cả hợp lí"]}}
+{"id": "train_3897", "bang_chung": {"vi_tri_khen": ["cách trung tâm ko xa", "khung cảnh đồng lúa yên tĩnh, phía trước có con sông thơ mộng"], "phong_khen": ["phòng ốc đầy đủ tiện nghi"], "an_uong_khen": ["chế biến khá vừa miệng"], "an_uong_che": ["đồ ăn sáng ít món"], "tien_nghi_khen": ["xung quanh tạo nhiều tiểu cảnh theo phong cách Nhật", "dịch vụ tắm Onsen kiểu Nhật"]}}
+{"id": "train_3904", "bang_chung": {"sach_se_khen": ["Phòng sạch sẽ"], "phong_che": ["Phòng vệ sinh có máy hút nhưng ko hoạt động"]}}
+{"id": "train_3908", "bang_chung": {"nhan_vien_khen": ["thái độ phục vụ tốt"], "sach_se_khen": ["Bãi biển sạch"], "an_uong_khen": ["thức ăn đa dạng"], "tien_nghi_khen": ["Bãi biển sạch, an toàn"]}}
+{"id": "train_3909", "bang_chung": {"nhan_vien_che": ["không có nhân viên hỗ trợ xách hành lý"], "sach_se_khen": ["phòng sạch"], "phong_khen": ["Tôi có 2 đêm ngủ ngon tại đây"], "phong_che": ["Khách sạn hơi cũ"], "gia_tri_khen": ["giá cả khá oki"]}}
+{"id": "train_3911", "bang_chung": {"vi_tri_khen": ["gần biển"]}}
+{"id": "train_3919", "bang_chung": {"vi_tri_khen": ["Vị trí đẹp"], "an_uong_khen": ["Thức ăn ngon"], "tien_nghi_khen": ["Công viên trò chơi tốt"]}}
+{"id": "train_3962", "bang_chung": {"an_uong_che": ["Bữa sáng ko được đa dạng cho lắm"]}}
+{"id": "train_3979", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện"], "sach_se_khen": ["Khách sạn sạch sẽ"], "vi_tri_khen": ["địa điểm hợp lý"]}}
+{"id": "train_3985", "bang_chung": {"nhan_vien_khen": ["Nhân viên niềm nở"], "sach_se_che": ["Bao nệm bị rách", "Vỏ gối dơ, ố vàng"], "phong_che": ["Phòng ko có cửa sổ, hơi ngộp"]}}
+{"id": "train_4000", "bang_chung": {"nhan_vien_khen": ["Staff rất thân thiện, vui vẻ"], "sach_se_khen": ["Giường sạch sẽ"], "phong_khen": ["Giường sạch sẽ, thoải mái"]}}
+{"id": "train_4016", "bang_chung": {"nhan_vien_khen": ["Nhân viên siêu nhiệt tình, dễ thương"], "sach_se_khen": ["khách sạn mới mẻ, sạch sẽ"], "an_uong_khen": ["Buffet ngon, tương đối phong phú"], "tien_nghi_che": ["Không có bãi đỗ xe hơi"]}}
+{"id": "train_4026", "bang_chung": {"phong_khen": ["Phòng ở trang trí dễ thương"], "an_uong_khen": ["Bữa sáng phong phú và ngon miệng"]}}
+{"id": "train_4038", "bang_chung": {"phong_khen": ["Tuy dạng dorm nhưng thoải mái"]}}
+{"id": "train_4043", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình"], "sach_se_khen": ["phòng ốc khá sạch sẽ"], "phong_che": ["phòng hơi nhỏ"], "tien_nghi_che": ["Không có bể bơi"]}}
+{"id": "train_4067", "bang_chung": {"vi_tri_khen": ["Vị trí khách sạn 10 điểm"], "tien_nghi_che": ["Chờ thang máy khá lâu"]}}
+{"id": "train_4068", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình, thân thiện"], "vi_tri_che": ["đôi khi hơi ồn do xung quanh đang xây dựng", "tương đối xa biển"], "an_uong_che": ["Ăn sáng nghèo nàn, nấu ngọt nhiều"]}}
+{"id": "train_4111", "bang_chung": {"sach_se_khen": ["chăng và gap sạch sẽ"], "phong_khen": ["Giường rộng, nệm êm"]}}
+{"id": "train_4147", "bang_chung": {"nhan_vien_che": ["nhân viên dọn phòng nên thay vỏ chăn và vỏ gối"], "sach_se_che": ["nên thay vỏ chăn và vỏ gối"], "an_uong_khen": ["Bữa sáng khá ngon"]}}
+{"id": "train_4164", "bang_chung": {"phong_khen": ["Phòng khá là thoáng", "phòng rất oke so với giá"], "phong_che": ["phòng k đc cách âm", "Hơi ồn ào"], "gia_tri_khen": ["Giá tiền phải chăng"]}}
+{"id": "train_4167", "bang_chung": {"an_uong_che": ["Nhà hàng ít món"]}}
+{"id": "train_4176", "bang_chung": {"nhan_vien_khen": ["nhân viên nhiệt tình"], "an_uong_khen": ["Đồ ăn đa dạng thay đổi qua các bửa ăn"], "tien_nghi_che": ["Một số tiện nghi đã cũ"]}}
+{"id": "train_4198", "bang_chung": {"sach_se_khen": ["Khách sạn sạch sẽ"], "phong_che": ["Cửa phòng bằng từ nhưng không chắc chắn"], "tien_nghi_che": ["Cơ sở hạ tầng cần cải thiện nhiều hơn"]}}
+{"id": "train_4203", "bang_chung": {"nhan_vien_che": ["Nhân viên chưa chủ động gợi ý dịch vụ với khách"], "an_uong_che": ["ít món đối với khách lưu trú nước ngoài", "Menu alacarte cần bổ sung thêm sự lựa chọn"]}}
+{"id": "train_4211", "bang_chung": {"nhan_vien_khen": ["Các bạn lễ tân hỗ trợ nhiệt tình, thân thiện"], "sach_se_khen": ["Sạch sẽ tiện nghi"], "vi_tri_khen": ["Vị trí gần trung tâm, đi lại thoải mái"], "phong_khen": ["View phòng siêu đẹp"], "tien_nghi_che": ["thang máy nhanh quá nên thi thoảng chóng mặt"]}}
+{"id": "train_4232", "bang_chung": {"nhan_vien_khen": ["Thân thiện"], "phong_che": ["Các thiết bị cũ kỹ", "vòi nước nóng chảy yếu, máy lạnh không điều khiển được hướng gió"]}}
+{"id": "train_4262", "bang_chung": {"phong_khen": ["Phòng đẹp"], "phong_che": ["vật dụng trong phòng không được đẹp", "Balcon không ra được, kính phòng bị nứt"], "an_uong_che": ["ăn sáng tất tệ, rất ít món và đồ ăn thì không ngon"]}}
+{"id": "train_4263", "bang_chung": {"gia_tri_che": ["đồ ăn ở đây quá mắc"]}}
+{"id": "train_4277", "bang_chung": {"vi_tri_khen": ["Biển rất đẹp"]}}
+{"id": "train_4288", "bang_chung": {"nhan_vien_khen": ["nhân viên phục vụ cũng khá tận tình chu đáo"], "sach_se_che": ["Vệ sinh không được sạch sẽ"], "vi_tri_che": ["vị trí xa trung tâm, chưa thuận tiện cho việc đi lại vui chơi"]}}
+{"id": "train_4301", "bang_chung": {"vi_tri_che": ["Biển rất động, sóng to, hầu như không tắm được ở biển", "vị trí cách khá xa trung tâm", "Không có hàng quán ăn gần khu vực khách sạn"], "phong_che": ["Phòng cách âm quá kém", "Vòi hoa sen nhà tắm đã hỏng"], "gia_tri_che": ["đồ ăn khách sạn giá thành đắt hơn nhiều lần giá chung"], "an_uong_che": ["đồ ăn thì không được ngon"]}}
+{"id": "train_4315", "bang_chung": {"sach_se_khen": ["Phòng tắm sạch sẽ"], "phong_khen": ["phòng thiết kế đẹp"], "phong_che": ["tắm và dầu gội chưa được tốt"]}}
+{"id": "train_4356", "bang_chung": {"nhan_vien_khen": ["cô chủ và mọi người thoải mái, thân thiện"], "sach_se_khen": ["Sạch sẽ"], "vi_tri_khen": ["gần biển"], "phong_che": ["Phòng hơi bé", "wc thoát nước chậm"]}}
+{"id": "train_4367", "bang_chung": {"vi_tri_khen": ["nằm trên mặt phố chính đối diện biển là điểm cộng lớn"], "vi_tri_che": ["biển sóng to nên chỉ có thể hít gió biển nhiều hơn tắm biển"], "gia_tri_khen": ["Giá cả phù hợp túi tiền"], "tien_nghi_khen": ["Sự thoải mái tiện nghi"]}}
+{"id": "train_4387", "bang_chung": {"sach_se_khen": ["Vệ sinh tốt"], "phong_khen": ["Giường thoải mái"]}}
+{"id": "train_4395", "bang_chung": {"nhan_vien_khen": ["nhân viên dễ thương"], "vi_tri_khen": ["KS gần trung tâm"], "gia_tri_khen": ["giá tốt"]}}
+{"id": "train_4433", "bang_chung": {"vi_tri_khen": ["Gần Vin", "biển đẹp khu food center"], "vi_tri_che": ["xa trung tâm"]}}
+{"id": "train_4435", "bang_chung": {"sach_se_che": ["Phòng giường còn bẩn bụi"], "phong_che": ["cách âm tệ", "Điều hoà phòng mình như bị hỏng rồi", "Ks khá cũ với trên hình"]}}
+{"id": "train_4453", "bang_chung": {"vi_tri_khen": ["vị trí thuận tiện"], "phong_khen": ["View đẹp"], "phong_che": ["Giường thì không còn chắc chắn", "sàn nhà thì các miếng gõ bị bung ra", "bồn tắm thì mất cái nút chặn nước"], "gia_tri_che": ["Chất lượng phòng tệ so với số tiền phải trả"]}}
+{"id": "train_4480", "bang_chung": {"phong_che": ["Phòng không đáng là phòng tốt nhất"]}}
+{"id": "train_4495", "bang_chung": {"nhan_vien_khen": ["Nhân viên nhiệt tình"], "vi_tri_khen": ["Vi trí trung tâm thành phố"], "phong_che": ["Phòng chật"], "gia_tri_che": ["Giá cao so với trang thiết bị"]}}
+{"id": "train_4503", "bang_chung": {"nhan_vien_khen": ["Nhân viên rất tuyệt vời", "được khách sạn cb bánh kem chúc mừng"]}}
+{"id": "train_4506", "bang_chung": {"vi_tri_khen": ["gần biển, đi bộ 5-10p là tới, xung quanh nhiều quán ăn, siêu thị mini"], "phong_che": ["sàn nhà tắm bị tràn nước"], "an_uong_che": ["ăn sáng đơn giản"], "tien_nghi_che": ["tiện nghi trong ks k còn mới"]}}
+{"id": "train_4515", "bang_chung": {"nhan_vien_khen": ["nhân viên thân thiện từ người bải vệ"], "vi_tri_khen": ["ngay trước sông [TEN], ở trung tâm"], "phong_khen": ["Phòng hiện đại"]}}
+{"id": "train_4517", "bang_chung": {"an_uong_che": ["Bữa sáng của khách sạn quá ít lựa chọn"]}}
+{"id": "train_4522", "bang_chung": {"phong_che": ["Phòng bình thường chật chội"], "an_uong_che": ["Lúc quảng cáo ghi tặng ăn sáng đến lại bảo không có"]}}
+{"id": "train_4546", "bang_chung": {"sach_se_khen": ["phòng sạch sẽ"], "vi_tri_khen": ["gần nơi tôi công tác"], "phong_khen": ["cảm thấy rất thoải mái"], "gia_tri_khen": ["Khách sạn giá rẻ"]}}
+{"id": "train_4571", "bang_chung": {"phong_che": ["phòng ngủ không thực sự đẹp"], "gia_tri_che": ["không thực sự đẹp và đáng tiền"], "tien_nghi_khen": ["Cảnh quan rất đẹp, có thêm dịch vụ onsen"]}}
+{"id": "train_4581", "bang_chung": {"nhan_vien_khen": ["nhân viên lễ tân thân thiện"], "an_uong_khen": ["bữa sáng ngon"]}}
+{"id": "train_4585", "bang_chung": {"nhan_vien_khen": ["Nhân viên phục vụ rất tuyệt vời"], "phong_khen": ["Phòng nghỉ rất tốt"]}}
+{"id": "train_4588", "bang_chung": {"nhan_vien_che": ["Phục vụ không tốt", "tự phải đem hành lý chứ không ai phụ giúp", "Nhân viên gặp khách không chào hỏi", "Nhận phòng 3 tiếng thì thật bất tiện"]}}
+{"id": "train_4602", "bang_chung": {"nhan_vien_khen": ["nhân viên vui vẻ, dịch vụ ok tuyệt vời"], "sach_se_khen": ["Sạch sẽ"]}}
+{"id": "train_4610", "bang_chung": {"nhan_vien_khen": ["Nhân viên rất ok", "nv đã hỗ trợ đổi phòng và nâng hạng phòng"], "sach_se_che": ["phòng có gián"], "vi_tri_khen": ["Vị trí trung tâm, gần biển Mỹ Khê"]}}
+{"id": "train_4632", "bang_chung": {"sach_se_khen": ["mới ,sạch sẽ", "sach se"], "sach_se_che": ["khăn tắm thì dơ , bị vàng ố và dính dơ"], "phong_khen": ["Phòng ốc ok, rộng rãi sach se , thoải mái"], "an_uong_che": ["Đồ ăn sáng thì ít , ko hợp khẩu vị gđ mình lắm", "Ít lựa chọn cho đồ ăn sáng"], "tien_nghi_khen": ["có hồ bơi bé mình rất thích"]}}
+{"id": "train_4668", "bang_chung": {"nhan_vien_che": ["Dịch vụ check in lâu", "đến 13:00 mới làm thủ tục xong", "gần 15:00 mới có phòng"]}}
+{"id": "train_4681", "bang_chung": {"nhan_vien_che": ["Các bạn báo chỉ có chuyến lúc 15h30p", "Mắc cười"], "tien_nghi_che": ["đề nghị ks bỏ ngay thông báo với khách xe đưa sân free"]}}

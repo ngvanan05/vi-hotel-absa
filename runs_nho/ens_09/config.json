@@ -1,0 +1,18 @@
+{
+  "name": "ens_09",
+  "ensemble_of": [
+    "phobert_la_e10_aug",
+    "xlmr_large_mean_e10",
+    "xlmr_large_la_e10",
+    "xlmr_large_la_e15_aug",
+    "xlmr_large_la_e15_s7",
+    "phobert_aq_e5_aug",
+    "phobert_la_e10_aug_full",
+    "xlmr_large_mean_e10_full",
+    "xlmr_large_la_e10_full",
+    "xlmr_large_la_e15_aug_full",
+    "xlmr_large_la_e15_s7_full",
+    "phobert_aq_e5_aug_full"
+  ],
+  "weights": "đều theo model; test của mỗi model = 0,5 bản 5 fold + 0,5 bản toàn bộ dữ liệu; OOF và ngưỡng chỉ từ bản 5 fold"
+}

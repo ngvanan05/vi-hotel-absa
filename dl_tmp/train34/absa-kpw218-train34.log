@@ -1,0 +1,13 @@
+[{"stream_name":"stdout","time":22.524470557,"data":"=== GPU 0: configs/qwen35_9b_r3_f0.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":209.545121301,"data":"=== GPU 0: configs/qwen35_9b_r3_f0.yaml kết thúc (mã 1)\n"}
+,{"stream_name":"stdout","time":209.545163433,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":209.545187044,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 6.81 MiB is free. Including non-PyTorch memory, this process has 14.55 GiB memory in use. Of the allocated memory 14.24 GiB is allocated by PyTorch, and 187.87 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":209.545199103,"data":"\n"}
+,{"stream_name":"stdout","time":209.54521832,"data":"Xong. Lỗi: ['configs/qwen35_9b_r3_f0.yaml']. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":211.834026898,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":211.83406192,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":212.097373256,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":212.097401182,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":212.912914379,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":213.993029328,"data":"[NbConvertApp] Writing 289323 bytes to __results__.html\n"}
+]

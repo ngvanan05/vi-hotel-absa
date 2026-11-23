@@ -1,0 +1,116 @@
+{
+  "fold": 2,
+  "best_f1": 0.9079226507977002,
+  "best_epoch": 15,
+  "train_seconds": 2186.4,
+  "test_infer_seconds": 8.133249044418335,
+  "peak_vram_gb": 11.589803695678711,
+  "peak_ram_gb": 7.967212677001953,
+  "log": [
+    {
+      "fold": 2,
+      "epoch": 1,
+      "loss": 0.5585,
+      "absa_f1": 0.8508,
+      "seconds": 146.0
+    },
+    {
+      "fold": 2,
+      "epoch": 2,
+      "loss": 0.2057,
+      "absa_f1": 0.8588,
+      "seconds": 146.9
+    },
+    {
+      "fold": 2,
+      "epoch": 3,
+      "loss": 0.1447,
+      "absa_f1": 0.8875,
+      "seconds": 146.8
+    },
+    {
+      "fold": 2,
+      "epoch": 4,
+      "loss": 0.1081,
+      "absa_f1": 0.8843,
+      "seconds": 146.5
+    },
+    {
+      "fold": 2,
+      "epoch": 5,
+      "loss": 0.0829,
+      "absa_f1": 0.8939,
+      "seconds": 145.4
+    },
+    {
+      "fold": 2,
+      "epoch": 6,
+      "loss": 0.0612,
+      "absa_f1": 0.8954,
+      "seconds": 145.5
+    },
+    {
+      "fold": 2,
+      "epoch": 7,
+      "loss": 0.046,
+      "absa_f1": 0.8954,
+      "seconds": 146.6
+    },
+    {
+      "fold": 2,
+      "epoch": 8,
+      "loss": 0.0363,
+      "absa_f1": 0.9046,
+      "seconds": 146.5
+    },
+    {
+      "fold": 2,
+      "epoch": 9,
+      "loss": 0.027,
+      "absa_f1": 0.9048,
+      "seconds": 145.8
+    },
+    {
+      "fold": 2,
+      "epoch": 10,
+      "loss": 0.0205,
+      "absa_f1": 0.9057,
+      "seconds": 145.5
+    },
+    {
+      "fold": 2,
+      "epoch": 11,
+      "loss": 0.0144,
+      "absa_f1": 0.9022,
+      "seconds": 144.6
+    },
+    {
+      "fold": 2,
+      "epoch": 12,
+      "loss": 0.0113,
+      "absa_f1": 0.903,
+      "seconds": 144.5
+    },
+    {
+      "fold": 2,
+      "epoch": 13,
+      "loss": 0.0068,
+      "absa_f1": 0.9074,
+      "seconds": 145.4
+    },
+    {
+      "fold": 2,
+      "epoch": 14,
+      "loss": 0.0054,
+      "absa_f1": 0.9079,
+      "seconds": 145.6
+    },
+    {
+      "fold": 2,
+      "epoch": 15,
+      "loss": 0.0044,
+      "absa_f1": 0.9079,
+      "seconds": 144.8
+    }
+  ]
+}

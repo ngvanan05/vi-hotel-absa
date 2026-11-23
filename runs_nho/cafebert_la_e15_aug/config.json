@@ -1,0 +1,18 @@
+{
+  "name": "cafebert_la_e15_aug",
+  "backbone": "uitnlp/CafeBERT",
+  "head": "label_attention",
+  "max_len": 256,
+  "batch_size": 8,
+  "grad_accum": 2,
+  "epochs": 15,
+  "patience": 3,
+  "lr_encoder": 1e-05,
+  "lr_head": 0.001,
+  "warmup": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "seed": 42,
+  "segment": false,
+  "extra": "du_lieu_them.csv"
+}

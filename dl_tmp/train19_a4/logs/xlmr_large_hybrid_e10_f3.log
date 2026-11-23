@@ -1,0 +1,134 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Dữ liệu thêm: 1920 dòng từ ['du_lieu_them.csv', 'du_lieu_them_tonghop_abd.csv'] (333 câu tổng hợp)
+Lai — mệnh đề: {'mệnh_đề': 20828, 'TB_mệnh_đề/review': 4.44, 'ô_dương_định_vị': '13452/13512', 'review_không_train': 12}
+Lai — đơn vị train: 6608 review (gồm dữ liệu thêm) + 20828 mệnh đề; test: 732 review + 3372 mệnh đề
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 225/391 [00:00<00:00, 2248.04it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2252.90it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+/tmp/absa_code/src/hybrid.py:132: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 0 epoch 1: loss 0.3595 | F1 TB 0.8526 (review 0.8452, mệnh đề 0.8444) | 566s
+fold 0 epoch 2: loss 0.1401 | F1 TB 0.8847 (review 0.8836, mệnh đề 0.8631) | 566s
+fold 0 epoch 3: loss 0.1044 | F1 TB 0.9089 (review 0.9030, mệnh đề 0.8932) | 567s
+fold 0 epoch 4: loss 0.0831 | F1 TB 0.9005 (review 0.8986, mệnh đề 0.8819) | 565s
+fold 0 epoch 5: loss 0.0684 | F1 TB 0.9044 (review 0.9008, mệnh đề 0.8849) | 566s
+fold 0 epoch 6: loss 0.0535 | F1 TB 0.9009 (review 0.8999, mệnh đề 0.8853) | 565s
+fold 0: dừng sớm ở epoch 6
+fold 0: tốt nhất 0.9089 (epoch 3) | 56.6 phút | VRAM đỉnh 10.98 GB
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 193/391 [00:00<00:00, 1923.50it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2978.92it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/hybrid.py:132: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 1 epoch 1: loss 0.3382 | F1 TB 0.8718 (review 0.8648, mệnh đề 0.8593) | 568s
+fold 1 epoch 2: loss 0.1309 | F1 TB 0.8796 (review 0.8857, mệnh đề 0.8668) | 570s
+fold 1 epoch 3: loss 0.0961 | F1 TB 0.8947 (review 0.8999, mệnh đề 0.8760) | 570s
+fold 1 epoch 4: loss 0.0742 | F1 TB 0.9030 (review 0.9061, mệnh đề 0.8814) | 569s
+fold 1 epoch 5: loss 0.0577 | F1 TB 0.9045 (review 0.9052, mệnh đề 0.8808) | 570s
+fold 1 epoch 6: loss 0.0460 | F1 TB 0.9057 (review 0.9073, mệnh đề 0.8820) | 570s
+fold 1 epoch 7: loss 0.0353 | F1 TB 0.9083 (review 0.9098, mệnh đề 0.8831) | 569s
+fold 1 epoch 8: loss 0.0292 | F1 TB 0.9047 (review 0.9057, mệnh đề 0.8899) | 570s
+fold 1 epoch 9: loss 0.0233 | F1 TB 0.9094 (review 0.9089, mệnh đề 0.8866) | 569s
+fold 1 epoch 10: loss 0.0184 | F1 TB 0.9090 (review 0.9101, mệnh đề 0.8892) | 569s
+fold 1: tốt nhất 0.9094 (epoch 9) | 94.9 phút | VRAM đỉnh 10.98 GB
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 305/391 [00:00<00:00, 3049.12it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 3681.72it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/hybrid.py:132: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 2 epoch 1: loss 0.3303 | F1 TB 0.8497 (review 0.8328, mệnh đề 0.8421) | 562s
+fold 2 epoch 2: loss 0.1342 | F1 TB 0.8792 (review 0.8805, mệnh đề 0.8603) | 564s
+fold 2 epoch 3: loss 0.0999 | F1 TB 0.8935 (review 0.8969, mệnh đề 0.8781) | 565s
+fold 2 epoch 4: loss 0.0762 | F1 TB 0.9075 (review 0.9043, mệnh đề 0.8921) | 564s
+fold 2 epoch 5: loss 0.0598 | F1 TB 0.9042 (review 0.9091, mệnh đề 0.8819) | 566s
+fold 2 epoch 6: loss 0.0461 | F1 TB 0.9062 (review 0.9106, mệnh đề 0.8901) | 565s
+fold 2 epoch 7: loss 0.0377 | F1 TB 0.9077 (review 0.9094, mệnh đề 0.8921) | 566s
+fold 2 epoch 8: loss 0.0295 | F1 TB 0.9076 (review 0.9086, mệnh đề 0.8933) | 565s
+fold 2 epoch 9: loss 0.0232 | F1 TB 0.9096 (review 0.9056, mệnh đề 0.8953) | 565s
+fold 2 epoch 10: loss 0.0191 | F1 TB 0.9127 (review 0.9095, mệnh đề 0.8967) | 565s
+fold 2: tốt nhất 0.9127 (epoch 10) | 94.1 phút | VRAM đỉnh 10.98 GB
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 213/391 [00:00<00:00, 2128.73it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2471.07it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/hybrid.py:132: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 3 epoch 1: loss 0.3159 | F1 TB 0.8641 (review 0.8624, mệnh đề 0.8474) | 566s
+fold 3 epoch 2: loss 0.1332 | F1 TB 0.8807 (review 0.8797, mệnh đề 0.8623) | 568s
+fold 3 epoch 3: loss 0.0959 | F1 TB 0.8909 (review 0.8933, mệnh đề 0.8708) | 567s
+fold 3 epoch 4: loss 0.0752 | F1 TB 0.9022 (review 0.9001, mệnh đề 0.8868) | 568s
+fold 3 epoch 5: loss 0.0597 | F1 TB 0.9067 (review 0.9002, mệnh đề 0.8851) | 570s
+fold 3 epoch 6: loss 0.0470 | F1 TB 0.9132 (review 0.9093, mệnh đề 0.8948) | 568s
+fold 3 epoch 7: loss 0.0369 | F1 TB 0.9113 (review 0.9118, mệnh đề 0.8968) | 569s
+fold 3 epoch 8: loss 0.0299 | F1 TB 0.9105 (review 0.9105, mệnh đề 0.8926) | 569s
+fold 3 epoch 9: loss 0.0242 | F1 TB 0.9073 (review 0.9096, mệnh đề 0.8923) | 568s
+fold 3: dừng sớm ở epoch 9
+fold 3: tốt nhất 0.9132 (epoch 6) | 85.2 phút | VRAM đỉnh 11.01 GB
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 250/391 [00:00<00:00, 2497.65it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 3645.26it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/hybrid.py:132: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 4 epoch 1: loss 0.3233 | F1 TB 0.8513 (review 0.8384, mệnh đề 0.8332) | 565s
+fold 4 epoch 2: loss 0.1358 | F1 TB 0.8990 (review 0.8952, mệnh đề 0.8832) | 566s
+fold 4 epoch 3: loss 0.0953 | F1 TB 0.9053 (review 0.8986, mệnh đề 0.8959) | 566s
+fold 4 epoch 4: loss 0.0739 | F1 TB 0.9157 (review 0.9061, mệnh đề 0.8980) | 565s
+fold 4 epoch 5: loss 0.0566 | F1 TB 0.9188 (review 0.9133, mệnh đề 0.9002) | 568s
+fold 4 epoch 6: loss 0.0441 | F1 TB 0.9151 (review 0.9131, mệnh đề 0.8980) | 567s
+fold 4 epoch 7: loss 0.0356 | F1 TB 0.9143 (review 0.9101, mệnh đề 0.8973) | 567s
+fold 4 epoch 8: loss 0.0265 | F1 TB 0.9150 (review 0.9142, mệnh đề 0.9039) | 565s
+fold 4: dừng sớm ở epoch 8
+fold 4: tốt nhất 0.9188 (epoch 5) | 75.5 phút | VRAM đỉnh 10.98 GB
+
+CV ABSA-F1 0.9151  CI95 [0.9101, 0.9202]
+Điểm fold: [0.9151, 0.917, 0.9118, 0.9132, 0.9188] (độ lệch chuẩn 0.0025)
+F1 khen 0.9470 | F1 chê 0.8833
+CV mô phỏng ít chê hơn: {'che_0.7': 0.9101, 'che_0.5': 0.9032}
+Nhãn yếu: vi_tri_che=0.825;gia_tri_che=0.844;tien_nghi_khen=0.849;tien_nghi_che=0.856
+Tổng thời gian train: 449.0 phút | suy luận test: 97s
+VRAM đỉnh 11.01 GB | RAM đỉnh 8.08 GB

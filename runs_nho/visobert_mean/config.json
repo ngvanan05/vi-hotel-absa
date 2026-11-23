@@ -1,0 +1,16 @@
+{
+  "name": "visobert_mean",
+  "backbone": "uitnlp/visobert",
+  "head": "mean",
+  "max_len": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "epochs": 5,
+  "patience": 2,
+  "lr_encoder": 2e-05,
+  "lr_head": 0.001,
+  "warmup": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "seed": 42
+}

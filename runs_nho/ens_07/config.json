@@ -1,0 +1,15 @@
+{
+  "name": "ens_07",
+  "ensemble_of": [
+    "phobert_la_e10",
+    "xlmr_large_mean_e10",
+    "xlmr_large_la_e10",
+    "xlmr_large_la_e15",
+    "xlmr_large_la_e15_s7",
+    "phobert_aq_e5",
+    "phobert_la_e10_aug",
+    "phobert_aq_e5_aug",
+    "xlmr_large_la_e15_aug"
+  ],
+  "weights": "đều"
+}

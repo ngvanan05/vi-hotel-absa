@@ -1,0 +1,38 @@
+[{"stream_name":"stdout","time":19.206969095,"data":"=== GPU 0: configs/phobert_la_e10_clause.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":19.207334336,"data":"=== GPU 1: configs/phobert_la_e10_clause_ctx.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":4694.182917739,"data":"=== GPU 0: configs/phobert_la_e10_clause.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":4694.182967719,"data":"fold 4 epoch 8: loss 0.0383 | ABSA-F1 0.8440 | 97s\n"}
+,{"stream_name":"stdout","time":4694.182974063,"data":"fold 4 epoch 9: loss 0.0335 | ABSA-F1 0.8399 | 98s\n"}
+,{"stream_name":"stdout","time":4694.182979084,"data":"fold 4 epoch 10: loss 0.0285 | ABSA-F1 0.8440 | 97s\n"}
+,{"stream_name":"stdout","time":4694.18298425,"data":"fold 4: dừng sớm ở epoch 10\n"}
+,{"stream_name":"stdout","time":4694.182989543,"data":"fold 4: tốt nhất 0.8446 (epoch 7) | 16.2 phút | VRAM đỉnh 2.56 GB\n"}
+,{"stream_name":"stdout","time":4694.18299472,"data":"CV ABSA-F1 0.8418  CI95 [0.8358, 0.8479]\n"}
+,{"stream_name":"stdout","time":4694.182999609,"data":"Điểm fold: [0.8464, 0.8382, 0.8413, 0.8399, 0.8446] (độ lệch chuẩn 0.0030)\n"}
+,{"stream_name":"stdout","time":4694.183004581,"data":"F1 khen 0.8976 | F1 chê 0.7860\n"}
+,{"stream_name":"stdout","time":4694.183009467,"data":"CV mô phỏng ít chê hơn: {'che_0.7': 0.8405, 'che_0.5': 0.8354}\n"}
+,{"stream_name":"stdout","time":4694.183014701,"data":"Nhãn yếu: vi_tri_che=0.675;nhan_vien_che=0.741;gia_tri_che=0.742;tien_nghi_khen=0.754\n"}
+,{"stream_name":"stdout","time":4694.183019921,"data":"Tổng thời gian train: 76.2 phút | suy luận test: 13s\n"}
+,{"stream_name":"stdout","time":4694.183024756,"data":"VRAM đỉnh 2.56 GB | RAM đỉnh 3.13 GB\n"}
+,{"stream_name":"stdout","time":4694.183029887,"data":"\n"}
+,{"stream_name":"stdout","time":6764.720465044,"data":"=== GPU 1: configs/phobert_la_e10_clause_ctx.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":6764.720511185,"data":"fold 4 epoch 7: loss 0.0324 | ABSA-F1 0.8531 | 128s\n"}
+,{"stream_name":"stdout","time":6764.720515663,"data":"fold 4 epoch 8: loss 0.0259 | ABSA-F1 0.8547 | 128s\n"}
+,{"stream_name":"stdout","time":6764.720518593,"data":"fold 4 epoch 9: loss 0.0206 | ABSA-F1 0.8554 | 128s\n"}
+,{"stream_name":"stdout","time":6764.720521468,"data":"fold 4 epoch 10: loss 0.0174 | ABSA-F1 0.8592 | 128s\n"}
+,{"stream_name":"stdout","time":6764.72052444,"data":"fold 4: tốt nhất 0.8592 (epoch 10) | 21.4 phút | VRAM đỉnh 3.31 GB\n"}
+,{"stream_name":"stdout","time":6764.72052768,"data":"CV ABSA-F1 0.8614  CI95 [0.8552, 0.8675]\n"}
+,{"stream_name":"stdout","time":6764.720530641,"data":"Điểm fold: [0.8759, 0.8567, 0.8502, 0.8671, 0.8592] (độ lệch chuẩn 0.0089)\n"}
+,{"stream_name":"stdout","time":6764.720533668,"data":"F1 khen 0.9177 | F1 chê 0.8051\n"}
+,{"stream_name":"stdout","time":6764.720536661,"data":"CV mô phỏng ít chê hơn: {'che_0.7': 0.8591, 'che_0.5': 0.8536}\n"}
+,{"stream_name":"stdout","time":6764.720539674,"data":"Nhãn yếu: vi_tri_che=0.714;gia_tri_che=0.753;nhan_vien_che=0.769;tien_nghi_che=0.809\n"}
+,{"stream_name":"stdout","time":6764.720547191,"data":"Tổng thời gian train: 107.8 phút | suy luận test: 78s\n"}
+,{"stream_name":"stdout","time":6764.720550317,"data":"VRAM đỉnh 3.31 GB | RAM đỉnh 3.13 GB\n"}
+,{"stream_name":"stdout","time":6764.720553301,"data":"\n"}
+,{"stream_name":"stdout","time":6764.720621736,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":6766.759680525,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6766.759706439,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6767.042658164,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6767.042685234,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6767.815330144,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6768.776531038,"data":"[NbConvertApp] Writing 289253 bytes to __results__.html\n"}
+]

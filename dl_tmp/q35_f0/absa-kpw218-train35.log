@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":20.092827775,"data":"=== GPU 0: configs/qwen35_9b_r3_f0.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":28711.598872404,"data":"=== GPU 0: configs/qwen35_9b_r3_f0.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":28711.599059018,"data":"fold 0 epoch 1: loss 0.4046 | ABSA-F1 0.7935 | 4765s\n"}
+,{"stream_name":"stdout","time":28711.599071233,"data":"fold 0 epoch 2: loss 0.1299 | ABSA-F1 0.8933 | 4738s\n"}
+,{"stream_name":"stdout","time":28711.599076425,"data":"fold 0 epoch 3: loss 0.0690 | ABSA-F1 0.8884 | 4730s\n"}
+,{"stream_name":"stdout","time":28711.599081311,"data":"fold 0 epoch 4: loss 0.0313 | ABSA-F1 0.9078 | 4710s\n"}
+,{"stream_name":"stdout","time":28711.599085905,"data":"fold 0 epoch 5: loss 0.0089 | ABSA-F1 0.9179 | 4697s\n"}
+,{"stream_name":"stdout","time":28711.599090888,"data":"fold 0 epoch 6: loss 0.0026 | ABSA-F1 0.9145 | 4693s\n"}
+,{"stream_name":"stdout","time":28711.599095667,"data":"fold 0: tốt nhất 0.9179 (epoch 5) | 472.2 phút | VRAM đỉnh 9.58 GB | RAM đỉnh 17.08 GB\n"}
+,{"stream_name":"stdout","time":28711.599101403,"data":"\n"}
+,{"stream_name":"stdout","time":28711.599109127,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":28713.824833147,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":28713.824860718,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":28714.106606119,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":28714.106631742,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":28714.90410644,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":28715.974562928,"data":"[NbConvertApp] Writing 289557 bytes to __results__.html\n"}
+]

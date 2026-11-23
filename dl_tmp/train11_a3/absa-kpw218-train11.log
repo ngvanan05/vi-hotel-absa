@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":20.168709685,"data":"=== GPU 0: configs/xlmr_large_la_e15_aug_s21_320.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":10206.375761325,"data":"=== GPU 0: configs/xlmr_large_la_e15_aug_s21_320.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":10206.375834604,"data":"fold 4 epoch 10: loss 0.0209 | ABSA-F1 0.9101 | 143s\n"}
+,{"stream_name":"stdout","time":10206.375842198,"data":"fold 4 epoch 11: loss 0.0161 | ABSA-F1 0.9088 | 143s\n"}
+,{"stream_name":"stdout","time":10206.375846959,"data":"fold 4 epoch 12: loss 0.0114 | ABSA-F1 0.9050 | 142s\n"}
+,{"stream_name":"stdout","time":10206.375851516,"data":"fold 4: dừng sớm ở epoch 12\n"}
+,{"stream_name":"stdout","time":10206.375856195,"data":"fold 4: tốt nhất 0.9107 (epoch 9) | 28.7 phút | VRAM đỉnh 11.55 GB | RAM đỉnh 7.97 GB\n"}
+,{"stream_name":"stdout","time":10206.375860552,"data":"CV ABSA-F1 0.9102  CI95 [0.9047, 0.9153]\n"}
+,{"stream_name":"stdout","time":10206.375864935,"data":"Điểm fold: [0.915, 0.9109, 0.9079, 0.9066, 0.9107] (độ lệch chuẩn 0.0029)\n"}
+,{"stream_name":"stdout","time":10206.375868926,"data":"F1 khen 0.9445 | F1 chê 0.8760\n"}
+,{"stream_name":"stdout","time":10206.3758734,"data":"CV mô phỏng ít chê hơn: {'che_0.7': 0.9062, 'che_0.5': 0.9001}\n"}
+,{"stream_name":"stdout","time":10206.375877778,"data":"Nhãn yếu: gia_tri_che=0.829;vi_tri_che=0.841;tien_nghi_che=0.841;tien_nghi_khen=0.843\n"}
+,{"stream_name":"stdout","time":10206.375882379,"data":"Tổng thời gian train: 166.1 phút | suy luận test: 41s\n"}
+,{"stream_name":"stdout","time":10206.375886994,"data":"VRAM đỉnh 11.59 GB | RAM đỉnh 7.97 GB\n"}
+,{"stream_name":"stdout","time":10206.375891871,"data":"\n"}
+,{"stream_name":"stdout","time":10206.376007886,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":10208.537518503,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10208.537550422,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10208.850717781,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10208.850746493,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10209.617138166,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10210.587332518,"data":"[NbConvertApp] Writing 289184 bytes to __results__.html\n"}
+]

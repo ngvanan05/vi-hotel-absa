@@ -1,0 +1,6 @@
+bắt đầu 07:45
+{'device': 'cuda', 'max_abs_diff': 4.649162292480469e-05, 'changed_cells': 0}
+File hợp lệ, có thể nộp.
+CV ngưỡng 0,5: 0.7271 | CV ngưỡng tối ưu theo nested: 0.9138
+ngưỡng nested: ens_03 0.9138 | ens_02 0.9098 | P(A > B) = 1.000 | hiệu CI95 [+0.0013, +0.0067]
+xong 07:47

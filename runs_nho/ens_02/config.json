@@ -1,0 +1,8 @@
+{
+  "name": "ens_02",
+  "ensemble_of": [
+    "phobert_la_e10",
+    "xlmr_large_mean_e10"
+  ],
+  "weights": "đều"
+}

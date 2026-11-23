@@ -1,0 +1,169 @@
+Dữ liệu thêm: 1587 dòng từ ['du_lieu_them.csv'] (0 câu tổng hợp)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  61%|██████    | 237/391 [00:00<00:00, 2352.12it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2418.64it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+/tmp/absa_code/src/train.py:427: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 0 epoch 1: loss 0.5949 | ABSA-F1 0.8311 | 145s
+fold 0 epoch 2: loss 0.2071 | ABSA-F1 0.8543 | 144s
+fold 0 epoch 3: loss 0.1439 | ABSA-F1 0.8904 | 144s
+fold 0 epoch 4: loss 0.1067 | ABSA-F1 0.8995 | 144s
+fold 0 epoch 5: loss 0.0810 | ABSA-F1 0.8900 | 143s
+fold 0 epoch 6: loss 0.0608 | ABSA-F1 0.9025 | 143s
+fold 0 epoch 7: loss 0.0474 | ABSA-F1 0.8979 | 143s
+fold 0 epoch 8: loss 0.0359 | ABSA-F1 0.9068 | 143s
+fold 0 epoch 9: loss 0.0287 | ABSA-F1 0.9119 | 144s
+fold 0 epoch 10: loss 0.0226 | ABSA-F1 0.9097 | 143s
+fold 0 epoch 11: loss 0.0172 | ABSA-F1 0.9110 | 143s
+fold 0 epoch 12: loss 0.0137 | ABSA-F1 0.9124 | 143s
+fold 0 epoch 13: loss 0.0086 | ABSA-F1 0.9132 | 143s
+fold 0 epoch 14: loss 0.0070 | ABSA-F1 0.9123 | 143s
+fold 0 epoch 15: loss 0.0047 | ABSA-F1 0.9133 | 143s
+fold 0: tốt nhất 0.9133 (epoch 15) | 35.8 phút | VRAM đỉnh 11.54 GB | RAM đỉnh 7.87 GB
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 263/391 [00:00<00:00, 2628.96it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2700.43it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/train.py:427: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 1 epoch 1: loss 0.5983 | ABSA-F1 0.8182 | 142s
+fold 1 epoch 2: loss 0.2093 | ABSA-F1 0.8765 | 143s
+fold 1 epoch 3: loss 0.1448 | ABSA-F1 0.8923 | 143s
+fold 1 epoch 4: loss 0.1095 | ABSA-F1 0.9036 | 143s
+fold 1 epoch 5: loss 0.0844 | ABSA-F1 0.9027 | 143s
+fold 1 epoch 6: loss 0.0629 | ABSA-F1 0.9086 | 143s
+fold 1 epoch 7: loss 0.0480 | ABSA-F1 0.9072 | 143s
+fold 1 epoch 8: loss 0.0383 | ABSA-F1 0.9029 | 143s
+fold 1 epoch 9: loss 0.0274 | ABSA-F1 0.9106 | 144s
+fold 1 epoch 10: loss 0.0192 | ABSA-F1 0.9148 | 143s
+fold 1 epoch 11: loss 0.0153 | ABSA-F1 0.9138 | 143s
+fold 1 epoch 12: loss 0.0085 | ABSA-F1 0.9144 | 143s
+fold 1 epoch 13: loss 0.0091 | ABSA-F1 0.9126 | 143s
+fold 1: dừng sớm ở epoch 13
+fold 1: tốt nhất 0.9148 (epoch 10) | 31.0 phút | VRAM đỉnh 11.56 GB | RAM đỉnh 7.87 GB
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 266/391 [00:00<00:00, 2623.34it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2894.20it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/train.py:427: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 2 epoch 1: loss 0.5584 | ABSA-F1 0.8112 | 142s
+fold 2 epoch 2: loss 0.2078 | ABSA-F1 0.8471 | 142s
+fold 2 epoch 3: loss 0.1508 | ABSA-F1 0.8877 | 143s
+fold 2 epoch 4: loss 0.1070 | ABSA-F1 0.8957 | 143s
+fold 2 epoch 5: loss 0.0802 | ABSA-F1 0.8840 | 143s
+fold 2 epoch 6: loss 0.0625 | ABSA-F1 0.8985 | 143s
+fold 2 epoch 7: loss 0.0470 | ABSA-F1 0.8970 | 142s
+fold 2 epoch 8: loss 0.0341 | ABSA-F1 0.8994 | 143s
+fold 2 epoch 9: loss 0.0277 | ABSA-F1 0.9076 | 143s
+fold 2 epoch 10: loss 0.0232 | ABSA-F1 0.9069 | 142s
+fold 2 epoch 11: loss 0.0155 | ABSA-F1 0.9051 | 143s
+fold 2 epoch 12: loss 0.0115 | ABSA-F1 0.9088 | 143s
+fold 2 epoch 13: loss 0.0077 | ABSA-F1 0.9090 | 142s
+fold 2 epoch 14: loss 0.0049 | ABSA-F1 0.9097 | 143s
+fold 2 epoch 15: loss 0.0053 | ABSA-F1 0.9096 | 143s
+fold 2: tốt nhất 0.9097 (epoch 14) | 35.7 phút | VRAM đỉnh 11.59 GB | RAM đỉnh 7.87 GB
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 4230.45it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/train.py:427: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 3 epoch 1: loss 0.6204 | ABSA-F1 0.7947 | 142s
+fold 3 epoch 2: loss 0.2083 | ABSA-F1 0.8741 | 143s
+fold 3 epoch 3: loss 0.1507 | ABSA-F1 0.8863 | 143s
+fold 3 epoch 4: loss 0.1111 | ABSA-F1 0.8945 | 143s
+fold 3 epoch 5: loss 0.0874 | ABSA-F1 0.9038 | 143s
+fold 3 epoch 6: loss 0.0675 | ABSA-F1 0.9012 | 143s
+fold 3 epoch 7: loss 0.0545 | ABSA-F1 0.9104 | 143s
+fold 3 epoch 8: loss 0.0388 | ABSA-F1 0.9068 | 143s
+fold 3 epoch 9: loss 0.0309 | ABSA-F1 0.9105 | 143s
+fold 3 epoch 10: loss 0.0230 | ABSA-F1 0.9068 | 142s
+fold 3 epoch 11: loss 0.0166 | ABSA-F1 0.9100 | 143s
+fold 3 epoch 12: loss 0.0132 | ABSA-F1 0.9106 | 143s
+fold 3 epoch 13: loss 0.0096 | ABSA-F1 0.9086 | 143s
+fold 3 epoch 14: loss 0.0080 | ABSA-F1 0.9101 | 143s
+fold 3 epoch 15: loss 0.0079 | ABSA-F1 0.9105 | 142s
+fold 3: dừng sớm ở epoch 15
+fold 3: tốt nhất 0.9106 (epoch 12) | 35.7 phút | VRAM đỉnh 11.55 GB | RAM đỉnh 7.87 GB
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 193/391 [00:00<00:00, 1928.41it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 3586.93it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-large
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/train.py:427: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 4 epoch 1: loss 0.6093 | ABSA-F1 0.8108 | 142s
+fold 4 epoch 2: loss 0.2111 | ABSA-F1 0.8678 | 142s
+fold 4 epoch 3: loss 0.1506 | ABSA-F1 0.8791 | 143s
+fold 4 epoch 4: loss 0.1109 | ABSA-F1 0.8853 | 143s
+fold 4 epoch 5: loss 0.0873 | ABSA-F1 0.9027 | 143s
+fold 4 epoch 6: loss 0.0666 | ABSA-F1 0.9051 | 143s
+fold 4 epoch 7: loss 0.0489 | ABSA-F1 0.9021 | 143s
+fold 4 epoch 8: loss 0.0364 | ABSA-F1 0.9034 | 143s
+fold 4 epoch 9: loss 0.0281 | ABSA-F1 0.9055 | 142s
+fold 4 epoch 10: loss 0.0220 | ABSA-F1 0.9117 | 143s
+fold 4 epoch 11: loss 0.0160 | ABSA-F1 0.9056 | 143s
+fold 4 epoch 12: loss 0.0112 | ABSA-F1 0.9101 | 142s
+fold 4 epoch 13: loss 0.0090 | ABSA-F1 0.9117 | 142s
+fold 4: dừng sớm ở epoch 13
+Traceback (most recent call last):
+  File "/tmp/absa_code/scripts/train.py", line 28, in <module>
+    run(cfg, folds=args.folds, limit=args.limit)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/absa_code/src/train.py", line 660, in run
+    train_fold(cfg, k, df, fold, test_ids, tok, run_dir, device, extra, extra_fold)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/absa_code/src/train.py", line 483, in train_fold
+    save_file({k: v for k, v in best_state.items() if not k.startswith("token_head.")}, run_dir / "weights" / f"fold{fold_id}.safetensors")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/safetensors/torch.py", line 323, in save_file
+    serialize_file(
+    ~~~~~~~~~~~~~~^
+        _flatten_as_ptr(tensors, keep_references_alive), filename, metadata=metadata
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+safetensors._safetensors_rust.SafetensorError: Error while serializing: I/O error: No space left on device (os error 28)

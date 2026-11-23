@@ -1,0 +1,171 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+R4 mệnh đề: {'mệnh_đề': 20828, 'TB_mệnh_đề/review': 4.44, 'ô_dương_định_vị': '13452/13512', 'review_không_train': 12}
+R4 test: 3372 mệnh đề
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:27,  7.10it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 446.92it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+lm_predictions.lm_head.dense.weight        | UNEXPECTED |  | 
+mask_predictions.dense.weight              | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED |  | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED |  | 
+mask_predictions.classifier.bias           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias                | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED |  | 
+mask_predictions.classifier.weight         | UNEXPECTED |  | 
+mask_predictions.dense.bias                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/clause.py:204: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 0 epoch 1: loss 0.3551 | ABSA-F1 0.7854 | 201s
+fold 0 epoch 2: loss 0.1618 | ABSA-F1 0.8280 | 199s
+fold 0 epoch 3: loss 0.1230 | ABSA-F1 0.8501 | 200s
+fold 0 epoch 4: loss 0.0992 | ABSA-F1 0.8557 | 200s
+fold 0 epoch 5: loss 0.0795 | ABSA-F1 0.8577 | 200s
+fold 0 epoch 6: loss 0.0640 | ABSA-F1 0.8659 | 199s
+fold 0 epoch 7: loss 0.0508 | ABSA-F1 0.8664 | 200s
+fold 0 epoch 8: loss 0.0397 | ABSA-F1 0.8699 | 200s
+fold 0 epoch 9: loss 0.0313 | ABSA-F1 0.8754 | 199s
+fold 0 epoch 10: loss 0.0252 | ABSA-F1 0.8753 | 199s
+fold 0: tốt nhất 0.8754 (epoch 9) | 33.3 phút | VRAM đỉnh 5.32 GB
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:25,  7.65it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 494.93it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+lm_predictions.lm_head.dense.weight        | UNEXPECTED |  | 
+mask_predictions.dense.weight              | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED |  | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED |  | 
+mask_predictions.classifier.bias           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias                | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED |  | 
+mask_predictions.classifier.weight         | UNEXPECTED |  | 
+mask_predictions.dense.bias                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/clause.py:204: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 1 epoch 1: loss 0.3524 | ABSA-F1 0.7728 | 201s
+fold 1 epoch 2: loss 0.1655 | ABSA-F1 0.8261 | 201s
+fold 1 epoch 3: loss 0.1275 | ABSA-F1 0.8344 | 201s
+fold 1 epoch 4: loss 0.1023 | ABSA-F1 0.8542 | 200s
+fold 1 epoch 5: loss 0.0839 | ABSA-F1 0.8533 | 201s
+fold 1 epoch 6: loss 0.0694 | ABSA-F1 0.8572 | 201s
+fold 1 epoch 7: loss 0.0560 | ABSA-F1 0.8591 | 201s
+fold 1 epoch 8: loss 0.0447 | ABSA-F1 0.8645 | 201s
+fold 1 epoch 9: loss 0.0359 | ABSA-F1 0.8702 | 201s
+fold 1 epoch 10: loss 0.0300 | ABSA-F1 0.8721 | 201s
+fold 1: tốt nhất 0.8721 (epoch 10) | 33.5 phút | VRAM đỉnh 5.32 GB
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:24,  8.12it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 524.14it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+lm_predictions.lm_head.dense.weight        | UNEXPECTED |  | 
+mask_predictions.dense.weight              | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED |  | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED |  | 
+mask_predictions.classifier.bias           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias                | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED |  | 
+mask_predictions.classifier.weight         | UNEXPECTED |  | 
+mask_predictions.dense.bias                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/clause.py:204: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 2 epoch 1: loss 0.3631 | ABSA-F1 0.7895 | 198s
+fold 2 epoch 2: loss 0.1615 | ABSA-F1 0.8176 | 198s
+fold 2 epoch 3: loss 0.1243 | ABSA-F1 0.8199 | 199s
+fold 2 epoch 4: loss 0.0995 | ABSA-F1 0.8544 | 198s
+fold 2 epoch 5: loss 0.0826 | ABSA-F1 0.8494 | 198s
+fold 2 epoch 6: loss 0.0660 | ABSA-F1 0.8646 | 199s
+fold 2 epoch 7: loss 0.0527 | ABSA-F1 0.8694 | 199s
+fold 2 epoch 8: loss 0.0425 | ABSA-F1 0.8683 | 201s
+fold 2 epoch 9: loss 0.0333 | ABSA-F1 0.8675 | 202s
+fold 2 epoch 10: loss 0.0279 | ABSA-F1 0.8740 | 203s
+fold 2: tốt nhất 0.8740 (epoch 10) | 33.3 phút | VRAM đỉnh 5.31 GB
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:24,  7.93it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 512.76it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+lm_predictions.lm_head.dense.weight        | UNEXPECTED |  | 
+mask_predictions.dense.weight              | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED |  | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED |  | 
+mask_predictions.classifier.bias           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias                | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED |  | 
+mask_predictions.classifier.weight         | UNEXPECTED |  | 
+mask_predictions.dense.bias                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/clause.py:204: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 3 epoch 1: loss 0.3512 | ABSA-F1 0.7788 | 205s
+fold 3 epoch 2: loss 0.1636 | ABSA-F1 0.8304 | 204s
+fold 3 epoch 3: loss 0.1265 | ABSA-F1 0.8366 | 202s
+fold 3 epoch 4: loss 0.1017 | ABSA-F1 0.8550 | 202s
+fold 3 epoch 5: loss 0.0846 | ABSA-F1 0.8596 | 203s
+fold 3 epoch 6: loss 0.0673 | ABSA-F1 0.8610 | 202s
+fold 3 epoch 7: loss 0.0540 | ABSA-F1 0.8588 | 203s
+fold 3 epoch 8: loss 0.0430 | ABSA-F1 0.8652 | 204s
+fold 3 epoch 9: loss 0.0352 | ABSA-F1 0.8695 | 205s
+fold 3 epoch 10: loss 0.0280 | ABSA-F1 0.8694 | 205s
+fold 3: tốt nhất 0.8695 (epoch 9) | 33.9 phút | VRAM đỉnh 5.31 GB
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:24,  8.07it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 521.11it/s]
+[transformers] [1mDebertaV2Model LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+lm_predictions.lm_head.dense.weight        | UNEXPECTED |  | 
+mask_predictions.dense.weight              | UNEXPECTED |  | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED |  | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED |  | 
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED |  | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED |  | 
+mask_predictions.classifier.bias           | UNEXPECTED |  | 
+lm_predictions.lm_head.bias                | UNEXPECTED |  | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED |  | 
+mask_predictions.classifier.weight         | UNEXPECTED |  | 
+mask_predictions.dense.bias                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/tmp/absa_code/src/clause.py:204: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+fold 4 epoch 1: loss 0.3442 | ABSA-F1 0.7556 | 204s
+fold 4 epoch 2: loss 0.1682 | ABSA-F1 0.8099 | 205s
+fold 4 epoch 3: loss 0.1280 | ABSA-F1 0.8608 | 205s
+fold 4 epoch 4: loss 0.1024 | ABSA-F1 0.8611 | 204s
+fold 4 epoch 5: loss 0.0828 | ABSA-F1 0.8607 | 204s
+fold 4 epoch 6: loss 0.0661 | ABSA-F1 0.8677 | 205s
+fold 4 epoch 7: loss 0.0540 | ABSA-F1 0.8715 | 205s
+fold 4 epoch 8: loss 0.0432 | ABSA-F1 0.8774 | 206s
+fold 4 epoch 9: loss 0.0348 | ABSA-F1 0.8826 | 204s
+fold 4 epoch 10: loss 0.0279 | ABSA-F1 0.8812 | 204s
+fold 4: tốt nhất 0.8826 (epoch 9) | 34.1 phút | VRAM đỉnh 5.32 GB
+
+CV ABSA-F1 0.8746  CI95 [0.8691, 0.8803]
+Điểm fold: [0.8754, 0.8721, 0.874, 0.8695, 0.8826] (độ lệch chuẩn 0.0044)
+F1 khen 0.9153 | F1 chê 0.8340
+CV mô phỏng ít chê hơn: {'che_0.7': 0.8683, 'che_0.5': 0.8592}
+Nhãn yếu: gia_tri_che=0.758;vi_tri_che=0.775;tien_nghi_khen=0.782;tien_nghi_che=0.795
+Tổng thời gian train: 168.0 phút | suy luận test: 43s
+VRAM đỉnh 5.32 GB | RAM đỉnh 5.83 GB

@@ -1,0 +1,142 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+R4 mệnh đề: {'mệnh_đề': 20828, 'TB_mệnh_đề/review': 4.44, 'ô_dương_định_vị': '13452/13512', 'review_không_train': 12}
+R4 test: 3372 mệnh đề
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 12731.55it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+fold 0 epoch 1: loss 0.3527 | ABSA-F1 0.7689 | 102s
+fold 0 epoch 2: loss 0.1491 | ABSA-F1 0.8199 | 97s
+fold 0 epoch 3: loss 0.1094 | ABSA-F1 0.8249 | 97s
+fold 0 epoch 4: loss 0.0865 | ABSA-F1 0.8377 | 97s
+fold 0 epoch 5: loss 0.0700 | ABSA-F1 0.8464 | 97s
+fold 0 epoch 6: loss 0.0576 | ABSA-F1 0.8325 | 97s
+fold 0 epoch 7: loss 0.0470 | ABSA-F1 0.8378 | 97s
+fold 0 epoch 8: loss 0.0393 | ABSA-F1 0.8431 | 97s
+fold 0: dừng sớm ở epoch 8
+fold 0: tốt nhất 0.8464 (epoch 5) | 13.0 phút | VRAM đỉnh 2.56 GB
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10018.40it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 1 epoch 1: loss 0.3557 | ABSA-F1 0.7612 | 98s
+fold 1 epoch 2: loss 0.1478 | ABSA-F1 0.8222 | 98s
+fold 1 epoch 3: loss 0.1109 | ABSA-F1 0.8167 | 97s
+fold 1 epoch 4: loss 0.0871 | ABSA-F1 0.8251 | 98s
+fold 1 epoch 5: loss 0.0701 | ABSA-F1 0.8324 | 98s
+fold 1 epoch 6: loss 0.0585 | ABSA-F1 0.8272 | 98s
+fold 1 epoch 7: loss 0.0469 | ABSA-F1 0.8363 | 98s
+fold 1 epoch 8: loss 0.0391 | ABSA-F1 0.8371 | 98s
+fold 1 epoch 9: loss 0.0326 | ABSA-F1 0.8381 | 97s
+fold 1 epoch 10: loss 0.0294 | ABSA-F1 0.8382 | 98s
+fold 1: tốt nhất 0.8382 (epoch 10) | 16.3 phút | VRAM đỉnh 2.56 GB
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9517.91it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 2 epoch 1: loss 0.3474 | ABSA-F1 0.7566 | 96s
+fold 2 epoch 2: loss 0.1446 | ABSA-F1 0.8159 | 96s
+fold 2 epoch 3: loss 0.1099 | ABSA-F1 0.8156 | 96s
+fold 2 epoch 4: loss 0.0844 | ABSA-F1 0.8326 | 96s
+fold 2 epoch 5: loss 0.0687 | ABSA-F1 0.8263 | 97s
+fold 2 epoch 6: loss 0.0565 | ABSA-F1 0.8413 | 97s
+fold 2 epoch 7: loss 0.0468 | ABSA-F1 0.8397 | 96s
+fold 2 epoch 8: loss 0.0383 | ABSA-F1 0.8398 | 97s
+fold 2 epoch 9: loss 0.0332 | ABSA-F1 0.8383 | 97s
+fold 2: dừng sớm ở epoch 9
+fold 2: tốt nhất 0.8413 (epoch 6) | 14.5 phút | VRAM đỉnh 2.56 GB
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9657.29it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 3 epoch 1: loss 0.3673 | ABSA-F1 0.7742 | 97s
+fold 3 epoch 2: loss 0.1461 | ABSA-F1 0.8000 | 97s
+fold 3 epoch 3: loss 0.1089 | ABSA-F1 0.8141 | 97s
+fold 3 epoch 4: loss 0.0871 | ABSA-F1 0.8296 | 98s
+fold 3 epoch 5: loss 0.0698 | ABSA-F1 0.8316 | 98s
+fold 3 epoch 6: loss 0.0580 | ABSA-F1 0.8332 | 97s
+fold 3 epoch 7: loss 0.0474 | ABSA-F1 0.8324 | 98s
+fold 3 epoch 8: loss 0.0396 | ABSA-F1 0.8399 | 97s
+fold 3 epoch 9: loss 0.0340 | ABSA-F1 0.8345 | 98s
+fold 3 epoch 10: loss 0.0302 | ABSA-F1 0.8390 | 98s
+fold 3: tốt nhất 0.8399 (epoch 8) | 16.2 phút | VRAM đỉnh 2.56 GB
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10584.76it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 4 epoch 1: loss 0.3611 | ABSA-F1 0.8084 | 97s
+fold 4 epoch 2: loss 0.1495 | ABSA-F1 0.8210 | 97s
+fold 4 epoch 3: loss 0.1113 | ABSA-F1 0.8044 | 97s
+fold 4 epoch 4: loss 0.0878 | ABSA-F1 0.8366 | 97s
+fold 4 epoch 5: loss 0.0702 | ABSA-F1 0.8361 | 97s
+fold 4 epoch 6: loss 0.0575 | ABSA-F1 0.8421 | 97s
+fold 4 epoch 7: loss 0.0479 | ABSA-F1 0.8446 | 97s
+fold 4 epoch 8: loss 0.0383 | ABSA-F1 0.8440 | 97s
+fold 4 epoch 9: loss 0.0335 | ABSA-F1 0.8399 | 98s
+fold 4 epoch 10: loss 0.0285 | ABSA-F1 0.8440 | 97s
+fold 4: dừng sớm ở epoch 10
+fold 4: tốt nhất 0.8446 (epoch 7) | 16.2 phút | VRAM đỉnh 2.56 GB
+
+CV ABSA-F1 0.8418  CI95 [0.8358, 0.8479]
+Điểm fold: [0.8464, 0.8382, 0.8413, 0.8399, 0.8446] (độ lệch chuẩn 0.0030)
+F1 khen 0.8976 | F1 chê 0.7860
+CV mô phỏng ít chê hơn: {'che_0.7': 0.8405, 'che_0.5': 0.8354}
+Nhãn yếu: vi_tri_che=0.675;nhan_vien_che=0.741;gia_tri_che=0.742;tien_nghi_khen=0.754
+Tổng thời gian train: 76.2 phút | suy luận test: 13s
+VRAM đỉnh 2.56 GB | RAM đỉnh 3.13 GB

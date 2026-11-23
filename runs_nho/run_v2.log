@@ -1,0 +1,51 @@
+bắt đầu 19:06
+lần 1: 1588 → 1587 dòng
+batch_0: đầu vào 205, đầu ra 205 (1 file)
+batch_1: đầu vào 205, đầu ra 205 (1 file)
+batch_2: đầu vào 205, đầu ra 205 (1 file)
+batch_3: đầu vào 205, đầu ra 205 (1 file)
+batch_4: đầu vào 204, đầu ra 204 (1 file)
+batch_5: đầu vào 204, đầu ra 204 (1 file)
+batch_6: đầu vào 204, đầu ra 204 (1 file)
+batch_7: đầu vào 204, đầu ra 204 (1 file)
+Lớp 1 (hình thức): {'độ dài lệch': 13, 'đổi có dấu/không dấu': 10, 'source_id lạ': 9} → đạt 1604
+Lớp 2 (ý nghĩa): 129 câu bị đảo chiều ít nhất 1 nhãn → loại; giữ 1475
+  tien_nghi_khen: 41 câu đảo chiều
+  phong_khen: 23 câu đảo chiều
+  tien_nghi_che: 17 câu đảo chiều
+  vi_tri_khen: 12 câu đảo chiều
+  phong_che: 9 câu đảo chiều
+Đã ghi data/du_lieu_them_v2.csv: 1475 dòng
+gộp: lần 1 1587 + lần 2 1475 = 3062 dòng
+Starting upload for file train.csv
+  0%|          | 0.00/1.28M [00:00<?, ?B/s] 12%|█▏        | 160k/1.28M [00:00<00:00, 1.18MB/s]100%|██████████| 1.28M/1.28M [00:01<00:00, 691kB/s]
+Upload successful: train.csv (1MB)
+Starting upload for file du_lieu_them_v2.csv
+  0%|          | 0.00/551k [00:00<?, ?B/s] 29%|██▉       | 160k/551k [00:00<00:00, 1.26MB/s]100%|██████████| 551k/551k [00:01<00:00, 341kB/s] 
+Upload successful: du_lieu_them_v2.csv (551KB)
+Starting upload for file test_blind.csv
+  0%|          | 0.00/173k [00:00<?, ?B/s] 93%|█████████▎| 160k/173k [00:00<00:00, 1.25MB/s]100%|██████████| 173k/173k [00:01<00:00, 141kB/s] 
+Upload successful: test_blind.csv (173KB)
+Starting upload for file folds.csv
+  0%|          | 0.00/59.5k [00:00<?, ?B/s]100%|██████████| 59.5k/59.5k [00:00<00:00, 65.5kB/s]
+Upload successful: folds.csv (60KB)
+Starting upload for file du_lieu_them_v12.csv
+  0%|          | 0.00/1.18M [00:00<?, ?B/s] 13%|█▎        | 160k/1.18M [00:00<00:00, 1.13MB/s]100%|██████████| 1.18M/1.18M [00:02<00:00, 523kB/s]
+Upload successful: du_lieu_them_v12.csv (1MB)
+Starting upload for file du_lieu_them.csv
+  0%|          | 0.00/659k [00:00<?, ?B/s] 24%|██▍       | 160k/659k [00:00<00:00, 1.09MB/s]100%|██████████| 659k/659k [00:01<00:00, 394kB/s] 
+Upload successful: du_lieu_them.csv (659KB)
+Starting upload for file score_absa.py
+  0%|          | 0.00/13.4k [00:00<?, ?B/s]100%|██████████| 13.4k/13.4k [00:00<00:00, 14.5kB/s]
+Upload successful: score_absa.py (13KB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/andrew1805/absa-kpw218-data
+Starting upload for file code.tgz
+  0%|          | 0.00/19.8k [00:00<?, ?B/s] 81%|████████  | 16.0k/19.8k [00:00<00:00, 29.0kB/s]100%|██████████| 19.8k/19.8k [00:01<00:00, 13.6kB/s]
+Upload successful: code.tgz (20KB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/andrew1805/absa-kpw218-code
+data: ready
+code: ready
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/andrew1805/absa-kpw218-train9
+andrew1805/absa-kpw218-train9 has status "KernelWorkerStatus.RUNNING"
+train9 không đăng nhập: HTTP 404
+KẾT THÚC 19:11

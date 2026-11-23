@@ -1,0 +1,19 @@
+{
+  "name": "phobert_aq_e5_aug_full",
+  "backbone": "vinai/phobert-base-v2",
+  "head": "mean",
+  "query": true,
+  "max_len": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "epochs": 5,
+  "lr_encoder": 2e-05,
+  "lr_head": 0.001,
+  "warmup": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "seed": 42,
+  "segment": true,
+  "extra": "du_lieu_them.csv",
+  "full": true
+}

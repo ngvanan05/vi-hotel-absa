@@ -1,0 +1,573 @@
+id,cot,y_goc,p_tb,so_model_sai,nhac_goc,huong,de_xuat,ly_do
+train_1334,nhan_vien_khen,0,1.0,6,0,nghi_sot_nhan_1,,"giữ: nhân viên Mytour (nền tảng), không phải nv ks"
+train_1813,nhan_vien_khen,0,1.0,6,0,nghi_sot_nhan_1,,"giữ: 'con người thân thiện' = dân Phú Quốc, không phải nv ks"
+train_1930,nhan_vien_khen,0,1.0,6,0,nghi_sot_nhan_1,,giữ: 'nhân viên [TEN] tư vấn' có thể là nv nền tảng
+train_0243,nhan_vien_che,0,1.0,6,0,nghi_sot_nhan_1,1,"A19: nv phục vụ bữa tối chậm, chờ nửa tiếng"
+train_2453,nhan_vien_che,0,1.0,6,0,nghi_sot_nhan_1,1,A4 dọn phòng tệ + A15 'dịch vụ không đáng tiền'
+train_3817,nhan_vien_che,0,1.0,6,0,nghi_sot_nhan_1,1,'nhân viên không phục vụ kịp'
+train_0351,nhan_vien_che,1,0.0,6,1,nghi_gan_nham_1,0,"chê là buffet + giá, không chê nhân viên"
+train_0635,nhan_vien_che,1,0.0,6,1,nghi_gan_nham_1,,"giữ: 'k khác nhà nghỉ' = chê thật, model hiểu sai phủ định"
+train_1792,nhan_vien_che,1,0.0,6,1,nghi_gan_nham_1,0,không thấy lời chê nhân viên ('Đón khách' chỉ là nhắc)
+train_3588,nhan_vien_che,1,0.0,6,1,nghi_gan_nham_1,,giữ: P7 góp ý 'train nhân viên nở nụ cười' = chê
+train_4386,nhan_vien_che,1,0.0,6,1,nghi_gan_nham_1,,giữ: A4 dọn phòng không sạch = nhan_vien + sach_se
+train_2240,sach_se_khen,0,1.0,6,0,nghi_sot_nhan_1,1,'sạch sẽ' bị sót
+train_3897,sach_se_khen,0,1.0,6,0,nghi_sot_nhan_1,1,'Sạch đẹp' bị sót
+train_1161,sach_se_khen,1,0.0,6,1,nghi_gan_nham_1,,giữ: A4 làm phòng hàng ngày = khen dọn phòng
+train_2814,sach_se_khen,1,0.0,6,1,nghi_gan_nham_1,0,không có ý sạch sẽ trong review
+train_1025,sach_se_che,0,1.0,6,1,nghi_sot_nhan_1,1,"giường + hồ bơi không sạch, dính đốt đỏ"
+train_4221,sach_se_che,0,1.0,6,0,nghi_sot_nhan_1,1,A3: mùi ẩm mốc
+train_2698,sach_se_che,1,0.0,6,1,nghi_gan_nham_1,,giữ: sảnh/thang trơn vì nước — lưỡng lự
+train_3158,sach_se_che,1,0.0,6,1,nghi_gan_nham_1,,"giữ: 'kính để bửn' = chê bẩn, model trượt teencode"
+train_1417,vi_tri_khen,0,1.0,6,0,nghi_sot_nhan_1,1,'khách sạn trung tâm' — đa số gán khen
+train_1484,vi_tri_khen,0,1.0,6,0,nghi_sot_nhan_1,1,liền kề bãi biển đẹp
+train_3286,vi_tri_khen,0,1.0,6,0,nghi_sot_nhan_1,1,'vị trí đẹp' bị sót
+train_3473,vi_tri_khen,0,1.0,6,1,nghi_sot_nhan_1,1,"gần dinh/chợ/bảo tàng — đa số gán khen (P8 xung đột, bạn quyết)"
+train_3702,vi_tri_khen,0,1.0,6,0,nghi_sot_nhan_1,1,'vị trí thuận lợi' bị sót
+train_4370,vi_tri_khen,0,1.0,6,0,nghi_sot_nhan_1,1,"'gần biển, đi vài bước là ra'"
+train_0900,vi_tri_khen,1,0.0,6,1,nghi_gan_nham_1,,giữ: 'biệt lập yên tĩnh' gán vi_tri chấp nhận được
+train_1266,vi_tri_che,0,1.0,6,0,nghi_sot_nhan_1,1,'bãi biển hơi xa'
+train_1903,vi_tri_che,0,1.0,6,0,nghi_sot_nhan_1,1,'xa các bãi tắm trung tâm'
+train_3749,vi_tri_che,0,1.0,6,0,nghi_sot_nhan_1,1,"đường sửa, đi vòng xa mới ra biển"
+train_3802,vi_tri_che,0,1.0,6,0,nghi_sot_nhan_1,1,'hơi xa biển'
+train_0971,vi_tri_che,1,0.0,6,1,nghi_gan_nham_1,0,"bãi tắm riêng của resort = cơ sở ks, không phải vị trí"
+train_0650,phong_khen,0,1.0,6,0,nghi_sot_nhan_1,1,A11: 'phòng nghỉ... tiện nghi' gắn phòng
+train_1675,phong_khen,0,1.0,6,1,nghi_sot_nhan_1,1,"view biển — đa số gán khen (P8 xung đột, bạn quyết)"
+train_2810,phong_khen,0,1.0,6,1,nghi_sot_nhan_1,1,"nội thất hoàng gia, sàn gỗ — mô tả tích cực"
+train_4407,phong_khen,1,0.0,6,1,nghi_gan_nham_1,,giữ: 'đầy đủ tiện nghi' (phòng) = khen
+train_0056,phong_che,0,1.0,6,0,nghi_sot_nhan_1,,"giữ: A7 ồn TỪ BÊN NGOÀI → vi_tri, không phải phong"
+train_0435,phong_che,0,1.0,6,0,nghi_sot_nhan_1,1,P6: 'phòng tuy hơi nhỏ'
+train_2261,phong_che,0,1.0,6,0,nghi_sot_nhan_1,1,phàn nàn không có chỗ phơi quần áo
+train_2354,phong_che,0,1.0,6,1,nghi_sot_nhan_1,1,bóng đèn phòng hỏng không được thay
+train_2820,phong_che,0,1.0,6,0,nghi_sot_nhan_1,,"giữ: 'đồ cũ' đã gán tien_nghi, không nói riêng phòng"
+train_3555,phong_che,0,1.0,6,0,nghi_sot_nhan_1,,giữ: 'ks hơi cũ' đã gán tien_nghi
+train_3658,phong_che,1,0.0,6,1,nghi_gan_nham_1,,giữ: 'chấp nhận được' lưỡng lự phong/tien_nghi
+train_2479,gia_tri_khen,0,1.0,6,0,nghi_sot_nhan_1,1,'khách sạn đáng tiền'
+train_3550,gia_tri_khen,0,1.0,6,1,nghi_sot_nhan_1,1,'giá rất rẻ'
+train_4236,gia_tri_khen,0,1.0,6,0,nghi_sot_nhan_1,1,P4: 'Ổn trong tầm giá'
+train_2855,gia_tri_khen,1,0.0,6,1,nghi_gan_nham_1,,"giữ: 'rat dang so tien' = đáng tiền (không dấu, model trượt)"
+train_0894,gia_tri_che,0,1.0,6,0,nghi_sot_nhan_1,1,P6+A18: 'giá giặt ủi hơi cao'
+train_1662,gia_tri_che,1,0.0,6,1,nghi_gan_nham_1,0,không có ý giá trong review
+train_1871,gia_tri_che,1,0.0,6,1,nghi_gan_nham_1,,giữ: 'phòng nên có ăn sáng' mơ hồ
+train_3550,gia_tri_che,1,0.0,6,1,nghi_gan_nham_1,0,không có chê giá
+train_0269,an_uong_khen,0,1.0,6,0,nghi_sot_nhan_1,1,'Thích bữa sáng' = khen
+train_1144,an_uong_khen,0,1.0,6,1,nghi_sot_nhan_1,,"giữ: 'tương đối' = tạm, không khen"
+train_3045,an_uong_che,0,1.0,6,1,nghi_sot_nhan_1,1,P2: 'bữa sáng tương đối' = chê nhẹ
+train_3302,an_uong_che,0,1.0,6,0,nghi_sot_nhan_1,1,P7: phục vụ ăn sáng cần chủ động hơn
+train_2476,an_uong_che,1,0.0,6,1,nghi_gan_nham_1,,giữ: 'không nước lọc' lưỡng lự an_uong/phong
+train_3023,tien_nghi_khen,0,1.0,6,1,nghi_sot_nhan_1,,giữ: P8 'có cho thuê xe máy' = mô tả
+train_0448,tien_nghi_khen,1,0.0,6,1,nghi_gan_nham_1,0,A11: 'đầy đủ tiện nghi' gắn phòng (giường)
+train_2354,tien_nghi_khen,1,0.0,6,1,nghi_gan_nham_1,0,wifi kém — không có khen tiện nghi; nên thêm tay tien_nghi_che=1
+train_1256,tien_nghi_che,0,1.0,6,1,nghi_sot_nhan_1,1,P6+A13: 'Wifi hơi yếu'
+train_1961,tien_nghi_che,0,1.0,6,0,nghi_sot_nhan_1,1,A13: lối thang máy ướt trơn trượt
+train_3200,tien_nghi_che,0,1.0,6,0,nghi_sot_nhan_1,1,A12 csvc hơi cũ + hồ bơi nước đục
+train_3211,tien_nghi_che,0,1.0,6,0,nghi_sot_nhan_1,1,"A12: csvc cũ kỹ, nghèo nàn"
+train_3675,tien_nghi_che,0,1.0,6,0,nghi_sot_nhan_1,,"giữ: quầy bar → an_uong theo đề, người gán đúng"
+train_3887,tien_nghi_che,1,0.0,6,1,nghi_gan_nham_1,,"giữ: máy phát điện = csvc, chấp nhận được"
+train_3894,tien_nghi_che,1,0.0,6,1,nghi_gan_nham_1,0,A8: ồn sửa phòng bên cạnh → phong (nên thêm tay phong_che=1)
+train_0635,nhan_vien_khen,0,0.999,6,1,nghi_sot_nhan_1,,giữ: không có khen; model sai
+train_0645,nhan_vien_khen,0,0.999,6,0,nghi_sot_nhan_1,1,'Nhân viên rất tốt'
+train_0876,nhan_vien_khen,0,0.999,6,0,nghi_sot_nhan_1,1,"trả lời mail nhanh, chu đáo"
+train_2020,nhan_vien_khen,0,0.999,6,0,nghi_sot_nhan_1,1,'phục vụ tận tình của các bạn nhân viên'
+train_4039,nhan_vien_khen,0,0.999,6,0,nghi_sot_nhan_1,,"giữ: A16 bus/đưa đón → tien_nghi, người gán đúng"
+train_4394,nhan_vien_khen,0,0.999,6,0,nghi_sot_nhan_1,1,"'nhân viên làm việc nhiệt tình, năng động'"
+train_1346,nhan_vien_che,0,0.999,6,0,nghi_sot_nhan_1,1,ghép 2 giường nhỏ trái yêu cầu
+train_2910,nhan_vien_che,0,0.999,6,0,nghi_sot_nhan_1,1,"sale + lễ tân thông tin không thống nhất, nhận phòng chậm"
+train_0089,nhan_vien_che,1,0.001,6,1,nghi_gan_nham_1,,"giữ: review cụt, không đủ thông tin"
+train_2011,nhan_vien_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: P7+A4 góp ý đổ rác khi dọn phòng = chê
+train_3302,nhan_vien_che,1,0.001,6,1,nghi_gan_nham_1,,"giữ: A19 phục vụ = nhân viên, người gán đúng"
+train_3494,nhan_vien_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: P1 'dịch vụ bình thường' = chê
+train_3570,nhan_vien_che,1,0.001,6,1,nghi_gan_nham_1,,"giữ: ồn khi làm phòng = hành vi nv, chấp nhận được"
+train_0013,sach_se_khen,1,0.001,6,1,nghi_gan_nham_1,,"giữ: 'mùi thơm' = khen sạch, model trượt"
+train_2204,sach_se_che,0,0.999,6,0,nghi_sot_nhan_1,1,A3: mùi ẩm mốc
+train_3731,sach_se_che,0,0.999,6,0,nghi_sot_nhan_1,1,khăn sặc mùi clo
+train_4217,sach_se_che,0,0.999,6,0,nghi_sot_nhan_1,1,thảm hôi và cũ
+train_0042,sach_se_che,1,0.001,6,1,nghi_gan_nham_1,,"giữ: bát đĩa hành lang chưa dọn + góp ý = chê, model trượt review dài"
+train_0254,sach_se_che,1,0.001,6,1,nghi_gan_nham_1,0,"chê là thiếu tủ lạnh/chỗ xe, không liên quan sạch sẽ"
+train_0593,sach_se_che,1,0.001,6,1,nghi_gan_nham_1,,"giữ: món gần hỏng vẫn phục vụ — vệ sinh thực phẩm, chấp nhận được"
+train_3842,sach_se_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: quạt đầy mạng nhện = bẩn
+train_1426,vi_tri_khen,0,0.999,6,0,nghi_sot_nhan_1,1,"bãi biển đẹp, địa điểm tham quan tuyệt vời"
+train_2026,vi_tri_khen,0,0.999,6,1,nghi_sot_nhan_1,,giữ: P8 'ngay mặt đường' = mô tả
+train_2392,vi_tri_khen,0,0.999,6,0,nghi_sot_nhan_1,,"giữ: 'các vị trí' = vị trí NHÂN VIÊN, model hiểu sai từ"
+train_2312,vi_tri_khen,1,0.001,6,1,nghi_gan_nham_1,0,không có ý vị trí; bãi biển riêng = tien_nghi
+train_0213,vi_tri_che,0,0.999,6,1,nghi_sot_nhan_1,,giữ: 'không sát biển nhưng đi bộ được' — người gán để trung tính
+train_0570,vi_tri_che,0,0.999,6,0,nghi_sot_nhan_1,1,'bãi biển đẹp nhưng đi hơi xa'
+train_0593,vi_tri_che,0,0.999,6,0,nghi_sot_nhan_1,1,"bãi biển nhiều rong, qua đường bất tiện"
+train_0399,vi_tri_che,1,0.001,6,1,nghi_gan_nham_1,,"giữ: 'đối diện khu đánh cá' = điểm trừ vị trí (không dấu, model trượt)"
+train_2976,vi_tri_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: nước biển không tắm được
+train_0867,phong_khen,0,0.999,6,0,nghi_sot_nhan_1,,giữ: thiết kế nội thất KS → người gán chọn tien_nghi
+train_3871,phong_khen,0,0.999,6,0,nghi_sot_nhan_1,,giữ: A1 'phòng sạch gọn' → chỉ sach_se
+train_3966,phong_khen,0,0.999,6,0,nghi_sot_nhan_1,,giữ: A1/A4 vệ sinh phòng → sach_se
+train_0341,phong_khen,1,0.001,6,1,nghi_gan_nham_1,,giữ: 'ks rất mới' gán phòng chấp nhận được
+train_1520,phong_khen,1,0.001,6,1,nghi_gan_nham_1,,giữ: A10 view biển = phong
+train_3587,phong_khen,1,0.001,6,1,nghi_gan_nham_1,,giữ: 'không gian siêu rộng' lưỡng lự phong/tien_nghi
+train_3053,phong_che,0,0.999,6,0,nghi_sot_nhan_1,1,"phòng hầm ẩm mốc, không giống hình"
+train_3993,phong_che,0,0.999,6,0,nghi_sot_nhan_1,1,"giao TWIN thay KING, setup phòng chưa tốt"
+train_4135,phong_che,0,0.999,6,1,nghi_sot_nhan_1,,"giữ: sự cố do bé nghịch, khách không chê phòng; model sai"
+train_1316,phong_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: 'khách sạn cũ' — vùng lưỡng lự phong/tien_nghi thật
+train_3540,phong_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: thiếu đồ vệ sinh trong phòng = phong
+train_4184,gia_tri_khen,0,0.999,6,0,nghi_sot_nhan_1,1,'xứng đáng với giá trị đồng tiền'
+train_4549,gia_tri_khen,0,0.999,6,0,nghi_sot_nhan_1,1,'đáng đồng tiền bát gạo'
+train_0300,gia_tri_khen,1,0.001,6,1,nghi_gan_nham_1,,"giữ: xe đạp/đưa đón miễn phí = giá trị, chấp nhận được"
+train_4018,gia_tri_khen,1,0.001,6,1,nghi_gan_nham_1,,giữ: bus miễn phí = giá trị
+train_1112,gia_tri_che,0,0.999,6,0,nghi_sot_nhan_1,1,'giá hơi cao so với giá trị sản phẩm'
+train_2671,gia_tri_che,0,0.999,6,0,nghi_sot_nhan_1,1,"cắt chi phí quá mức, khăn phải đặt cọc tiền"
+train_3017,gia_tri_che,0,0.999,6,0,nghi_sot_nhan_1,1,A18: trả thêm 800k vẫn phòng như cũ
+train_0230,gia_tri_che,1,0.001,6,1,nghi_gan_nham_1,,"giữ: 'Không đáng tiền' = chê giá, model trượt"
+train_0643,an_uong_khen,0,0.999,6,1,nghi_sot_nhan_1,,"giữ: P2 'đủ dùng' = tạm, không khen"
+train_3237,an_uong_khen,0,0.999,6,0,nghi_sot_nhan_1,,"giữ: buffet ngon là của NHÀ HÀNG NGOÀI, model sai phạm vi"
+train_2947,an_uong_khen,1,0.001,6,1,nghi_gan_nham_1,,"giữ: hoa, rượu, bánh tặng = khen ăn uống"
+train_3672,an_uong_che,0,0.999,6,0,nghi_sot_nhan_1,1,A19: gọi cơm chiên 1 tiếng mới có
+train_4376,an_uong_che,0,0.999,6,0,nghi_sot_nhan_1,1,"A19: phục vụ bữa ăn rất tệ (cháo, chén muỗng)"
+train_1144,an_uong_che,1,0.001,6,1,nghi_gan_nham_1,,"giữ: P2 'tương đối' = chê, người gán đúng"
+train_1605,tien_nghi_khen,0,0.999,6,1,nghi_sot_nhan_1,,giữ: P8 'có sân pick 250k/h' = mô tả
+train_2214,tien_nghi_khen,0,0.999,6,0,nghi_sot_nhan_1,1,A11: 'tiện nghi sang trọng' (của ks)
+train_2385,tien_nghi_khen,0,0.999,6,0,nghi_sot_nhan_1,1,A11: 'tiện nghi' đứng riêng = của ks
+train_3587,tien_nghi_khen,0,0.999,6,0,nghi_sot_nhan_1,,giữ: như trên
+train_3839,tien_nghi_khen,0,0.999,6,0,nghi_sot_nhan_1,1,khuôn viên + bể bơi trong danh sách điểm tốt
+train_0408,tien_nghi_khen,1,0.001,6,1,nghi_gan_nham_1,,"giữ: 'an toàn, tiện lợi' mơ hồ"
+train_4091,tien_nghi_khen,1,0.001,6,1,nghi_gan_nham_1,,"giữ: 'khách sạn đẹp' = A12, người gán chấp nhận được"
+train_0033,tien_nghi_che,0,0.999,6,0,nghi_sot_nhan_1,1,A12: 'ks cũ không được nâng cấp'
+train_1338,tien_nghi_che,0,0.999,6,1,nghi_sot_nhan_1,1,A6: bể bơi bẩn không bơi nổi
+train_3540,tien_nghi_che,0,0.999,6,0,nghi_sot_nhan_1,,giữ: người gán đã chọn phong
+train_3909,tien_nghi_che,0,0.999,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn hơi cũ'
+train_0306,tien_nghi_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: thảm/đường nội khu = tiện nghi
+train_0635,tien_nghi_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: chê tiện nghi rõ; model sai
+train_1020,tien_nghi_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: 'không gian không thoáng' = tiện nghi chấp nhận được
+train_2002,tien_nghi_che,1,0.001,6,1,nghi_gan_nham_1,,giữ: A16 hứa đón sân bay không đón = tien_nghi
+train_1042,nhan_vien_khen,1,0.002,6,1,nghi_gan_nham_1,0,không có ý khen nhân viên trong review
+train_1354,nhan_vien_khen,1,0.002,6,1,nghi_gan_nham_1,,"giữ: A15 'Dịch vụ 10đ' = khen, model trượt"
+train_2380,nhan_vien_khen,1,0.002,6,1,nghi_gan_nham_1,,giữ: 'quản gia chu đáo tận tâm' — model trượt review dài
+train_2712,nhan_vien_che,0,0.998,6,1,nghi_sot_nhan_1,,"giữ: 'nv phục vụ bữa sáng quá tệ'? — cách đọc 2 chiều, bạn quyết"
+train_0964,nhan_vien_che,1,0.002,6,1,nghi_gan_nham_1,,giữ: P7 góp ý trao đổi giờ trả phòng
+train_0431,sach_se_che,0,0.998,6,0,nghi_sot_nhan_1,1,A3: chăn nệm có mùi
+train_4451,sach_se_che,1,0.002,6,1,nghi_gan_nham_1,,"giữ: 'xung quanh hồ bơi tứ tung, nhiều muỗi' (không dấu, model trượt)"
+train_0803,vi_tri_khen,1,0.002,6,1,nghi_gan_nham_1,,giữ: 'mọi người quanh đây thân thiện' = khu vực
+train_4019,vi_tri_khen,1,0.002,6,1,nghi_gan_nham_1,,giữ: 'nhộn nhịp' = khu vực
+train_0056,vi_tri_che,1,0.002,6,1,nghi_gan_nham_1,,giữ: A7 đúng như người gán
+train_3588,vi_tri_che,1,0.002,6,1,nghi_gan_nham_1,,giữ: 'xung quanh chưa chỉnh chu' = chê khu vực
+train_1478,phong_khen,0,0.998,6,0,nghi_sot_nhan_1,1,"A10: 'View đẹp, yên tĩnh'"
+train_1678,phong_khen,1,0.002,6,1,nghi_gan_nham_1,0,"chỉ có chê (toilet chung), không thấy khen"
+train_4546,phong_khen,1,0.002,6,1,nghi_gan_nham_1,0,A1: 'phòng sạch sẽ' → chỉ sach_se
+train_1753,phong_che,0,0.998,6,1,nghi_sot_nhan_1,,"giữ: A7 ồn từ phố → vi_tri (đã có), người gán đúng"
+train_4407,phong_che,1,0.002,6,1,nghi_gan_nham_1,,giữ: P6 'hơi bé'
+train_1084,gia_tri_khen,0,0.998,6,0,nghi_sot_nhan_1,1,'so với mức giá... là tốt'
+train_4372,gia_tri_khen,0,0.998,6,0,nghi_sot_nhan_1,1,'Giá tổ ta' ≈ giá tốt (teencode) — xem lại giúp
+train_0947,gia_tri_che,0,0.998,6,0,nghi_sot_nhan_1,1,A18: bảng giá giặt rất mắc
+train_1216,tien_nghi_khen,0,0.998,6,0,nghi_sot_nhan_1,1,bể bơi + vui chơi giải trí
+train_2814,tien_nghi_khen,0,0.998,6,0,nghi_sot_nhan_1,,giữ: 'hỗ trợ thuê xe' là mô tả (P8)
+train_2931,tien_nghi_khen,0,0.998,6,1,nghi_sot_nhan_1,,giữ: P8 'có hồ bơi trẻ em' = mô tả
+train_4381,tien_nghi_khen,0,0.998,6,0,nghi_sot_nhan_1,,giữ: bãi biển đẹp → vi_tri
+train_0473,tien_nghi_khen,1,0.002,6,1,nghi_gan_nham_1,,giữ: 'sang trọng' = A12 khen csvc
+train_0907,tien_nghi_khen,1,0.002,6,1,nghi_gan_nham_1,,giữ: 'khách sạn đẹp' A12
+train_1994,tien_nghi_khen,1,0.002,6,1,nghi_gan_nham_1,,giữ: tour đảo giá rẻ = tiện ích
+train_3223,tien_nghi_khen,1,0.002,6,1,nghi_gan_nham_1,0,"A11: 'phòng sạch sẽ, tiện nghi' gắn phòng"
+train_3346,tien_nghi_khen,1,0.002,6,1,nghi_gan_nham_1,,giữ: 'tiện nghi... đáp ứng tốt' — model trượt review dài
+train_3872,tien_nghi_khen,1,0.002,6,1,nghi_gan_nham_1,,giữ: nhà hàng view sông — như train_0269
+train_2868,tien_nghi_che,0,0.998,6,0,nghi_sot_nhan_1,,giữ: chỗ ăn sáng chật → an_uong theo đề (đã có)
+train_3588,tien_nghi_che,1,0.002,6,1,nghi_gan_nham_1,,giữ: 'ngoại thất hơi cũ' = A12
+train_4269,tien_nghi_che,1,0.002,6,1,nghi_gan_nham_1,,"giữ: P1+A12 'csvc cũng bình thường' = chê, model trượt 'csvc'"
+train_0038,nhan_vien_khen,0,0.997,6,0,nghi_sot_nhan_1,1,A15: 'dịch vụ chu đáo'
+train_1198,nhan_vien_khen,0,0.997,6,0,nghi_sot_nhan_1,1,'thái độ phục vụ... Rất tốt'
+train_1632,nhan_vien_khen,1,0.003,6,1,nghi_gan_nham_1,,giữ: mượn được bàn ủi lễ tân — yếu
+train_3050,nhan_vien_khen,1,0.003,6,1,nghi_gan_nham_1,,giữ: 'Lịch sự!' = phục vụ
+train_3932,nhan_vien_khen,1,0.003,6,1,nghi_gan_nham_1,,giữ: 'cảm ơn [TEN]' không rõ ai
+train_2446,nhan_vien_che,1,0.003,6,1,nghi_gan_nham_1,,giữ: lễ tân báo quy định bất nhất — model trượt review dài
+train_4021,sach_se_khen,0,0.997,6,0,nghi_sot_nhan_1,1,"'ngon, sạch sẽ'"
+train_1025,sach_se_khen,1,0.003,6,1,nghi_gan_nham_1,0,không có khen sạch sẽ
+train_0327,sach_se_che,0,0.997,6,0,nghi_sot_nhan_1,1,A3: 'phòng rất mùi gỗ'
+train_3903,sach_se_che,0,0.997,6,0,nghi_sot_nhan_1,1,A3: mùi phòng máy lạnh
+train_1466,vi_tri_khen,0,0.997,6,0,nghi_sot_nhan_1,,"giữ: A10 view → phong, người gán đúng"
+train_2835,vi_tri_khen,0,0.997,6,0,nghi_sot_nhan_1,,"giữ: 'Vị trí địa lý' dạng tiêu đề, mơ hồ"
+train_3237,vi_tri_che,0,0.997,6,1,nghi_sot_nhan_1,,"giữ: khách THÍCH việc xa trung tâm, không chê"
+train_4569,phong_khen,1,0.003,6,1,nghi_gan_nham_1,,"giữ: 'giường rất rộng' = khen (không dấu, model trượt)"
+train_1209,phong_che,0,0.997,6,0,nghi_sot_nhan_1,,"giữ: chê cách đổi phòng (nhan_vien), không chê phòng"
+train_0058,phong_che,1,0.003,6,1,nghi_gan_nham_1,,giữ: muỗi/hạ tầng cũ đã gán nơi khác — lưỡng lự
+train_1144,gia_tri_khen,0,0.997,6,0,nghi_sot_nhan_1,,giữ: không rõ khen giá
+train_2315,gia_tri_khen,1,0.003,6,1,nghi_gan_nham_1,,"giữ: 'giá khá ok, hợp lý' — model trượt review dài"
+train_3065,gia_tri_khen,1,0.003,6,1,nghi_gan_nham_1,,giữ: 'giá rất phù hợp' — model trượt review dài
+train_0832,gia_tri_che,1,0.003,6,1,nghi_gan_nham_1,,giữ: 'phòng chưa đẹp so với giá' (không dấu)
+train_2683,gia_tri_che,1,0.003,6,1,nghi_gan_nham_1,,"giữ: 'ăn gì cũng bị chém' = giá đắt, model trượt tiếng lóng"
+train_0576,an_uong_che,1,0.003,6,1,nghi_gan_nham_1,,giữ: xếp hàng 20p = chê trải nghiệm
+train_0199,tien_nghi_khen,0,0.997,6,0,nghi_sot_nhan_1,,giữ: A11 tiện nghi phòng → phong
+train_1597,tien_nghi_khen,1,0.003,6,1,nghi_gan_nham_1,,giữ: khen khu nghỉ kiểu xưa
+train_0254,tien_nghi_che,0,0.997,6,0,nghi_sot_nhan_1,1,A13: không có chỗ để xe qua đêm
+train_0460,nhan_vien_khen,0,0.996,6,0,nghi_sot_nhan_1,1,"có nv dọn dẹp, fill nước đầy đủ"
+train_2712,nhan_vien_khen,1,0.004,6,1,nghi_gan_nham_1,,giữ: như trên
+train_3147,sach_se_che,0,0.996,6,0,nghi_sot_nhan_1,1,A3: nhiều mùi dầu diesel
+train_2754,sach_se_che,1,0.004,6,1,nghi_gan_nham_1,,"giữ: 'sàn nhà còn sạn' = chê bẩn, model trượt"
+train_3337,vi_tri_khen,1,0.004,6,1,nghi_gan_nham_1,0,A10: view biển → phong
+train_1056,vi_tri_che,1,0.004,6,1,nghi_gan_nham_1,,giữ: ngõ vào hẹp khó ô tô — model trượt review dài
+train_3693,phong_khen,0,0.996,6,1,nghi_sot_nhan_1,,giữ: P8 'trang bị đồ thiết yếu' = mô tả
+train_4145,phong_che,0,0.996,6,1,nghi_sot_nhan_1,1,P6: 'diện tích phòng nhỏ hẹp'
+train_4345,phong_che,1,0.004,6,1,nghi_gan_nham_1,,giữ: 'xuống cấp trầm trọng' lưỡng lự phong/tien_nghi
+train_0730,gia_tri_khen,0,0.996,6,0,nghi_sot_nhan_1,1,'đặt phòng vừa tiện vừa rẻ'
+train_2138,gia_tri_che,0,0.996,6,0,nghi_sot_nhan_1,1,'Không xứng đáng'
+train_2206,gia_tri_che,0,0.996,6,0,nghi_sot_nhan_1,1,A18: không nghỉ mà vẫn bị tính phí
+train_3731,gia_tri_che,0,0.996,6,0,nghi_sot_nhan_1,1,A18: tính tiền mì hết hạn
+train_3888,gia_tri_che,0,0.996,6,0,nghi_sot_nhan_1,1,A18: phụ thu trẻ em trái chính sách
+train_0080,gia_tri_che,1,0.004,6,1,nghi_gan_nham_1,,giữ: 'chấp nhận được trong tầm giá' ≈ tạm = chê nhẹ
+train_0956,tien_nghi_khen,0,0.996,6,0,nghi_sot_nhan_1,1,"A11: 'sạch sẽ, tiện nghi' (chỗ nghỉ)"
+train_4660,sach_se_khen,0,0.995,6,0,nghi_sot_nhan_1,1,'chuẩn chất và sạch sẽ'
+train_2718,sach_se_che,0,0.995,6,0,nghi_sot_nhan_1,1,A4: không dọn phòng chiều
+train_2848,vi_tri_che,1,0.005,6,1,nghi_gan_nham_1,,giữ: A7 nhạc ầm ầm ban đêm = ồn ngoài
+train_4600,vi_tri_che,1,0.005,6,1,nghi_gan_nham_1,,giữ: 'đuôi Rồng chứ không phải đầu Rồng' = thất vọng nhẹ
+train_2137,phong_khen,1,0.005,6,1,nghi_gan_nham_1,,giữ: hài lòng sau khi đổi phòng mới
+train_0311,an_uong_khen,0,0.995,6,1,nghi_sot_nhan_1,,giữ: P8 'có buffet sáng' = mô tả
+train_2315,an_uong_khen,1,0.005,6,1,nghi_gan_nham_1,,"giữ: 'bữa sáng đa dạng, ngon'"
+train_2315,an_uong_che,1,0.005,6,1,nghi_gan_nham_1,,giữ: P7 'nên bổ sung thêm món'
+train_0635,tien_nghi_khen,0,0.995,6,1,nghi_sot_nhan_1,,giữ: không có khen; model sai
+train_1419,tien_nghi_khen,0,0.995,6,0,nghi_sot_nhan_1,1,A12: 'resort mới và đẹp'
+train_2483,tien_nghi_khen,0,0.995,6,1,nghi_sot_nhan_1,,"giữ: P2 'tiện nghi đủ dùng' = tạm, người gán chê đúng"
+train_0269,tien_nghi_khen,1,0.005,6,1,nghi_gan_nham_1,,giữ: nhà hàng view sông gán tien_nghi chấp nhận được
+train_1018,tien_nghi_khen,1,0.005,6,1,nghi_gan_nham_1,,giữ: 'an ninh ok' gán tien_nghi chấp nhận được
+train_1807,tien_nghi_che,1,0.005,6,1,nghi_gan_nham_1,,giữ: công trường trong khuôn viên gây ồn
+train_3374,tien_nghi_che,1,0.005,6,1,nghi_gan_nham_1,,giữ: A13 'chỗ đậu xe' là điểm trừ
+train_3122,nhan_vien_che,0,0.994,6,0,nghi_sot_nhan_1,1,"bể bơi không có người phục vụ, không khăn"
+train_1893,phong_khen,0,0.994,6,1,nghi_sot_nhan_1,1,'phòng gọn' + máy lạnh tốt
+train_3544,phong_che,0,0.994,6,0,nghi_sot_nhan_1,,giữ: A7 ồn từ xe ngoài phố → vi_tri (đã có)
+train_4433,gia_tri_khen,0,0.994,6,0,nghi_sot_nhan_1,,"giữ: food center NGOÀI ks, model sai phạm vi"
+train_1645,gia_tri_che,0,0.994,6,0,nghi_sot_nhan_1,1,A18: thu phí 170k/bé trái chính sách
+train_2089,tien_nghi_khen,0,0.994,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn rất đẹp và thoải mái'
+train_2725,tien_nghi_khen,0,0.994,6,0,nghi_sot_nhan_1,1,"voucher massage chân, rất thoải mái"
+train_3168,tien_nghi_khen,0,0.994,6,0,nghi_sot_nhan_1,1,'khách sạn rộng rãi' = không gian chung
+train_2380,tien_nghi_khen,1,0.006,6,1,nghi_gan_nham_1,,giữ: xe đạp/xe điện/câu cá/lặn = tiện ích
+train_0124,tien_nghi_che,0,0.994,6,0,nghi_sot_nhan_1,1,"A12: không gian cổ, không được nâng cấp"
+train_1239,tien_nghi_che,1,0.006,6,1,nghi_gan_nham_1,,giữ: ks đang sửa chữa — lưỡng lự phong/tien_nghi
+train_2837,nhan_vien_khen,0,0.993,6,0,nghi_sot_nhan_1,,"giữ: nhà hàng BÊN CẠNH ks, model sai phạm vi"
+train_4077,nhan_vien_che,0,0.993,6,0,nghi_sot_nhan_1,1,"A15: chờ check in lâu, nhận phòng muộn"
+train_4151,sach_se_che,0,0.993,6,0,nghi_sot_nhan_1,1,A3: 'hơi mùi'
+train_1281,phong_khen,1,0.007,6,1,nghi_gan_nham_1,0,A1/A4: 'dọn gọn gàng sạch sẽ' → sach_se
+train_1646,phong_khen,1,0.007,6,1,nghi_gan_nham_1,0,"chỉ có chê (vòi sen, nước yếu), không thấy khen"
+train_4577,phong_khen,1,0.007,6,1,nghi_gan_nham_1,0,A1: 'phòng rất sạch sẽ' → sach_se
+train_2580,gia_tri_che,1,0.007,6,1,nghi_gan_nham_1,,giữ: A18 bắt đặt cọc dù đã thanh toán
+train_0713,an_uong_khen,0,0.993,6,1,nghi_sot_nhan_1,,"giữ: P5 'ở mức ổn' + 'tạm được' = chê, người gán đúng"
+train_2725,an_uong_khen,0,0.993,6,1,nghi_sot_nhan_1,,giữ: 'nhiều món nhưng chưa ngon' — lưỡng lự
+train_4112,an_uong_khen,0,0.993,6,0,nghi_sot_nhan_1,1,'ăn sáng trong tiếng đàn piano thật thú vị'
+train_0258,an_uong_che,0,0.993,6,0,nghi_sot_nhan_1,,giữ: thiếu snack/nước trong phòng — lưỡng lự phong
+train_4229,an_uong_che,0,0.993,6,0,nghi_sot_nhan_1,1,"A19: ít người phục vụ, chờ đợi"
+train_1336,tien_nghi_khen,0,0.993,6,1,nghi_sot_nhan_1,,giữ: P8 mô tả khu vui chơi
+train_3658,tien_nghi_khen,0,0.993,6,0,nghi_sot_nhan_1,,"giữ: nửa khen nửa chê, lưỡng lự"
+train_3978,nhan_vien_khen,1,0.008,6,1,nghi_gan_nham_1,,giữ: A4 vệ sinh hàng ngày = khen dọn phòng
+train_2212,sach_se_che,0,0.992,6,0,nghi_sot_nhan_1,1,A4: treo biển không ai dọn phòng
+train_3670,sach_se_che,0,0.992,6,0,nghi_sot_nhan_1,1,A3: chất tẩy rửa mùi khó chịu
+train_3700,sach_se_che,0,0.992,6,0,nghi_sot_nhan_1,1,"A3: phòng ẩm, mùi khó chịu"
+train_1647,gia_tri_khen,0,0.992,6,0,nghi_sot_nhan_1,1,'bù lại với mức giá này thì ăn sáng khá tốt'
+train_1325,gia_tri_khen,1,0.008,6,1,nghi_gan_nham_1,,giữ: đưa đón miễn phí = giá trị
+train_1518,an_uong_khen,0,0.992,6,0,nghi_sot_nhan_1,,giữ: P8 'có buổi ăn sáng buffet' = mô tả
+train_0295,tien_nghi_khen,0,0.992,6,0,nghi_sot_nhan_1,,"giữ: A14 tivi internet → phong, người gán đúng"
+train_3360,tien_nghi_khen,0,0.992,6,0,nghi_sot_nhan_1,,giữ: 'dịch vụ đầy đủ' mơ hồ
+train_4255,tien_nghi_che,0,0.992,6,0,nghi_sot_nhan_1,,giữ: chỗ ăn sáng nhỏ → an_uong theo đề (đã có)
+train_0115,sach_se_che,1,0.009,6,1,nghi_gan_nham_1,,giữ: nước chỗ rửa chân bẩn — model trượt giọng mỉa mai
+train_0285,phong_khen,1,0.009,6,1,nghi_gan_nham_1,,"giữ: 'tiện nghi' đứng riêng, mơ hồ"
+train_0707,phong_che,0,0.991,6,0,nghi_sot_nhan_1,,"giữ: P7 góp ý máy phát điện → tien_nghi (đã có), không phải phong"
+train_2208,phong_che,0,0.991,6,1,nghi_sot_nhan_1,,giữ: chê cách gộp phòng = nhan_vien là chính
+train_3529,phong_che,1,0.009,6,1,nghi_gan_nham_1,0,"A3: mùi hôi → sach_se, đa số không gán phong"
+train_4208,gia_tri_khen,0,0.991,6,0,nghi_sot_nhan_1,,"giữ: tiệm giặt rẻ ở NGOÀI ks, model sai phạm vi"
+train_2361,an_uong_khen,0,0.991,6,0,nghi_sot_nhan_1,1,"chuẩn bị bữa sáng, đồ ăn nhẹ free, quà mang về"
+train_4521,an_uong_khen,1,0.009,6,1,nghi_gan_nham_1,,giữ: minibar trang bị đầy đủ
+train_3528,tien_nghi_che,1,0.009,6,1,nghi_gan_nham_1,,"giữ: hành lang âm u, đèn cảm ứng đáng sợ"
+train_2347,nhan_vien_khen,0,0.99,6,0,nghi_sot_nhan_1,1,'Nhân viên' đứng đầu danh sách điểm tốt
+train_2266,nhan_vien_khen,1,0.01,6,1,nghi_gan_nham_1,,giữ: A15 'mọi dịch vụ rất oke'
+train_0546,nhan_vien_che,1,0.01,6,1,nghi_gan_nham_1,,giữ: A4 dọn phòng chưa sạch = nhan_vien + sach_se
+train_0938,sach_se_khen,0,0.99,6,0,nghi_sot_nhan_1,,"giữ: 'sạch' là xe máy cho thuê, không phải ks"
+train_0130,sach_se_khen,1,0.01,6,1,nghi_gan_nham_1,,giữ: có chị dọn phòng hàng ngày = khen nhẹ
+train_3167,phong_khen,1,0.01,6,1,nghi_gan_nham_1,,giữ: 'dịch vụ thuê phòng tốt' mơ hồ
+train_0936,phong_che,1,0.01,6,1,nghi_gan_nham_1,,giữ: lưỡng lự ks cũ ↔ phòng
+train_3561,tien_nghi_khen,0,0.99,6,0,nghi_sot_nhan_1,,giữ: bãi biển đẹp → vi_tri
+train_1845,tien_nghi_khen,1,0.01,6,1,nghi_gan_nham_1,,giữ: 'khách sạn lớn' = quy mô
+train_2976,sach_se_che,1,0.011,6,1,nghi_gan_nham_1,,giữ: A6 hồ bơi nước đục
+train_1783,gia_tri_che,0,0.989,6,0,nghi_sot_nhan_1,1,A18: báo giá 800k vs booking 512k
+train_4630,an_uong_che,0,0.989,6,1,nghi_sot_nhan_1,1,'bữa sáng ổn hơn bữa trưa' = ngầm chê bữa trưa
+train_0099,an_uong_che,1,0.011,6,1,nghi_gan_nham_1,,giữ: sợi kim loại trong tô súp — model trượt review dài
+train_2999,nhan_vien_khen,0,0.988,6,0,nghi_sot_nhan_1,,"giữ: mytour hỗ trợ, không phải nv ks"
+train_0971,sach_se_che,0,0.988,6,0,nghi_sot_nhan_1,1,P7: góp ý dọn rác bãi tắm = chê vệ sinh
+train_2058,vi_tri_che,0,0.988,6,0,nghi_sot_nhan_1,1,"khu vực xung quanh đang xây, ngổn ngang"
+train_2364,vi_tri_che,0,0.988,6,0,nghi_sot_nhan_1,,giữ: A10 view bị khuất → phong (đã có)
+train_1642,vi_tri_che,1,0.012,6,1,nghi_gan_nham_1,,giữ: A7 'tiếng ồn bên ngoài'
+train_2988,phong_khen,0,0.988,6,1,nghi_sot_nhan_1,1,A11: đầy đủ thiết bị tiện ích (phòng)
+train_2380,phong_khen,1,0.012,6,1,nghi_gan_nham_1,,giữ: nhà gỗ mái lá độc đáo = khen phòng
+train_3887,phong_che,0,0.988,6,0,nghi_sot_nhan_1,1,A8: thiết bị ồn ngay cửa sổ phòng
+train_3825,nhan_vien_che,1,0.013,6,1,nghi_gan_nham_1,,giữ: không trái cây tiếp đón = dịch vụ thiếu
+train_1572,tien_nghi_khen,1,0.013,6,1,nghi_gan_nham_1,,giữ: dịch vụ y tế 24/7 — model trượt review dài
+train_4069,tien_nghi_khen,1,0.013,6,1,nghi_gan_nham_1,,giữ: A12 'khách sạn mới đẹp'
+train_0136,nhan_vien_khen,0,0.986,6,0,nghi_sot_nhan_1,,giữ: 'lịch sự' không rõ về ai
+train_3240,nhan_vien_khen,1,0.014,6,1,nghi_gan_nham_1,,giữ: được up phòng free = nv tốt
+train_2374,nhan_vien_che,1,0.014,6,1,nghi_gan_nham_1,,giữ: phân biệt khách = thái độ
+train_0380,sach_se_che,0,0.986,6,0,nghi_sot_nhan_1,1,bãi biển riêng hơi bẩn
+train_0595,gia_tri_che,0,0.986,6,0,nghi_sot_nhan_1,1,A18: thu 120k túi giặt không báo trước
+train_1978,tien_nghi_khen,0,0.986,6,0,nghi_sot_nhan_1,,giữ: 'ks quá rộng nhưng hàng quán vắng' — mơ hồ
+train_2225,tien_nghi_khen,0,0.986,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn rất đẹp'
+train_3230,tien_nghi_khen,1,0.014,6,1,nghi_gan_nham_1,,giữ: 'khách sạn mới' A12
+train_0854,tien_nghi_che,1,0.014,6,1,nghi_gan_nham_1,,giữ: quầy lễ tân nóng không bật điều hòa = sảnh
+train_0579,nhan_vien_che,0,0.985,6,0,nghi_sot_nhan_1,1,"A4: vệ sinh không kỹ, không thay ga 3 ngày"
+train_3978,nhan_vien_che,0,0.985,6,1,nghi_sot_nhan_1,1,"phải gọi nhắc khăn, thiếu nước"
+train_3022,vi_tri_khen,0,0.985,6,0,nghi_sot_nhan_1,1,'gần ks có nhiều địa điểm ăn ngon'
+train_0975,vi_tri_che,0,0.985,6,0,nghi_sot_nhan_1,,giữ: đậu xe xa là NỘI KHU → tien_nghi (đã có)
+train_2939,vi_tri_che,0,0.985,6,0,nghi_sot_nhan_1,1,"gần đó không quán ăn, phải taxi ra trung tâm"
+train_1817,tien_nghi_khen,0,0.985,6,0,nghi_sot_nhan_1,,giữ: P8 'có tuyến xe buýt' = mô tả
+train_0806,phong_che,1,0.016,6,1,nghi_gan_nham_1,,giữ: 'ks cũ sửa sang lại' — lưỡng lự
+train_2364,phong_che,1,0.016,6,1,nghi_gan_nham_1,,giữ: A10 đúng như người gán
+train_4404,phong_che,1,0.016,6,1,nghi_gan_nham_1,,giữ: A8 khoan ầm ầm cả ngày
+train_4376,gia_tri_che,1,0.016,6,1,nghi_gan_nham_1,,"giữ: 'như bị lừa, không tương xứng' = chê giá trị"
+train_1663,tien_nghi_khen,1,0.016,6,1,nghi_gan_nham_1,,giữ: 'ks siu sang xịn đẹp' A12
+train_3201,tien_nghi_khen,1,0.016,6,1,nghi_gan_nham_1,,giữ: 'phong cách độc đáo' A12
+train_3842,nhan_vien_khen,1,0.017,6,1,nghi_gan_nham_1,,giữ: 'cảm ơn kỹ thuật có giải pháp' = khen nhẹ
+train_2203,sach_se_che,0,0.983,6,0,nghi_sot_nhan_1,1,tường bong tróc 'nhìn hơi bẩn'
+train_0306,vi_tri_che,0,0.983,6,1,nghi_sot_nhan_1,,"giữ: 'đường kết nối các khu' là NỘI KHU, không phải vị trí"
+train_1887,phong_khen,0,0.983,6,0,nghi_sot_nhan_1,1,A10: 'ks view đẹp'
+train_1466,phong_khen,1,0.017,6,1,nghi_gan_nham_1,,giữ: A10 view đẹp = phong khen
+train_1883,phong_khen,1,0.017,6,1,nghi_gan_nham_1,,"giữ: 'tiện nghi, thoải mái' gắn phòng"
+train_0735,phong_che,0,0.983,6,0,nghi_sot_nhan_1,1,hệ thống cống trong phòng hỏng nặng
+train_0158,tien_nghi_khen,0,0.983,6,0,nghi_sot_nhan_1,,"giữ: 'Tiện nghi...' cụt, mơ hồ"
+train_1256,tien_nghi_khen,1,0.017,6,1,nghi_gan_nham_1,0,"chỉ nhắc wifi (yếu), không có khen"
+train_0595,tien_nghi_che,1,0.017,6,1,nghi_gan_nham_1,0,"điều hòa → phong, túi giặt → gia_tri; không có ý tien_nghi"
+train_0922,tien_nghi_che,1,0.017,6,1,nghi_gan_nham_1,,giữ: tour nghe ca bát nháo = dịch vụ tour
+train_2276,tien_nghi_che,1,0.017,6,1,nghi_gan_nham_1,,giữ: 'nội thất khách sạn rất tệ' A12
+train_3081,tien_nghi_che,1,0.017,6,1,nghi_gan_nham_1,,"giữ: WC khu nhà hàng hỏng, bẩn"
+train_2474,vi_tri_khen,1,0.018,6,1,nghi_gan_nham_1,,giữ: 'view đồng lúa chill' — lưỡng lự phong/vi_tri
+train_2342,phong_khen,0,0.982,6,0,nghi_sot_nhan_1,1,A11: 'chỗ ở thoáng mát tiện nghi'
+train_1286,phong_che,0,0.982,6,0,nghi_sot_nhan_1,,giữ: mốc/mùi → sach_se là chính
+train_0576,gia_tri_khen,1,0.018,6,1,nghi_gan_nham_1,,giữ: 'một ks đáng giá'
+train_0585,gia_tri_che,0,0.982,6,0,nghi_sot_nhan_1,1,A18: ăn mì hết hạn vẫn tính tiền
+train_2281,nhan_vien_khen,0,0.981,6,1,nghi_sot_nhan_1,1,câu cuối: 'thái độ phục vụ tốt nhiệt tình'
+train_0180,nhan_vien_khen,1,0.019,6,1,nghi_gan_nham_1,,giữ: cảm ơn + hài lòng mọi thứ
+train_2625,vi_tri_khen,0,0.981,6,0,nghi_sot_nhan_1,,giữ: A10 view sông → phong (đã có)
+train_2680,vi_tri_khen,0,0.981,6,0,nghi_sot_nhan_1,,giữ: 'cảnh đẹp' mơ hồ
+train_2380,vi_tri_khen,1,0.019,6,1,nghi_gan_nham_1,,"giữ: đảo, bãi biển đẹp"
+train_1939,vi_tri_che,0,0.981,6,0,nghi_sot_nhan_1,,giữ: đi bộ xa là NỘI KHU resort
+train_2849,phong_che,0,0.981,6,0,nghi_sot_nhan_1,,"giữ: 'phòng ăn sáng' = nhà hàng, model tách từ sai"
+train_1544,phong_che,1,0.019,6,1,nghi_gan_nham_1,,"giữ: khăn rách cũ (không dấu, model trượt)"
+train_0750,tien_nghi_khen,0,0.981,6,0,nghi_sot_nhan_1,1,tour quanh vịnh miễn phí = tiện ích
+train_2988,tien_nghi_khen,1,0.019,6,1,nghi_gan_nham_1,0,A11: thiết bị phòng → phong; thang máy chỉ có chê
+train_0280,sach_se_khen,0,0.98,6,0,nghi_sot_nhan_1,1,"'nội thất mới, sạch sẽ'"
+train_2208,phong_khen,1,0.02,6,1,nghi_gan_nham_1,,giữ: 'phòng to lịch sự hơn' = khen nhẹ
+train_0426,phong_che,1,0.02,6,1,nghi_gan_nham_1,,giữ: ổ điện có vấn đề = thiết bị phòng
+train_0631,gia_tri_khen,1,0.02,6,1,nghi_gan_nham_1,,giữ: trái cây/đồ ăn vặt free
+train_3301,tien_nghi_khen,0,0.98,6,0,nghi_sot_nhan_1,1,"A12: trang trí đẹp, nội thất hiện đại"
+train_2315,nhan_vien_khen,1,0.021,6,1,nghi_gan_nham_1,,giữ: 'nhân viên thân thiện'
+train_1198,vi_tri_khen,0,0.979,6,0,nghi_sot_nhan_1,1,'Vị trí... Rất tốt'
+train_0460,vi_tri_che,1,0.021,6,1,nghi_gan_nham_1,,giữ: tháp đồng hồ chắn = khu xung quanh
+train_2354,phong_khen,1,0.021,6,1,nghi_gan_nham_1,0,không thấy khen phòng
+train_1817,gia_tri_khen,1,0.021,6,1,nghi_gan_nham_1,,giữ: spa giá tương đối rẻ
+train_1276,tien_nghi_khen,1,0.021,6,1,nghi_gan_nham_1,,giữ: dịch vụ tour tham quan
+train_1211,tien_nghi_che,1,0.021,6,1,nghi_gan_nham_1,,"giữ: 'sảnh ks không có mùi thơm, hơi tiếc' = chê nhẹ"
+train_1923,tien_nghi_che,1,0.021,6,1,nghi_gan_nham_1,,giữ: 'không phục vụ ăn uống' — lưỡng lự an_uong/tien_nghi
+train_0396,nhan_vien_che,0,0.978,6,0,nghi_sot_nhan_1,1,A19: 'nhà hàng phục vụ ko tốt'
+train_2243,vi_tri_khen,1,0.022,6,1,nghi_gan_nham_1,,giữ: 'view đẹp' — lưỡng lự A10
+train_4367,vi_tri_che,1,0.022,6,1,nghi_gan_nham_1,,giữ: biển sóng to không tắm được
+train_0455,gia_tri_khen,0,0.978,6,0,nghi_sot_nhan_1,,"giữ: nhà hàng Nhật BÊN CẠNH, model sai phạm vi"
+train_0643,an_uong_che,1,0.022,6,1,nghi_gan_nham_1,,giữ: P2 đúng như người gán
+train_2708,tien_nghi_khen,1,0.022,6,1,nghi_gan_nham_1,,giữ: 'khách sạn mới' A12
+train_4391,phong_khen,1,0.023,6,1,nghi_gan_nham_1,,giữ: 'thiết kế đẹp' — lưỡng lự phong/tien_nghi
+train_0747,phong_che,0,0.977,6,1,nghi_sot_nhan_1,,giữ: nhà tắm CHUNG hư chốt → tien_nghi (đã có)
+train_3436,phong_che,1,0.023,6,1,nghi_gan_nham_1,,giữ: máy lạnh/quạt trần = A14 phong
+train_4405,an_uong_che,1,0.023,6,1,nghi_gan_nham_1,,giữ: bị thu thêm vé ăn sáng trái quy định
+train_2235,tien_nghi_che,1,0.023,6,1,nghi_gan_nham_1,,giữ: P7 góp ý tour phong phú hơn
+train_1400,phong_khen,1,0.024,6,1,nghi_gan_nham_1,,giữ: có chuẩn bị cũi cho bé
+train_1542,phong_che,0,0.976,6,0,nghi_sot_nhan_1,,giữ: mất sóng điện thoại — khó quy khía cạnh
+train_0669,an_uong_khen,0,0.976,6,1,nghi_sot_nhan_1,,"giữ: P2 'không tệ, chấp nhận được' = tạm"
+train_3827,tien_nghi_khen,0,0.976,6,1,nghi_sot_nhan_1,,giữ: 'khuôn viên rộng NHƯNG rất xấu' — chê là chính
+train_4407,tien_nghi_khen,0,0.976,6,0,nghi_sot_nhan_1,,"giữ: A11 tiện nghi gắn phòng, không phải tien_nghi"
+train_0867,tien_nghi_khen,1,0.024,6,1,nghi_gan_nham_1,,giữ: như trên
+train_2213,tien_nghi_che,1,0.024,6,1,nghi_gan_nham_1,,giữ: 'lễ tân (sảnh) khá chật hẹp'
+train_3007,tien_nghi_che,1,0.024,6,1,nghi_gan_nham_1,,giữ: A12 trang thiết bị quá cũ
+train_4487,tien_nghi_che,1,0.024,6,1,nghi_gan_nham_1,,giữ: mang dép đi tắm có thể bị mất
+train_1315,an_uong_khen,0,0.975,6,0,nghi_sot_nhan_1,,"giữ: 'đồ ăn ở đây' = Nha Trang, ngoài ks"
+train_0947,tien_nghi_che,1,0.025,6,1,nghi_gan_nham_1,,giữ: dịch vụ giặt — lưỡng lự
+train_4232,nhan_vien_che,0,0.974,6,1,nghi_sot_nhan_1,1,xử lý sự cố làm phiền khách
+train_0049,vi_tri_khen,0,0.974,6,0,nghi_sot_nhan_1,1,khu vực xung quanh nhiều quán ăn
+train_1843,phong_che,1,0.026,6,1,nghi_gan_nham_1,,giữ: 'ks cần nâng cấp' — vùng lưỡng lự
+train_2605,gia_tri_che,0,0.974,6,0,nghi_sot_nhan_1,1,A18: phụ thu 30% bất hợp lý
+train_1370,an_uong_khen,1,0.026,6,1,nghi_gan_nham_1,,giữ: trải nghiệm tự làm bánh mì = khen
+train_1331,an_uong_che,1,0.026,6,1,nghi_gan_nham_1,,giữ: không còn phát nước — lưỡng lự phong
+train_3363,sach_se_che,0,0.973,6,0,nghi_sot_nhan_1,1,A3: đồ nhà tắm 'mùi rất kinh'
+train_2056,vi_tri_che,0,0.973,6,1,nghi_sot_nhan_1,,giữ: 'trong hẻm tuy nhiên đường lớn' = trung hòa
+train_4223,vi_tri_che,0,0.973,6,0,nghi_sot_nhan_1,1,'xung quanh ít nhà hàng ăn uống'
+train_1216,phong_khen,0,0.973,6,0,nghi_sot_nhan_1,1,'phòng ở' trong danh sách điểm tốt
+train_4004,an_uong_che,0,0.973,6,0,nghi_sot_nhan_1,1,chỗ ăn sáng nhỏ (nhà hàng của ks)
+train_3909,phong_che,1,0.028,6,1,nghi_gan_nham_1,,giữ: lưỡng lự ks cũ ↔ phòng cũ
+train_3709,phong_che,0,0.971,6,0,nghi_sot_nhan_1,1,nước tắm bị vàng (không dấu)
+train_4297,tien_nghi_khen,1,0.029,6,1,nghi_gan_nham_1,,giữ: 'không gian yên tĩnh thích hợp nghỉ dưỡng'
+train_1087,sach_se_che,0,0.97,6,1,nghi_sot_nhan_1,,giữ: 'review bảo không sạch NHƯNG đến thấy sạch' — model trượt
+train_4596,vi_tri_che,0,0.97,6,0,nghi_sot_nhan_1,1,"ngay ngã tư, xe khó đỗ/quay đầu"
+train_0832,nhan_vien_khen,0,0.969,6,1,nghi_sot_nhan_1,,"giữ: chỉ có chê phục vụ, model sai"
+train_3527,phong_khen,0,0.969,6,0,nghi_sot_nhan_1,,giữ: A1/A4 sạch sẽ → sach_se
+train_2564,phong_che,1,0.031,6,1,nghi_gan_nham_1,,giữ: A8 khách đoàn cùng tầng ồn ào
+train_1494,tien_nghi_khen,0,0.969,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn mới'
+train_3966,nhan_vien_khen,1,0.032,6,1,nghi_gan_nham_1,,giữ: 'đội ngũ buồng phòng tốt' = khen
+train_2141,vi_tri_khen,0,0.968,6,0,nghi_sot_nhan_1,,giữ: view vịnh → phong (đã có)
+train_2438,phong_khen,0,0.968,6,1,nghi_sot_nhan_1,,giữ: 'phòng ngủ hợp lý với giá' — gán gia_tri là chính
+train_3337,phong_khen,0,0.967,6,0,nghi_sot_nhan_1,1,A10: 'view biển đẹp'
+train_1319,phong_khen,1,0.033,6,1,nghi_gan_nham_1,,giữ: 'thoải mái'
+train_0460,phong_che,1,0.033,6,1,nghi_gan_nham_1,,giữ: A10 view bị chắn
+train_0593,an_uong_khen,1,0.033,6,1,nghi_gan_nham_1,,giữ: 'đa dạng nhưng không ngon' = vừa khen vừa chê
+train_4651,tien_nghi_khen,0,0.967,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn hiện đại'
+train_0922,tien_nghi_khen,1,0.033,6,1,nghi_gan_nham_1,,giữ: 'ks đẹp' A12
+train_0807,tien_nghi_che,1,0.033,6,1,nghi_gan_nham_1,,giữ: 'tiện nghi dịch vụ chưa xứng tầm'
+train_1750,vi_tri_khen,1,0.034,6,1,nghi_gan_nham_1,,giữ: bãi biển sạch trong
+train_0907,phong_khen,0,0.966,6,1,nghi_sot_nhan_1,1,A10: 'view đẹp'
+train_3127,gia_tri_khen,1,0.034,6,1,nghi_gan_nham_1,,giữ: bán vé Bà Nà giá rẻ
+train_1629,an_uong_che,1,0.034,6,1,nghi_gan_nham_1,,giữ: mất chỗ ngồi khi đi lấy đồ ăn
+train_3588,nhan_vien_khen,1,0.035,6,1,nghi_gan_nham_1,,giữ: 'xử lý rất nhanh & done việc' = khen
+train_0667,vi_tri_khen,0,0.965,6,0,nghi_sot_nhan_1,1,xung quanh nhiều quán ăn ngon
+train_3436,an_uong_che,1,0.035,6,1,nghi_gan_nham_1,,"giữ: buffet ít món, chưa đậm đà"
+train_1810,tien_nghi_khen,0,0.965,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn to đẹp'
+train_2870,gia_tri_che,1,0.036,6,1,nghi_gan_nham_1,,"giữ: book bảo có chỗ đỗ, hoá ra mất 70k gửi ngoài"
+train_1714,tien_nghi_khen,1,0.036,6,1,nghi_gan_nham_1,,giữ: chỗ tắm nước ngọt + khăn sẵn = tiện ích
+train_1478,tien_nghi_che,1,0.036,6,1,nghi_gan_nham_1,,giữ: trả 7tr không được vào khu vui chơi
+train_1100,gia_tri_che,0,0.964,6,0,nghi_sot_nhan_1,1,A18: báo giá sai nghiệp vụ
+train_1616,tien_nghi_khen,0,0.964,6,0,nghi_sot_nhan_1,1,A12: 'ks đẹp'
+train_4260,sach_se_che,0,0.963,6,0,nghi_sot_nhan_1,1,A3: phòng cũ nên có mùi
+train_1689,phong_che,0,0.963,6,0,nghi_sot_nhan_1,1,"A10: không view biển trực diện, 'hơi thất vọng' (đa số gán phong, bạn quyết)"
+train_0049,phong_khen,1,0.038,6,1,nghi_gan_nham_1,0,A1: 'phòng cực kỳ sạch' → sach_se
+train_3128,phong_che,1,0.038,6,1,nghi_gan_nham_1,1,P7: góp ý trái cây + nước trong phòng theo ngày
+train_4400,phong_khen,0,0.962,6,1,nghi_sot_nhan_1,,giữ: 'nội thất cơ bản' = trung tính
+train_3833,phong_che,0,0.962,6,0,nghi_sot_nhan_1,1,P6: tường hơi tróc sơn
+train_4277,tien_nghi_khen,0,0.962,6,0,nghi_sot_nhan_1,,giữ: 'biển rất đẹp' → vi_tri (đã có)
+train_0658,nhan_vien_che,1,0.039,6,1,nghi_gan_nham_1,,giữ: xếp phòng trái ghi chú = xử lý kém
+train_3670,phong_che,1,0.039,6,1,nghi_gan_nham_1,0,"A3: mùi → sach_se, đa số không gán phong"
+train_0747,tien_nghi_che,1,0.039,6,1,nghi_gan_nham_1,,giữ: đúng như người gán
+train_1714,phong_khen,0,0.961,6,0,nghi_sot_nhan_1,,giữ: không thấy khen phòng; model sai
+train_2936,phong_khen,0,0.961,6,0,nghi_sot_nhan_1,,giữ: 'sắp xếp phòng tốt' thiên về nhan_vien
+train_3123,phong_khen,0,0.96,6,1,nghi_sot_nhan_1,,"giữ: P8 'view biển' = mô tả, người gán để trung tính"
+train_2137,vi_tri_che,1,0.041,6,1,nghi_gan_nham_1,,giữ: bãi tắm bờ kè khó tắm
+train_2096,phong_khen,1,0.041,6,1,nghi_gan_nham_1,0,"'phòng cũng tầm thường', bồn massage hư — không có khen"
+train_1840,phong_che,1,0.041,6,1,nghi_gan_nham_1,,giữ: nước nhiều cát = thiết bị phòng
+train_1597,gia_tri_khen,1,0.041,6,1,nghi_gan_nham_1,,giữ: 100usd thuê được = nhận xét giá
+train_1437,nhan_vien_che,1,0.042,6,1,nghi_gan_nham_1,,giữ: P7+A4 thời gian dọn phòng chưa phù hợp
+train_1679,nhan_vien_che,1,0.042,6,1,nghi_gan_nham_1,,giữ: yêu cầu khăn/nước mãi không có = phục vụ
+train_2494,vi_tri_khen,1,0.042,6,1,nghi_gan_nham_1,,"giữ: 'phong canh rat dep' (không dấu, model trượt)"
+train_1950,phong_khen,1,0.042,6,1,nghi_gan_nham_1,0,'bạn cùng phòng dễ thương' không phải thuộc tính ks
+train_2674,an_uong_khen,1,0.042,6,1,nghi_gan_nham_1,,giữ: linh động phục vụ bữa trưa
+train_0339,vi_tri_che,0,0.958,6,1,nghi_sot_nhan_1,1,"khó đi bộ ăn tối, lựa chọn quanh đó ít"
+train_1075,an_uong_khen,1,0.043,6,1,nghi_gan_nham_1,,"giữ: nhà hàng tận tâm, hỗ trợ người ăn chay"
+train_2114,tien_nghi_che,1,0.043,6,1,nghi_gan_nham_1,,giữ: 'ks chưa xây xong hoàn thành'
+train_4267,nhan_vien_che,0,0.957,6,0,nghi_sot_nhan_1,1,"P7: góp ý tư vấn, thông báo dịch vụ"
+train_3007,phong_che,0,0.957,6,0,nghi_sot_nhan_1,,giữ: đã gán ở tien_nghi
+train_1484,nhan_vien_khen,0,0.956,6,0,nghi_sot_nhan_1,1,A15: 'dịch vụ khá tốt'
+train_2157,phong_che,0,0.956,6,0,nghi_sot_nhan_1,,giữ: hôi/ga bẩn → sach_se là chính
+train_2520,tien_nghi_khen,0,0.956,6,1,nghi_sot_nhan_1,,"giữ: P8 'có ăn sáng, sauna' = mô tả"
+train_2022,gia_tri_che,1,0.045,6,1,nghi_gan_nham_1,,giữ: phòng nhỏ so với cùng giá tiền
+train_3145,tien_nghi_che,1,0.045,6,1,nghi_gan_nham_1,,giữ: A12 'khách sạn đã cũ'
+train_4103,nhan_vien_khen,1,0.046,6,1,nghi_gan_nham_1,,giữ: tiêu đề 'thái độ phục vụ' = điểm tốt (không dấu)
+train_1192,gia_tri_khen,1,0.046,6,1,nghi_gan_nham_1,,"giữ: free massage, free phở = giá trị"
+train_0942,nhan_vien_khen,0,0.954,6,0,nghi_sot_nhan_1,1,A15: 'dịch vụ chất lượng'
+train_1360,phong_khen,0,0.954,6,1,nghi_sot_nhan_1,1,A10: 'view nhìn ra sông hàn rất thích'
+train_0574,phong_che,1,0.047,6,1,nghi_gan_nham_1,,giữ: P6 'phòng nhỏ'
+train_0285,an_uong_che,1,0.047,6,1,nghi_gan_nham_1,,giữ: 'còn ít bát đũa' = chê
+train_1731,sach_se_che,0,0.953,6,0,nghi_sot_nhan_1,1,A4: 2 ngày không dọn phòng
+train_3404,vi_tri_che,0,0.953,6,1,nghi_sot_nhan_1,,giữ: 'không ở trung tâm' nhưng tổng thể khen
+train_3934,tien_nghi_che,0,0.953,6,0,nghi_sot_nhan_1,1,hồ bơi hết nước dừa như quảng cáo
+train_1623,vi_tri_khen,0,0.952,6,1,nghi_sot_nhan_1,,giữ: 'yên tĩnh xung quanh' — người gán để trung tính
+train_0541,tien_nghi_khen,0,0.952,6,0,nghi_sot_nhan_1,1,A12: 'resort đẹp'
+train_2871,nhan_vien_khen,1,0.049,6,1,nghi_gan_nham_1,,giữ: A4 'phòng nv dọn dẹp sạch'
+train_2372,vi_tri_che,1,0.049,6,1,nghi_gan_nham_1,,giữ: bên cạnh ks đang xây dở
+train_4438,nhan_vien_khen,0,0.951,6,0,nghi_sot_nhan_1,1,'chất lượng phục vụ tốt'
+train_3321,nhan_vien_che,0,0.951,6,0,nghi_sot_nhan_1,,giữ: đến nơi mới báo hồ bảo trì — lưỡng lự
+train_2759,vi_tri_khen,1,0.051,6,1,nghi_gan_nham_1,,giữ: gần sông hàn
+train_4059,vi_tri_khen,1,0.051,6,1,nghi_gan_nham_1,,giữ: 'khung cảnh đẹp'
+train_1390,an_uong_che,0,0.949,6,0,nghi_sot_nhan_1,1,"bữa sáng kết thúc 9h, dễ bị lỡ"
+train_0007,phong_khen,1,0.052,6,1,nghi_gan_nham_1,0,A1: 'phòng ốc sạch' → sach_se; còn lại là chê
+train_2335,phong_che,0,0.948,6,1,nghi_sot_nhan_1,1,P6: 'các phòng đều không lớn'
+train_3944,phong_che,0,0.948,6,1,nghi_sot_nhan_1,,giữ: A3 ẩm thấp → sach_se (đã có)
+train_0432,gia_tri_che,0,0.948,6,0,nghi_sot_nhan_1,1,A17: set ăn đắt và ít
+train_3225,tien_nghi_khen,0,0.948,6,0,nghi_sot_nhan_1,1,"A12: 'khách sạn mới, mọi thứ đều chuẩn'"
+train_1665,vi_tri_khen,1,0.053,6,1,nghi_gan_nham_1,,giữ: vừa ăn uống vừa mua sắm thuận tiện (không dấu)
+train_0747,nhan_vien_che,1,0.054,6,1,nghi_gan_nham_1,,giữ: A4 không thay khăn mỗi ngày
+train_2923,phong_khen,1,0.054,6,1,nghi_gan_nham_1,,giữ: P4 'tiện nghi nhìn chung ổn'
+train_2141,phong_che,1,0.054,6,1,nghi_gan_nham_1,,giữ: P7 góp ý giá phơi quần áo
+train_3147,tien_nghi_che,1,0.054,6,1,nghi_gan_nham_1,,giữ: show múa lửa của ks
+train_0991,nhan_vien_khen,0,0.946,6,0,nghi_sot_nhan_1,,giữ: 'bạn [TEN]' có thể là nv nền tảng đặt phòng
+train_1404,gia_tri_khen,1,0.055,6,1,nghi_gan_nham_1,,giữ: 'lựa chọn rất đáng giá'
+train_2486,nhan_vien_khen,0,0.945,6,0,nghi_sot_nhan_1,1,A15: 'dịch vụ tốt'
+train_3872,an_uong_khen,0,0.945,6,0,nghi_sot_nhan_1,1,'bữa sáng ngắm sông rất tuyệt vời' (không dấu)
+train_3995,phong_khen,1,0.056,6,1,nghi_gan_nham_1,,giữ: 'phong o rong' = phòng rộng (không dấu)
+train_2031,an_uong_che,1,0.056,6,1,nghi_gan_nham_1,,"giữ: 'bữa ăn sáng' cụt, không đủ thông tin"
+train_3645,tien_nghi_khen,1,0.056,6,1,nghi_gan_nham_1,,giữ: A11 'đầy đủ tiện nghi' gắn motel
+train_4041,nhan_vien_che,0,0.944,6,0,nghi_sot_nhan_1,1,A15: 'dịch vụ quá kém'
+train_2372,phong_khen,0,0.944,6,1,nghi_sot_nhan_1,,giữ: P8 mô tả phòng hướng biển 1 phần
+train_1311,an_uong_che,1,0.057,6,1,nghi_gan_nham_1,,"giữ: ăn dưa hấu bị nôn — chê đồ ăn, model trượt"
+train_1631,an_uong_che,1,0.057,6,1,nghi_gan_nham_1,,giữ: nv nhà hàng đứng quá gần khi ăn
+train_1478,gia_tri_che,0,0.943,6,0,nghi_sot_nhan_1,1,A18: thu phí không hoàn tiền
+train_0080,tien_nghi_che,0,0.943,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn hơi cũ kỹ'
+train_1795,tien_nghi_che,0,0.943,6,1,nghi_sot_nhan_1,,giữ: P8 'chưa trải nghiệm hồ bơi' = mô tả
+train_1049,gia_tri_che,1,0.058,6,1,nghi_gan_nham_1,,giữ: A18 mất tiền phòng
+train_0460,an_uong_che,0,0.942,6,0,nghi_sot_nhan_1,,"giữ: đồ ăn đắt là QUÁN NGOÀI, model sai phạm vi"
+train_3105,tien_nghi_che,0,0.942,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn hơi cũ'
+train_4266,tien_nghi_che,0,0.942,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn khá cũ'
+train_4376,phong_che,1,0.059,6,1,nghi_gan_nham_1,,"giữ: điều hòa hỏng, phòng ngộp"
+train_1150,tien_nghi_che,1,0.059,6,1,nghi_gan_nham_1,,giữ: thiết kế không đạt chuẩn 4 sao
+train_0600,vi_tri_khen,1,0.06,6,1,nghi_gan_nham_1,,giữ: khu yên tĩnh = khen vị trí
+train_0549,sach_se_khen,0,0.94,6,1,nghi_sot_nhan_1,1,'sạch sẽ rộng rãi thoáng mát'
+train_1106,nhan_vien_khen,1,0.062,6,1,nghi_gan_nham_1,,giữ: A15 'các dịch vụ tốt'
+train_4433,an_uong_khen,0,0.937,6,0,nghi_sot_nhan_1,,giữ: như trên
+train_0123,nhan_vien_che,0,0.936,6,0,nghi_sot_nhan_1,,"giữ: chê KHÁCH nước ngoài, không phải nhân viên; model sai"
+train_2183,nhan_vien_che,1,0.064,6,1,nghi_gan_nham_1,,giữ: P7 góp ý quy trình cọc/cccd
+train_4153,tien_nghi_che,0,0.935,6,0,nghi_sot_nhan_1,1,"A13: thang máy cần vệ sinh định kỳ, có mùi"
+train_0266,tien_nghi_khen,1,0.065,6,1,nghi_gan_nham_1,,giữ: 'đẹp đạt chuẩn 4*' A12
+train_4261,phong_che,0,0.934,6,0,nghi_sot_nhan_1,,giữ: A12 trang thiết bị ks cũ → tien_nghi (đã có)
+train_4210,tien_nghi_khen,0,0.934,6,0,nghi_sot_nhan_1,1,"sảnh ngồi chơi, cà phê, nhạc acoustic"
+train_0202,phong_che,1,0.066,6,1,nghi_gan_nham_1,,giữ: P7 góp ý hoa quả/yukata theo ngày
+train_2123,tien_nghi_khen,0,0.933,6,0,nghi_sot_nhan_1,1,A12: 'ks đẹp'
+train_3522,tien_nghi_che,0,0.933,6,1,nghi_sot_nhan_1,,"giữ: 'không khí trong lành' là khen, model trượt không dấu"
+train_3608,nhan_vien_che,1,0.068,6,1,nghi_gan_nham_1,,giữ: sửa cổng không báo trước
+train_2575,phong_khen,1,0.071,6,1,nghi_gan_nham_1,,"giữ: phòng chuẩn bị kỹ, đủ đồ dùng"
+train_1978,vi_tri_che,1,0.073,6,1,nghi_gan_nham_1,,giữ: người gán có lý do riêng
+train_2374,an_uong_che,1,0.073,6,1,nghi_gan_nham_1,,giữ: ăn sáng tầng hầm phân biệt
+train_1001,tien_nghi_khen,1,0.073,6,1,nghi_gan_nham_1,,giữ: A16 dịch vụ di chuyển tuyệt vời
+train_0886,vi_tri_khen,0,0.926,6,0,nghi_sot_nhan_1,1,băng qua đường là tới biển
+train_3456,nhan_vien_khen,0,0.925,6,1,nghi_sot_nhan_1,,giữ: 'kết quả tồi' — chỉ có chê; model sai
+train_3481,vi_tri_che,0,0.925,6,0,nghi_sot_nhan_1,1,"đường cấm ô tô, đi taxi vất vả"
+train_2243,gia_tri_che,0,0.924,6,0,nghi_sot_nhan_1,1,"A17: giá ăn trưa, tối rất cao"
+train_1750,vi_tri_che,1,0.076,6,1,nghi_gan_nham_1,,giữ: tháng 6 có sứa
+train_0707,tien_nghi_che,1,0.076,6,1,nghi_gan_nham_1,,giữ: P7 đúng như người gán
+train_2854,tien_nghi_che,0,0.923,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn đã hơi cũ'
+train_1018,nhan_vien_che,0,0.922,6,0,nghi_sot_nhan_1,1,"A4: dọn phòng chưa kỹ, ga lệch, chưa dọn lõi giấy"
+train_0936,tien_nghi_che,0,0.922,6,0,nghi_sot_nhan_1,1,A12: 'ks cũ hơn các ks khác'
+train_3168,phong_khen,1,0.079,6,1,nghi_gan_nham_1,,giữ: người gán gộp 'rộng rãi' vào phong
+train_1955,phong_khen,0,0.92,6,0,nghi_sot_nhan_1,,giữ: 'chọn phòng nhìn ra sông' = lời khuyên
+train_3032,nhan_vien_che,1,0.08,6,1,nghi_gan_nham_1,,giữ: không cung cấp giấy vệ sinh = phục vụ thiếu
+train_2370,phong_khen,1,0.08,6,1,nghi_gan_nham_1,,giữ: 'mọi thứ giống trong hình'
+train_3753,an_uong_che,0,0.919,6,0,nghi_sot_nhan_1,1,A19: múc bún như sợ khách lấy
+train_1569,phong_khen,1,0.081,6,1,nghi_gan_nham_1,,giữ: 'sạch sẽ rồi tiện nghi' gắn chỗ nghỉ
+train_4083,vi_tri_khen,1,0.082,6,1,nghi_gan_nham_1,,"giữ: cây xanh, không khí trong lành"
+train_1817,vi_tri_khen,0,0.917,6,0,nghi_sot_nhan_1,,giữ: 'phòng có vị trí đẹp' = view phòng → phong
+train_0913,vi_tri_che,0,0.917,6,1,nghi_sot_nhan_1,,giữ: 'không trung tâm lắm nhưng khá gần' = trung hòa
+train_2962,an_uong_khen,0,0.917,6,1,nghi_sot_nhan_1,,giữ: 'không thiếu đồ ăn nhưng chen chúc' — chê là chính
+train_0127,nhan_vien_che,0,0.916,6,1,nghi_sot_nhan_1,1,A19: phục vụ ăn sáng vừa làm vừa cười đùa
+train_0301,phong_khen,0,0.916,6,0,nghi_sot_nhan_1,,"giữ: A1 'phòng sạch, thơm' → sach_se"
+train_0371,tien_nghi_che,0,0.916,6,0,nghi_sot_nhan_1,1,"A12: 'khách sạn cũ', giá cao so csvc"
+train_3295,nhan_vien_che,0,0.915,6,0,nghi_sot_nhan_1,1,"cứu hộ không thấy, phản ứng yếu"
+train_0976,tien_nghi_che,0,0.915,6,0,nghi_sot_nhan_1,1,"sảnh chính đang sửa, phải đi vòng"
+train_4454,nhan_vien_che,1,0.086,6,1,nghi_gan_nham_1,,giữ: chính sách cọc/giữ CCCD gây khó chịu
+train_1610,phong_khen,1,0.086,6,1,nghi_gan_nham_1,,giữ: quầy bar nhỏ ngắm biển tại phòng (không dấu)
+train_4216,tien_nghi_khen,1,0.086,6,1,nghi_gan_nham_1,,giữ: 'mới và sạch sẽ' A12
+train_3475,an_uong_che,1,0.087,6,1,nghi_gan_nham_1,,giữ: 131usd không kèm ăn sáng
+train_2721,tien_nghi_khen,0,0.913,6,1,nghi_sot_nhan_1,,giữ: P8 'có dịch vụ xe điện' = mô tả
+train_4391,tien_nghi_khen,0,0.913,6,0,nghi_sot_nhan_1,,giữ: như trên
+train_3222,nhan_vien_khen,1,0.088,6,1,nghi_gan_nham_1,,giữ: up hạng phòng free
+train_0881,vi_tri_khen,0,0.912,6,1,nghi_sot_nhan_1,,giữ: 'trong hẻm nhưng an ninh' — lưỡng lự
+train_3939,vi_tri_khen,1,0.088,6,1,nghi_gan_nham_1,,"giữ: ra đường có quán ăn, siêu thị"
+train_0124,phong_che,1,0.088,6,1,nghi_gan_nham_1,,giữ: phòng ẩm hôi = chê phòng
+train_2205,phong_che,1,0.088,6,1,nghi_gan_nham_1,,giữ: giao sai loại giường
+train_0770,tien_nghi_che,0,0.912,6,0,nghi_sot_nhan_1,1,A12: 'đẹp nhưng hơi cũ'
+train_0880,nhan_vien_che,1,0.089,6,1,nghi_gan_nham_1,,giữ: A4 dọn phòng qua loa
+train_2660,sach_se_che,1,0.09,6,1,nghi_gan_nham_1,,giữ: 'drap giường bị ố' — model trượt review dài
+train_3484,phong_khen,1,0.09,6,1,nghi_gan_nham_1,,giữ: tặng nước/snack trong phòng
+train_3158,phong_che,0,0.909,6,1,nghi_sot_nhan_1,1,A10: view bị nhoè (kính phòng bẩn)
+train_0161,gia_tri_khen,0,0.909,6,0,nghi_sot_nhan_1,1,A17: nhà hàng ks giá phải chăng
+train_1403,an_uong_khen,0,0.909,6,1,nghi_sot_nhan_1,,giữ: P8 trái cây/nước cung cấp thường xuyên = mô tả
+train_2936,tien_nghi_che,1,0.091,6,1,nghi_gan_nham_1,,"giữ: resort dốc, mỏi chân"
+train_3128,an_uong_che,0,0.908,6,0,nghi_sot_nhan_1,,giữ: trái cây/nước phòng → phong là chính
+train_1188,vi_tri_khen,1,0.094,6,1,nghi_gan_nham_1,,giữ: bãi biển riêng đẹp
+train_2597,phong_khen,0,0.906,6,1,nghi_sot_nhan_1,,"giữ: 'phong do' = phòng dơ (chê), model trượt không dấu"
+train_1424,tien_nghi_khen,0,0.905,6,0,nghi_sot_nhan_1,1,A12: 'khách sạn mới đẹp'
+train_1240,gia_tri_che,1,0.096,6,1,nghi_gan_nham_1,,giữ: 'chỉ đáng 3.5 sao' = không đáng tiền
+train_1813,vi_tri_khen,0,0.903,6,0,nghi_sot_nhan_1,,"giữ: khen hòn đảo nói chung, không phải vị trí ks"
+train_0634,tien_nghi_che,0,0.901,6,0,nghi_sot_nhan_1,,giữ: A11 tiện nghi PHÒNG hỏng → phong (đã có)
+train_3523,tien_nghi_che,1,0.099,6,1,nghi_gan_nham_1,,giữ: tàu đưa đón chen lấn = A16
+train_2219,tien_nghi_che,0,0.9,6,0,nghi_sot_nhan_1,,giữ: A11 thiếu ấm/trà/ly trong phòng → phong (đã có)
+train_0699,vi_tri_che,0,0.914,5,1,nghi_sot_nhan_1,,"giữ: chê là 'ks cũ' → tien_nghi, không phải vị trí"
+train_0302,an_uong_che,1,0.091,5,1,nghi_gan_nham_1,,"giữ: A19 chờ đồ ăn lâu, thiếu dụng cụ"
+train_3414,tien_nghi_che,0,0.902,5,0,nghi_sot_nhan_1,,giữ: kim tiêm bãi biển — người gán chọn vi_tri
+train_3181,gia_tri_che,1,0.099,5,1,nghi_gan_nham_1,,giữ: trả thêm tiền gửi xe ngoài

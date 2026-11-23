@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":22.941559783,"data":"=== GPU 0: configs/qwen25_7b_inst_last_f0.yaml bắt đầu\n"}
+,{"stream_name":"stdout","time":15702.125787922,"data":"=== GPU 0: configs/qwen25_7b_inst_last_f0.yaml kết thúc (mã 0)\n"}
+,{"stream_name":"stdout","time":15702.125834578,"data":"fold 0 epoch 1: loss 0.4280 | ABSA-F1 0.8397 | 2602s\n"}
+,{"stream_name":"stdout","time":15702.125853328,"data":"fold 0 epoch 2: loss 0.1741 | ABSA-F1 0.8901 | 2596s\n"}
+,{"stream_name":"stdout","time":15702.125857972,"data":"fold 0 epoch 3: loss 0.0525 | ABSA-F1 0.8940 | 2584s\n"}
+,{"stream_name":"stdout","time":15702.125862201,"data":"fold 0 epoch 4: loss 0.0162 | ABSA-F1 0.8978 | 2571s\n"}
+,{"stream_name":"stdout","time":15702.125866352,"data":"fold 0 epoch 5: loss 0.0041 | ABSA-F1 0.9076 | 2551s\n"}
+,{"stream_name":"stdout","time":15702.125871229,"data":"fold 0 epoch 6: loss 0.0008 | ABSA-F1 0.9123 | 2525s\n"}
+,{"stream_name":"stdout","time":15702.125875905,"data":"fold 0: tốt nhất 0.9123 (epoch 6) | 257.1 phút | VRAM đỉnh 8.00 GB | RAM đỉnh 14.76 GB\n"}
+,{"stream_name":"stdout","time":15702.125880738,"data":"\n"}
+,{"stream_name":"stdout","time":15702.126065647,"data":"Xong. Lỗi: không. Tải /kaggle/working/runs về máy.\n"}
+,{"stream_name":"stderr","time":15704.558417452,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15704.558447528,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15704.897720306,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15704.897761898,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":15705.710146696,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":15706.851701338,"data":"[NbConvertApp] Writing 289376 bytes to __results__.html\n"}
+]

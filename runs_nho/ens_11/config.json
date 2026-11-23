@@ -1,0 +1,14 @@
+{
+  "name": "ens_11",
+  "ensemble_of": [
+    "xlmr_large_la_e15_aug_synthABD_w",
+    "xlmr_large_la_e15_aug12_v2",
+    "xlmr_large_la_e15_s7",
+    "phobert_aq_e5_aug",
+    "xlmr_large_la_e15_aug_synthABD_w_full",
+    "xlmr_large_la_e15_aug12_v2_full",
+    "xlmr_large_la_e15_s7_full",
+    "phobert_aq_e5_aug_full"
+  ],
+  "weights": "đều theo model; test = 0,5 bản 5 fold + 0,5 bản full; 4 model chọn tham lam trên OOF (12/11)"
+}

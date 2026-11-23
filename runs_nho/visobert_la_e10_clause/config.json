@@ -1,0 +1,20 @@
+{
+  "name": "visobert_la_e10_clause",
+  "backbone": "uitnlp/visobert",
+  "head": "label_attention",
+  "max_len": 160,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "epochs": 10,
+  "patience": 3,
+  "lr_encoder": 3e-05,
+  "lr_head": 0.001,
+  "warmup": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "seed": 42,
+  "segment": false,
+  "clause": true,
+  "clause_context": false,
+  "clause_min_words": 3
+}

@@ -1,11 +1,5 @@
-# Dữ liệu của thầy: tuyệt đối không commit (quy tắc 5). Chỉ folds.csv được commit.
-data/*
-!data/folds.csv
-Data_ABSA_forStudent/
-# Bản sao dữ liệu để upload lên Kaggle
-dist/
-# Output tải từ Kaggle về (weights, oof, log — dẫn xuất từ dữ liệu của thầy)
-dl_tmp/
+# 23/11/2026: nhóm trưởng duyệt đưa dữ liệu + output (trừ weights) lên repo PRIVATE này (chỉ thành viên nhóm).
+# Weights vẫn bỏ qua (quá lớn cho GitHub). runs/ là symlink → bản chép không weights ở runs_nho/.
 
 # Kết quả chạy và mô hình
 runs/
@@ -16,8 +10,6 @@ runs
 *.bin
 *.ckpt
 
-# Có thể chứa text review
-*oof_pred*.csv
 
 # Môi trường
 .venv/
@@ -31,6 +23,3 @@ __pycache__/
 .idea/
 .claude/
 
-
-# Có trích đoạn text review train (lý do đề xuất sửa nhãn R1) — không đưa lên Git (quy tắc 5, 7)
-scripts/build_de_xuat.py

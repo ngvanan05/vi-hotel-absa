@@ -1,0 +1,2 @@
+run_name,config,cv_absa_f1,ci_low,ci_high,f1_khen,f1_che,weak_labels,train_time,note
+xlmr_large_la_e15_aug_synthABD_w_320,"FacebookAI/xlm-roberta-large, label_attention",0.9133,0.9079,0.9185,0.9459,0.8808,vi_tri_che=0.824;tien_nghi_che=0.844;tien_nghi_khen=0.846;gia_tri_che=0.851,9795,"ngưỡng 0,5"
