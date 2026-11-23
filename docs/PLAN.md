@@ -24,6 +24,8 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 - Đẩy `andrew1805/absa-qwen35-9b-aug-f23`: công thức v2s4 (seed 314) fold 2, 3 + `--extra_csv data/extra_f{k}.csv` = câu viết lại v12 có câu gốc **ngoài fold k theo folds.csv của Thức** (~2.450 câu/fold). So thẳng với `v2s4-f23` (0,9229 / 0,9289). ~3 giờ. Xóa kernel sau 29/11 (chứa dữ liệu).
 - Nếu tăng rõ → chạy fold 0, 1, 4 (anhxuntrn + quota thứ Bảy) và thay LLM trong bản 49.
 - Thức chạy `huynhtun812/absa-qwen35-9b-v4-f4` (max_len 448, lr 8e-5, seed 4246): fold 4 riêng 0,9143 vs v2 0,9234 (938 dòng, nhiễu), TB 2 bản không thêm → chưa dùng.
+- Hướng 5 (CPU, `scripts/perlabel_eval.py`, nested theo folds nhóm, 4.688 dòng): α chung 0,6 **0,9288** · α theo nhãn 0,9283 (P 0,28) · stacking LR 2 đặc trưng 0,9286 (P 0,38) · LR 42 đặc trưng 0,9256 → **TRƯỢT**, giữ α chung (α tối ưu từng nhãn nhảy mạnh giữa fold = khớp nhiễu).
+- Prompt có quy tắc nhãn (đã dựng `dl_tmp/thuc/push_rule23`, chưa đẩy): tiền tố 154 token so với chuỗi TB 86 token → train ~2,8× (~4,5 giờ/fold). **Hoãn**, ưu tiên quota cho câu viết lại nếu fold 2–3 tăng.
 - Sửa `combo_eval.py`: chia ngẫu nhiên khi một fold nhóm chiếm > 40% số dòng (trước đó chỉ khi < 3 fold, cho điểm sai ~0,71).
 
 ### 23/11 13:45 (Opus 5.5): đủ 5 fold Qwen3.5 của Thức → bản 49 (LLM 60%), bản 50 (LLM 70%)
