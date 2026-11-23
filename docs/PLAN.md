@@ -22,7 +22,8 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 
 - `anhxuntrn/absa-qwen35-9b-v2s4-f23` xong (fold 2 tuned 0,9229, fold 3 0,9289; ~1,6 giờ/fold, VRAM 9 GB). Chuyển sang `dl_tmp/thuc/thuc_f2/f3.npz` theo folds của Thức.
 - Chấm trên **đủ 4.688 dòng** (nested, chê ×0,7): bản 21 0,9221 · Qwen3.5 đơn 0,9190 · LLM 50% 0,9272 · **LLM 60% 0,9288** · 70% 0,9271 · 80% 0,9251. GLM (2 fold) vẫn không thêm gì.
-- Dựng **bản 49** (α 0,6, khác bản 47 33 ô) và **bản 50** (α 0,7). Ngưỡng học trên 4.688 dòng, test = TB 5 model fold. Chưa nộp.
+- Dựng **bản 49** (α 0,6, khác bản 47 33 ô) và **bản 50** (α 0,7). Ngưỡng học trên 4.688 dòng, test = TB 5 model fold.
+- Public (theo thứ tự user gửi): bản 49 → #48 **0,9221**; bản 50 → #49 **0,9326**. Hai bản chỉ khác nhau 33 ô mà public lệch 0,0105, nên **public 220 mẫu rất nhiễu**: không chọn α theo public. Bản đại diện vẫn là #45 (0,9389, chưa có file).
 
 ### 23/11 11:50 (Opus 5.5): LLM của Thức mạnh hơn → dừng Qwen3.5 của Claude, chạy fold 2–3 theo công thức Thức
 

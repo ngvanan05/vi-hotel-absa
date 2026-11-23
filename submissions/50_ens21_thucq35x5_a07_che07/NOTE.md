@@ -5,4 +5,4 @@
 - = (1 − 0.7) · bản 21 (ens_19) + 0.7 · LLM (z-score), ngưỡng học trên 4688 dòng có OOF LLM, chê ×0.7.
 - CV nested trên 4688 dòng: bản 21 0.9221 → **0.9271**. 112 ô nhãn chính khác bản 21 trên test.
 - Qwen3.5-9B công thức Thức đủ 5 fold (f0,f1 seed 7; f2,f3,f4 seed 314, fold theo folds.csv của Thức)
-- Điểm public: (điền sau khi nộp)
+- Điểm public: **0,9326** (lần nộp #49, ~15:39 23/11/2026).
