@@ -18,6 +18,21 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 24/11 22:00 (Opus 5.5): PLAN TĂNG ĐIỂM CUỐI — thêm seed Qwen3.5 v2 vào v21
+
+Đo trên OOF (fold Thức, ngưỡng lồng, v21 = 0,9306):
+- Số seed Qwen3.5 trong v21: 1 → 0,9260 · 2 → 0,9280 · 3 → 0,9292 · 4 → 0,9306 (còn tăng ~+0,0012/seed).
+- Bỏ Qwen3-8B −0,0006; bỏ XLM-R −0,0002; bỏ bản 21 −0,0021. Câu viết lại (aug) làm seed thứ 5: +0,0001; ghép logit: giảm → bỏ.
+→ Đòn bẩy duy nhất còn đo được: thêm seed Qwen3.5 v2 (cùng công thức, seed khác). Mục tiêu 8 seed, OOF kỳ vọng ~0,932–0,934.
+
+Lịch:
+1. 24/11 tối: `andrew1805/absa-qwen35-9b-v2s5-f01` (seed 2718, ~2 giờ, dùng nốt quota). Notebook `dl_tmp/thuc/push_v2s5-f01`.
+2. Thức: xem quota `haozuize`, `huynhbango`; tải 51 bộ weights v19 lên Drive/HF private.
+3. 28/11 07:00 (quota đặt lại, 5 tài khoản): v2s5 f23, f4 + v2s6, v2s7, v2s8 (mỗi seed 3 kernel f01/f23/f4, ~2 giờ/kernel)
+   = 11 kernel ≈ 22 giờ GPU, chia 5 tài khoản → xong trước 28/11 ~14:00. Song song: 1 kernel suy luận lại v19 từ weights (`infer_all.py`).
+4. 28/11 tối: ghép v21 + seed mới (`final_v21.py` với GROUPS mở rộng), chấm nested + bootstrap. Nộp nếu OOF ≥ v21 + 0,002 và P ≥ 0,9.
+5. 29/11: đóng gói tái lập; không nộp thêm nếu không có cải thiện.
+
 ### 24/11 tối (Opus 5.5): bản v21 của Thức public 0,9422 — tái lập được, là bản đại diện
 
 - Thức đưa code + xác suất lên repo private `huynhtun812/absa-v19` → chép vào `llm_thuc/v19/`.

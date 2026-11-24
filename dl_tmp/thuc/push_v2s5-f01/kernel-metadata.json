@@ -1,0 +1,19 @@
+{
+  "id": "andrew1805/absa-qwen35-9b-v2s5-f01",
+  "title": "absa-qwen35-9b-v2s5-f01",
+  "code_file": "absa-qwen35-9b-v2s5-f01.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
