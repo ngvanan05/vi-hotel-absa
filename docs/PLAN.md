@@ -26,6 +26,10 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 - Chấm theo folds.csv nhóm: v21 **0,9308** (chê ×1; P 1,00 so với bản 49 0,9288), v19 0,9289. Với chê ×0,7: v21 0,9285, v19 0,9255.
 - Còn hỏi Thức: Kaggle `haozuize`, `huynhbango` là của ai (dữ liệu chỉ được ở tài khoản thành viên); trọng số chọn theo OOF hay public;
   weights lên HF phải private. Repo `huynhtun812/absa-v21` public (trống) → xóa. Chưa kiểm suy luận lại từ weights.
+- Kiểm luật 24/11 (sau): `haozuize`, `huynhbango` là tài khoản của Thức (user xác nhận). Trọng số v19 0,20/0,65/0,15 là tối ưu OOF
+  trên lưới (0,9285); v21 w_b21 0,4–0,7 cho 0,9300–0,9310 → 0,5 không phải chọn theo public. 55 log: không dữ liệu thêm, không sửa nhãn;
+  test chỉ dùng suy luận; log kernel không in text. Không có gì công khai (Kaggle, HF, GitHub ngoài absa-v21 trống).
+  Weights: chỉ 4/55 truy cập được bằng huynhtun812; 51 ở haozuize/huynhbango → Thức phải tải, đưa Drive/HF private.
 
 ### 24/11 05:30 (Opus 5.5): đủ 5 fold Qwen3.5 + câu viết lại → KHÔNG dựng bản 51
 
