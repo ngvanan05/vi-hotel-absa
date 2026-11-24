@@ -1,0 +1,99 @@
+{
+ "best_val": 0.9276416945382725,
+ "history": [
+  {
+   "epoch": 0.5,
+   "val_absa_f1_tuned": 0.7737191804968113,
+   "val_absa_f1_05": 0.6126708280255803,
+   "t": 994.2641317844391
+  },
+  {
+   "epoch": 1.0,
+   "val_absa_f1_tuned": 0.8802251209276833,
+   "val_absa_f1_05": 0.8564969533895799,
+   "t": 2009.3569390773773
+  },
+  {
+   "epoch": 1.5,
+   "val_absa_f1_tuned": 0.9058214826205596,
+   "val_absa_f1_05": 0.8926605675373681,
+   "t": 3026.456117630005
+  },
+  {
+   "epoch": 2.0,
+   "val_absa_f1_tuned": 0.9177191053205759,
+   "val_absa_f1_05": 0.8986854936315496,
+   "t": 4028.8963363170624
+  },
+  {
+   "epoch": 2.5,
+   "val_absa_f1_tuned": 0.9256358259490466,
+   "val_absa_f1_05": 0.9104370156599524,
+   "t": 5032.8529460430145
+  },
+  {
+   "epoch": 3.0,
+   "val_absa_f1_tuned": 0.9276416945382725,
+   "val_absa_f1_05": 0.9171480461184691,
+   "t": 6042.320903539658
+  },
+  {
+   "epoch": 3.5,
+   "val_absa_f1_tuned": 0.9258066676119446,
+   "val_absa_f1_05": 0.9175033408599457,
+   "t": 7044.575438976288
+  },
+  {
+   "epoch": 4.0,
+   "val_absa_f1_tuned": 0.9265233047921616,
+   "val_absa_f1_05": 0.9176191916673382,
+   "t": 8042.521436452866
+  }
+ ],
+ "train_time_s": 8042.521680593491,
+ "test_infer_time_s": 81.19592475891113,
+ "n_train": 3750,
+ "seed": 35,
+ "peak_vram_gb": 10.92,
+ "fold": 4,
+ "args": {
+  "model": "Qwen/Qwen3-8B-Base",
+  "tag": "qwen3_8b_v3",
+  "data_dir": "data",
+  "out_dir": "outputs",
+  "model_dir": "models/qwen3_8b_v3",
+  "folds": [
+   4
+  ],
+  "max_len": 320,
+  "bs": 4,
+  "accum": 2,
+  "epochs": 4.0,
+  "lr": 0.0001,
+  "head_lr": 0.001,
+  "wd": 0.01,
+  "warmup": 0.05,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "lora_dropout": 0.05,
+  "evals_per_epoch": 2,
+  "seed": 31,
+  "no_4bit": false,
+  "extra_csv": null,
+  "extra_repeat": 1,
+  "label_fix": null,
+  "max_train": 0
+ },
+ "hardware": {
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "vram_gb": 14.6,
+  "transformers": "5.20.2",
+  "python": "3.13.16",
+  "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "ram_gb": 31.3
+ },
+ "prompt": "Đánh giá khách sạn: {text}\nPhân loại khen/chê theo 7 khía cạnh: nhân viên, sạch sẽ, vị trí, phòng, giá trị, ăn uống, tiện nghi."
+}

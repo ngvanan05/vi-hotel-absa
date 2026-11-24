@@ -1,0 +1,12 @@
+# Python 3.12+ ; GPU NVIDIA T4 16GB (Kaggle / Colab miễn phí)
+torch==2.11.0
+transformers==5.20.2
+peft==0.22.0
+bitsandbytes==0.50.2
+accelerate==1.15.0
+safetensors
+huggingface_hub
+pandas
+numpy
+scikit-learn
+iterative-stratification

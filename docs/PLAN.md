@@ -18,6 +18,15 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 24/11 tối (Opus 5.5): bản v21 của Thức public 0,9422 — tái lập được, là bản đại diện
+
+- Thức đưa code + xác suất lên repo private `huynhtun812/absa-v19` → chép vào `llm_thuc/v19/`.
+- v19 (#45, 0,9389) = 0,20 Qwen3-8B (25 adapter) + 0,65 Qwen3.5-9B (20) + 0,15 XLM-R LA (10). v21 (0,9422) = 0,5 v19 + 0,5 bản 21.
+- `final_v19.py` / `final_v21.py` ra đúng 2 file đã nộp (0 ô lệch). Lưu ở `submissions/45_thuc_v19`, `submissions/thuc_v21`.
+- Chấm theo folds.csv nhóm: v21 **0,9308** (chê ×1; P 1,00 so với bản 49 0,9288), v19 0,9289. Với chê ×0,7: v21 0,9285, v19 0,9255.
+- Còn hỏi Thức: Kaggle `haozuize`, `huynhbango` là của ai (dữ liệu chỉ được ở tài khoản thành viên); trọng số chọn theo OOF hay public;
+  weights lên HF phải private. Repo `huynhtun812/absa-v21` public (trống) → xóa. Chưa kiểm suy luận lại từ weights.
+
 ### 24/11 05:30 (Opus 5.5): đủ 5 fold Qwen3.5 + câu viết lại → KHÔNG dựng bản 51
 
 - `anhxuntrn/absa-qwen35-9b-aug-f01`, `-aug-f4` chạy 02:07–05:19 (~2,9–3,0 giờ/fold), npz ở `dl_tmp/thuc/aug_f{0..4}.npz`.

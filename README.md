@@ -12,7 +12,7 @@ ABSA review khách sạn tiếng Việt, NLP Challenge môn **ELC3009 Khai phá 
 | | |
 |---|---|
 | **Hạn nộp** | **23:59 ngày 29/11/2026**. Top 3 chốt lúc 07:00 ngày 04/12 |
-| **Bản đại diện hiện tại** | Lần nộp **#45, public 0,9389**. Nộp lúc 11:26 ngày 23/11, **ngoài repo, chưa có file và cách tạo**, cần thu về gấp (mục 6) |
+| **Bản đại diện hiện tại** | **v21 của Thức, public 0,9422** = 0,5 · v19 (#45, 0,9389) + 0,5 · bản 21. OOF 0,9308. Tái lập từ xác suất: 0 ô lệch (`submissions/thuc_v21`, `llm_thuc/v19/`) |
 | **Bản tốt nhất theo OOF** | Bản 49 (bản 21 + Qwen3.5-9B 60%), OOF nested **0,9288** trên 4.688 dòng; public 0,9221 |
 | **Nhóm đầu bảng** | Khoảng 0,95 public |
 | **Đang chạy** | Không. Quota Kaggle đặt lại 07:00 thứ Bảy 28/11 |
@@ -92,7 +92,7 @@ python data/score_absa.py --kiem-tra submissions/<tên>/submission.csv data/test
 
 ## 6. Việc cần làm (ai nhận thì ghi tên vào đây)
 
-1. **[GẤP] Thu file và cách tạo lần nộp #45 (0,9389).** Cần `submission.csv`, notebook/lệnh, weights (adapter LoRA). Đưa vào `submissions/45_*/` kèm NOTE.md. Không có thì bản đại diện không tái lập được, và phần Kết quả có nguy cơ bị 0 điểm.
+1. ~~Thu #45~~: xong 24/11 (`llm_thuc/v19/`). Còn: Thức xác nhận tài khoản Kaggle `haozuize`/`huynhbango`, cách chọn trọng số; giữ weights trong output kernel; suy luận lại từ weights để kiểm.
 2. ~~Kernel câu viết lại fold 0, 1, 4~~: xong 24/11, không đạt (xem mục 1). Output ở `dl_tmp/thuc/aug_f*.npz`; ghép nhiều LLM bằng `scripts/ens_multi.py`.
 3. Tạm thời không còn kernel nào chạy. `anhxuntrn` chỉ còn khoảng 1 giờ quota tới 28/11.
 4. Quota Kaggle đặt lại (dự kiến thứ Bảy 28/11): chạy thêm seed hoặc model train trên toàn bộ dữ liệu. Mỗi fold ~1,6 giờ (v2) hoặc ~3,2 giờ (aug). Phải chừa giờ để xong trước 23:59 ngày 29/11.
