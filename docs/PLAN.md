@@ -18,6 +18,20 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 24/11 23:00 (Opus 5.5): làm cả hướng 1 (seed 5–8) và hướng 2 (Qwen3.5 FULL) — job đã dựng sẵn
+
+- `python scripts/make_q35_jobs.py` → 11 notebook ở `dl_tmp/thuc/jobs/` (2 GPU/job, ~2–2,5 giờ/job, tổng ~24 giờ GPU).
+  Đẩy: `scripts/push_q35_job.sh <tài khoản> <job>` (tài khoản khác: `KAGGLE=<lệnh> scripts/push_q35_job.sh haozuize <job>`).
+- Ghép: `llm_thuc/v19/final_v22.py` (tự nhận seed có đủ 5 fold; `--full` trộn test model FULL 50/50 với model fold).
+  Đã kiểm: chưa có seed mới → ra đúng v21 (0 ô lệch, OOF 0,9306).
+- Model FULL: `--folds -1`, trọng số cuối epoch 3 (log v2: epoch 3 luôn là đỉnh val ~0,93).
+- Phân công khi quota đặt lại 28/11 07:00 (mỗi tài khoản 2 kernel song song):
+  andrew1805: q35-full-a, q35-v2s5-f23 → q35-v2s56-f4, q35-v2s8-f01 ·
+  huynhtun812: q35-full-b, q35-v2s6-f01 → q35-v2s6-f23, q35-v2s8-f23 ·
+  anhxuntrn: q35-v2s7-f01, q35-v2s7-f23 → q35-v2s78-f4.
+  Nếu `haozuize`/`huynhbango` (Thức) còn quota trước 28/11: Thức đẩy trước q35-full-a, q35-full-b, q35-v2s5-f23, q35-v2s56-f4.
+- Nộp: (a) v22 = v21 + seed mới nếu OOF ≥ 0,9326 và P ≥ 0,9; (b) v22 + FULL làm bản riêng (không đo được OOF, chỉ public).
+
 ### 24/11 22:00 (Opus 5.5): PLAN TĂNG ĐIỂM CUỐI — thêm seed Qwen3.5 v2 vào v21
 
 Đo trên OOF (fold Thức, ngưỡng lồng, v21 = 0,9306):
