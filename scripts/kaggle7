@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Chạy Kaggle CLI bằng tài khoản Kaggle thứ 7 (token ở ~/.kaggle/access_token_7, ngoài repo, do user tự ghi). Dùng: scripts/kaggle7 quota
+cd "$(dirname "$0")/.."
+export KAGGLE_API_TOKEN="$(cat ~/.kaggle/access_token_7)"
+exec .venv/bin/kaggle "$@"

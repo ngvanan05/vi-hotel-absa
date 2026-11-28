@@ -3,9 +3,10 @@
 cd "$(dirname "$0")/../../.."
 declare -A K=([andrew1805]=.venv/bin/kaggle [huynhtun812]=scripts/kaggle3 [anhxuntrn]=scripts/kaggle4)
 declare -A Q=(
-  [andrew1805]="q35-full-a,q35-v2s5-f23|q35-v2s56-f4,q35-v2s8-f01|q35-rule-f01"
-  [huynhtun812]="q35-full-b,q35-v2s6-f01|q35-v2s6-f23,q35-v2s8-f23|q35-rule-f23"
-  [anhxuntrn]="q35-v2s7-f01,q35-v2s7-f23|q35-v2s78-f4,q35-rule-f4")
+  [andrew1805]="q35-full-a,q35-v2s5-f23|q35-v2s8-f01"
+  [huynhtun812]="q35-full-b,q35-v2s6-f01|q35-v2s6-f23,q35-v2s8-f23"
+  [anhxuntrn]="q35-v2s7-f01,q35-v2s7-f23|q35-v2s78-f4")
+# 28/11 23:25: rule-f01, rule-f23 → xuantrananh; rule-f4, v2s56-f4 → anhsun (đẩy tay)
 declare -A IDX=([andrew1805]=0 [huynhtun812]=0 [anhxuntrn]=0)   # đợt 1 (chỉ số 0) đã đẩy lúc 22:04 28/11
 st() { ${K[$1]} kernels status $1/absa-$2 2>&1 | tail -1 | sed 's/.*KernelWorkerStatus\.//; s/"//g'; }
 while true; do

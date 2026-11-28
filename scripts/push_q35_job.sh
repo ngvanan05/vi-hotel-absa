@@ -9,6 +9,8 @@ case "$acc" in
   andrew1805) K=${KAGGLE:-.venv/bin/kaggle} ;;
   huynhtun812) K=${KAGGLE:-scripts/kaggle3} ;;
   anhxuntrn) K=${KAGGLE:-scripts/kaggle4} ;;
+  xuantrananh) K=${KAGGLE:-scripts/kaggle5} ;;
+  anhsun) K=${KAGGLE:-scripts/kaggle6} ;;
   *) K=${KAGGLE:?đặt KAGGLE=<lệnh kaggle của tài khoản $acc>} ;;
 esac
 src=dl_tmp/thuc/jobs/$job
