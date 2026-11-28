@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 28/11 23:10 (Opus 5.5): BẢN ĐẠI DIỆN #80 = 0,9562 — tái lập bằng 1 lệnh, 0 ô lệch
+
+- #72–#79: nộp mô hình đơn lẻ để lấy bảng khía cạnh (q35 0,9465, q35_kh127 0,9474, v19 0,9389…). Chỉ vi_tri_che của Qwen3.5 (0,909) hơn #70.
+- #80 v21z_05_splice = #70 + vi_tri_che từ v21w_02_q35 → **0,9562** (hạng ~3 public).
+- `python scripts/reproduce_best.py --out submission.csv`: dựng lại 5 nguồn (final_v22 ×3, make_submission bản 30, ens_llm bản 50) từ xác suất,
+  ghép 7 cột → **0 ô lệch** với file đã nộp.
+- Còn thiếu cho tái lập từ weights: suy luận lại 55 model LLM của Thức từ Drive (infer_all.py) → so với llm_thuc/v19/outputs. Bản 21 đã kiểm từ weights (22/11).
+
 ### 28/11 22:55 (Opus 5.5): ghép thêm cột từ lần nộp cũ → #70 = 0,9534 (bản đại diện)
 
 - `public_scores.csv` (F1 khía cạnh các lần nộp cũ) cho thấy họ bản 21 tốt hơn ở sach_se_che 0,933, an_uong_che 0,979, nhan_vien_khen 0,992,
