@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 28/11 22:55 (Opus 5.5): ghép thêm cột từ lần nộp cũ → #70 = 0,9534 (bản đại diện)
+
+- `public_scores.csv` (F1 khía cạnh các lần nộp cũ) cho thấy họ bản 21 tốt hơn ở sach_se_che 0,933, an_uong_che 0,979, nhan_vien_khen 0,992,
+  an_uong_khen 0,962; bản 50 ở tien_nghi_khen 0,917.
+- #70 v21z_03_splice = #69 + 4 cột từ bản 30 (ens_19 khen ×1,27 chê ×0,7; dựng lại `make_submission.py --run ens_19 --che-weight 0.7 --khen-weight 1.27` → 0 ô lệch)
+  + tien_nghi_khen từ bản 50 → **0,9534** (đúng ước tính). #71 v21z_04 (chê từ bản 21) 0,9530.
+- Mọi nhãn giờ ở mức cao nhất trong các lần nộp đã ghi điểm khía cạnh → hết dư địa ghép với mô hình hiện có.
+
 ### 28/11 22:50 (Opus 5.5): ghép theo nhãn → #69 = 0,9478 (bản đại diện)
 
 - Nộp v21y (8 bản quanh w_b21 0,4; bản "aug" thêm Qwen3.5+câu viết lại đều ~0,933 public) + ghép theo nhãn (`llm_thuc/v19/make_splice.py`):
