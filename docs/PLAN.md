@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 28/11 23:45 (Opus 5.5): QUYẾT ĐỊNH — ghép cột có kiểm OOF (phương án b)
+
+- Mô phỏng 2.000 lần chia train 220 ("public") / 512 ("private"), ghép theo nhãn từ 5 nguồn của #80: "public" +0,0128 (khớp thực tế +0,012),
+  "private" −0,0025 (76% giảm). OOF 7 cột đã thay ở #80 đều ≤ cột gốc (tổng −0,0032/14) → phần tăng public của #80 là trúng 220 mẫu.
+- Private dự kiến: #55 ~0,935–0,945; #80 (đại diện, bắt buộc vì public cao nhất) ~0,003 thấp hơn. Vẫn xa ngưỡng 0,80.
+- Từ nay: chỉ thay cột nhãn j khi nguồn mới hơn ở CẢ F1 public lẫn F1 OOF của nhãn j. Áp cho mô hình Kaggle mới (FULL/seed/rule).
+
 ### 28/11 23:20 (Opus 5.5): mô hình cũ đã cạn — #80 0,9562 giữ đại diện; chờ Kaggle có mốc cắt
 
 - Nộp thêm encoder đơn lẻ (#81–#85: XLM-R synthABD/aq2/clause, bản 21 ngưỡng thường/khen ×1,5) và LLM/encoder khác (#86 aug 0,9223,
