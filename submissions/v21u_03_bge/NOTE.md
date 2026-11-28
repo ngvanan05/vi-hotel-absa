@@ -5,4 +5,4 @@
 - = 0.0 · bản 21 + 1.0 · bge_m3 (LLM z-score), ngưỡng học trên 4688 dòng, chê ×1.0.
 - CV nested trên 4688 dòng: bản 21 0.9232 → **0.8842**. 225 ô nhãn chính khác bản 21 trên test.
 - Mô hình đơn lẻ bge_m3 (5 fold, fold Thức) — nộp để lấy bảng khía cạnh
-- Điểm public: (điền sau khi nộp)
+- **Điểm public: 0.9057** (lần nộp #88, ~23:14 28/11/2026). F1 khen 0.944, F1 chê 0.867, P 0.899, R 0.914, Acc 0.972, kappa 0.888.

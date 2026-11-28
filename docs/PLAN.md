@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 28/11 23:20 (Opus 5.5): mô hình cũ đã cạn — #80 0,9562 giữ đại diện; chờ Kaggle có mốc cắt
+
+- Nộp thêm encoder đơn lẻ (#81–#85: XLM-R synthABD/aq2/clause, bản 21 ngưỡng thường/khen ×1,5) và LLM/encoder khác (#86 aug 0,9223,
+  #87 XLM-R ASL 0,9244, #88 BGE-M3 0,9057): không nhãn nào vượt #80 → hết dư địa ghép với mô hình hiện có.
+- Chỉ còn mô hình mới trên Kaggle (seed 5–8, FULL, rule). Mốc cắt: rule chưa chạy tới ~12:00 29/11 thì bỏ. Ghép lần cuối trước ~21:00 29/11.
+- Gói tái lập #80: Drive 55 model (MANIFEST_drive.csv) + `/mnt/dual/vi-hotel-absa/qwen35_9b_v2s4_f23_anhxuntrn.zip` (user upload lên Drive) + pack_b21.
+
 ### 28/11 23:25 (Opus 5.5): kiểm weights cho #80 — MANIFEST Drive đủ 55 model; THÊM 2 adapter ngoài Drive
 
 - `llm_thuc/v19/MANIFEST_drive.csv` (Drive ABSA_KPW2_N18_weights): 11 tag × 5 fold = 55 model của v19, bytes khớp, có md5.
