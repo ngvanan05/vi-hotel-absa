@@ -61,7 +61,8 @@ def blend(a, verbose=True):
     seeds = [t for t in NEW_SEEDS if has5(a.oof_dir, t)]
     Po, Pt, info = 0, 0, {"seed_moi": seeds}
     for name, (w, tags) in GROUPS.items():
-        tags = list(tags) + (seeds if name == "qwen35" else [])
+        extra = [x for x in a.extra_q35.split(",") if x] if name == "qwen35" else []
+        tags = list(tags) + (seeds + extra if name == "qwen35" else [])
         o, t, m = group(tags, a.oof_dir, a.test_dir, fold, n)
         if name == "qwen35":
             if a.full:
@@ -102,6 +103,7 @@ def get_args(argv=None):
     ap.add_argument("--w_full", type=float, default=0.5)
     ap.add_argument("--rule_w", type=float, default=0.0)
     ap.add_argument("--che_k", type=float, default=1.0)
+    ap.add_argument("--extra_q35", default="", help="tag thêm vào nhóm Qwen3.5 như 1 seed, vd qwen35_9b_aug (Qwen3.5 + câu viết lại)")
     ap.add_argument("--out", default="submission.csv")
     return ap.parse_args(argv)
 
