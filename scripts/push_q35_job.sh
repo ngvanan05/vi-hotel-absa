@@ -11,6 +11,7 @@ case "$acc" in
   anhxuntrn) K=${KAGGLE:-scripts/kaggle4} ;;
   xuantrananh) K=${KAGGLE:-scripts/kaggle5} ;;
   anhsun) K=${KAGGLE:-scripts/kaggle6} ;;
+  sanhhong) K=${KAGGLE:-scripts/kaggle7} ;;
   *) K=${KAGGLE:?đặt KAGGLE=<lệnh kaggle của tài khoản $acc>} ;;
 esac
 src=dl_tmp/thuc/jobs/$job
