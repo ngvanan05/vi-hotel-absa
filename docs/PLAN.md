@@ -18,6 +18,15 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 29/11 00:20 (Opus 5.5): BẢN ĐẠI DIỆN #92 = 0,9567 (v21z_07_splice_oof) — public ↑ và OOF ↑ so với #80
+
+- Tài khoản mới xuantrananh/anhsun/hoitrnth: 6 job lỗi vì không có internet (chưa xác minh SĐT) → user cần verify phone.
+- full-a xong (2 model Qwen3.5 FULL). Nộp #89 b50_full 0,9325, #90 b40_full 0,9437, #91 q35_full 0,9353.
+- Bước a (`scripts/splice_oof_check.py`): trong các nguồn cùng F1 public cao nhất, chọn OOF cao nhất → v21z_06 (OOF 0,9270→0,9279).
+- v21z_07 = v21z_06 + tien_nghi_khen của b50_full (public .917→.923, OOF .870→.880) → **#92 0,9567**, OOF ≈ 0,9286.
+- `scripts/reproduce_best.py` cập nhật cho #92: dựng lại đúng chuỗi 6 lần ghép (cột _nhac phụ thuộc thứ tự) → 0 ô lệch.
+  Thêm phụ thuộc weights: 2 model FULL (andrew1805/absa-q35-full-a), 5 fold aug (kernel aug-f23/f01/f4) — KHÔNG xóa các kernel này.
+
 ### 28/11 23:45 (Opus 5.5): QUYẾT ĐỊNH — ghép cột có kiểm OOF (phương án b)
 
 - Mô phỏng 2.000 lần chia train 220 ("public") / 512 ("private"), ghép theo nhãn từ 5 nguồn của #80: "public" +0,0128 (khớp thực tế +0,012),
