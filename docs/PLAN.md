@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 28/11 22:50 (Opus 5.5): ghép theo nhãn → #69 = 0,9478 (bản đại diện)
+
+- Nộp v21y (8 bản quanh w_b21 0,4; bản "aug" thêm Qwen3.5+câu viết lại đều ~0,933 public) + ghép theo nhãn (`llm_thuc/v19/make_splice.py`):
+  #59 v21z_01_splice 0,9476 · #65 b35 0,9454 · #67 b30 0,9429 · #68 b25 0,9413 · #62/#63 b45 0,9408 (nộp lặp) · aug 0,9318–0,9343.
+- #69 v21z_02_splice = #59 + cột nhan_vien_khen của b30aug → **0,9478**. Ghép theo nhãn đã bão hòa (13/14 nhãn ở mức cao nhất đã thấy).
+- KHÔNG làm: dò ngưỡng từng nhãn trên public để lật từng ô (≈ đoán đáp án test → rủi ro bị coi là gán nhãn test).
+- Báo cáo phải khai: bản đại diện ghép cột theo nhãn, chọn theo F1 public từng nhãn; tái lập bằng make_splice.py + các bản nguồn.
+
 ### 28/11 22:40 (Opus 5.5): BẢN ĐẠI DIỆN MỚI #55 = 0,9442 (v21x_04_b40_k100)
 
 - User quyết: chỉ tối đa public trên web. Nộp 7 biến thể v21 (`llm_thuc/v19/make_variants.py`, thư mục `submissions/v21x_*`):
