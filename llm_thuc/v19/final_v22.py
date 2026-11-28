@@ -26,29 +26,31 @@ def has5(d, t):
     return all(os.path.exists(f"{d}/oof_{t}_f{k}.npy") and os.path.exists(f"{d}/test_{t}_f{k}.npy") for k in range(5))
 
 
-def tune(P, Y, che_k):
+def tune(P, Y, che_k, khen_k=1.0):
     th = tune_thresholds(P, Y)
-    if che_k == 1.0:
+    if che_k == 1.0 and khen_k == 1.0:
         return th
     grid = np.arange(0.05, 0.951, 0.01)
     for j, c in enumerate(COLS):
-        if not c.endswith("_che"):
+        k = che_k if c.endswith("_che") else khen_k if c.endswith("_khen") else 1.0
+        if k == 1.0:
             continue
+        che_k_ = k
         t = Y[:, j].astype(bool)
         sc = []
         for g in grid:
             p = P[:, j] >= g
             tp, fp, fn = (t & p).sum(), (~t & p).sum(), (t & ~p).sum()
-            sc.append(2 * che_k * tp / max(2 * che_k * tp + fp + che_k * fn, 1e-9))
+            sc.append(2 * che_k_ * tp / max(2 * che_k_ * tp + fp + che_k_ * fn, 1e-9))
         sc = np.array(sc)
         th[j] = float(np.median(grid[sc >= sc.max() - 1e-3]))
     return th
 
 
-def nested(P, Y, fold, che_k):
+def nested(P, Y, fold, che_k, khen_k=1.0):
     pred = np.zeros_like(Y)
     for k in range(5):
-        th = tune(P[fold != k], Y[fold != k], che_k)
+        th = tune(P[fold != k], Y[fold != k], che_k, khen_k)
         pred[fold == k] = P[fold == k] >= th
     return absa_f1(Y, enforce_nhac(pd.DataFrame(pred, columns=COLS))[COLS].values)
 
@@ -60,7 +62,11 @@ def blend(a, verbose=True):
     n = len(tr)
     seeds = [t for t in NEW_SEEDS if has5(a.oof_dir, t)]
     Po, Pt, info = 0, 0, {"seed_moi": seeds}
+    gw = dict(zip(GROUPS, map(float, a.gw.split(",")))) if a.gw else {}
     for name, (w, tags) in GROUPS.items():
+        w = gw.get(name, w)
+        if w == 0:
+            continue
         extra = [x for x in a.extra_q35.split(",") if x] if name == "qwen35" else []
         tags = list(tags) + (seeds + extra if name == "qwen35" else [])
         o, t, m = group(tags, a.oof_dir, a.test_dir, fold, n)
@@ -79,8 +85,8 @@ def blend(a, verbose=True):
     Bo, Bt = np.load(a.b21_oof), np.load(a.b21_test)
     Po = (1 - a.w_b21) * Po + a.w_b21 * Bo
     Pt = (1 - a.w_b21) * Pt + a.w_b21 * Bt
-    cv = nested(Po, Y, fold, a.che_k)
-    th = tune(Po, Y, a.che_k)
+    cv = nested(Po, Y, fold, a.che_k, a.khen_k)
+    th = tune(Po, Y, a.che_k, a.khen_k)
     te = pd.read_csv(a.test, usecols=["id"])
     sub = enforce_nhac(pd.DataFrame((Pt >= th).astype(int), columns=COLS))[COLS]
     sub.insert(0, "id", te["id"].values)
@@ -103,6 +109,8 @@ def get_args(argv=None):
     ap.add_argument("--w_full", type=float, default=0.5)
     ap.add_argument("--rule_w", type=float, default=0.0)
     ap.add_argument("--che_k", type=float, default=1.0)
+    ap.add_argument("--khen_k", type=float, default=1.0, help="trọng số mẫu dương _khen khi chọn ngưỡng (>1: dự đoán khen nhiều hơn)")
+    ap.add_argument("--gw", default="", help="trọng số nhóm qwen3,qwen35,xlmr_la thay cho 0,20,0,65,0,15 (vd 0,1,0 = chỉ Qwen3.5)")
     ap.add_argument("--extra_q35", default="", help="tag thêm vào nhóm Qwen3.5 như 1 seed, vd qwen35_9b_aug (Qwen3.5 + câu viết lại)")
     ap.add_argument("--out", default="submission.csv")
     return ap.parse_args(argv)
