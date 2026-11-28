@@ -18,6 +18,16 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 29/11 00:35 (Opus 5.5): TRẠNG THÁI QUA ĐÊM — sáng làm tiếp từ đây
+
+- Đang chạy (đã có internet): anhsun rule-f01, rule-f23 (~05:30) · hoitrnth rule-f4, v2s56-f4 (~03:00/05:30).
+- `dl_tmp/thuc/jobs/waves.sh` (chạy nền trên laptop) tự đẩy đợt sau: anhsun → v2s5-f23, full-b; hoitrnth → v2s6-f01, v2s7-f23.
+  Tài khoản cũ + sanhhong: job QUEUED từ 22:04 (không được cấp máy). xuantrananh chưa xác minh SĐT → không dùng được.
+- SÁNG: `scripts/fetch_q35_jobs.sh` (tải output đã xong) → OOF rule (cần đủ 5 fold) và seed mới qua `llm_thuc/v19/final_v22.py`
+  (`--rule_w`, seed mới tự nhận khi đủ 5 fold) → dựng vài bản (`make_custom.py`) → user nộp lấy bảng khía cạnh →
+  ghép có kiểm OOF lên nền `v21z_07_splice_oof` (#92 0,9567) bằng `make_splice.py` → cập nhật `scripts/reproduce_best.py` (CHAIN) → kiểm 0 ô lệch.
+- Chốt ~21:00 29/11. Sau hạn: tải weights mới dùng (rule/seed/full/aug) từ Kaggle, upload Drive, đóng gói.
+
 ### 29/11 00:20 (Opus 5.5): BẢN ĐẠI DIỆN #92 = 0,9567 (v21z_07_splice_oof) — public ↑ và OOF ↑ so với #80
 
 - Tài khoản mới xuantrananh/anhsun/hoitrnth: 6 job lỗi vì không có internet (chưa xác minh SĐT) → user cần verify phone.
