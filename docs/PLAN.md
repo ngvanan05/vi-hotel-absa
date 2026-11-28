@@ -18,6 +18,14 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 28/11 22:40 (Opus 5.5): BẢN ĐẠI DIỆN MỚI #55 = 0,9442 (v21x_04_b40_k100)
+
+- User quyết: chỉ tối đa public trên web. Nộp 7 biến thể v21 (`llm_thuc/v19/make_variants.py`, thư mục `submissions/v21x_*`):
+  #52 b70_k100 0,9299 · #53 b70_k85 0,9341 · #54 b60_k85 0,9293 · **#55 b40_k100 0,9442** · #56 b50_k85 0,9291 · #57 b60_k100 0,9293 · #58 b40_k85 0,9420.
+- #55 = v21 nhưng w_b21 0,4 (OOF 0,9302, 29 ô khác v21). Tái lập: `python llm_thuc/v19/final_v22.py --w_b21 0.4 --che_k 1.0 --rule_w 0.0` → 0 ô lệch.
+- Public ưa ít bản 21 hơn (w_b21 0,4 tốt nhất) → lưới v22 thêm w_b21 0,3.
+- Kaggle 22:04 đẩy đợt 1 (6 job), `dl_tmp/thuc/jobs/waves.sh` tự đẩy đợt 2–3; 22:10 mới 1/6 RUNNING, 5 QUEUED (thiếu T4).
+
 ### 24/11 23:00 (Opus 5.5): làm cả hướng 1 (seed 5–8) và hướng 2 (Qwen3.5 FULL) — job đã dựng sẵn
 
 - `python scripts/make_q35_jobs.py` → 11 notebook ở `dl_tmp/thuc/jobs/` (2 GPU/job, ~2–2,5 giờ/job, tổng ~24 giờ GPU).

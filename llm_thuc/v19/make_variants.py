@@ -2,7 +2,7 @@
 
   python llm_thuc/v19/make_variants.py [--n 10] [--min_gap 0.003]
 Ghi submissions/v22_<NN>_<mô tả>/ (submission.csv, thresholds.json, NOTE.md có lệnh tái lập) và submissions/v22_DANH_SACH.md.
-Lưới: w_b21 ∈ {0,4; 0,5; 0,6; 0,7} × che_k ∈ {1; 0,85} × rule_w ∈ {0; 0,25; 0,5} (nếu rule đủ 5 fold) × FULL có/không (nếu có).
+Lưới: w_b21 ∈ {0,3; 0,4; 0,5; 0,6; 0,7} × che_k ∈ {1; 0,85} × rule_w ∈ {0; 0,25; 0,5} (nếu rule đủ 5 fold) × FULL có/không (nếu có).
 FULL chỉ đổi phần test (OOF như bản không FULL). Chỉ giữ bản có OOF ≥ OOF tốt nhất − min_gap và khác nhau trên test.
 """
 import argparse, itertools, json, os, subprocess, sys
@@ -18,7 +18,7 @@ o = ap.parse_args()
 base = get_args([])
 has_full = any(os.path.exists(f"{base.test_dir}/test_{x}_full.npy") for x in FULL_TAGS)
 has_rule = has5(base.oof_dir, RULE_TAG)
-grid = list(itertools.product([0.4, 0.5, 0.6, 0.7], [1.0, 0.85], [0.0, 0.25, 0.5] if has_rule else [0.0]))
+grid = list(itertools.product([0.3, 0.4, 0.5, 0.6, 0.7], [1.0, 0.85], [0.0, 0.25, 0.5] if has_rule else [0.0]))
 print(f"FULL: {has_full} | rule: {has_rule} | {len(grid)} cấu hình OOF")
 
 rows = []

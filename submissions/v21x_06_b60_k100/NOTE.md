@@ -1,0 +1,7 @@
+# v21x_06_b60_k100
+
+- Lệnh tái lập (từ gốc repo): `python llm_thuc/v19/final_v22.py --w_b21 0.6 --che_k 1.0 --rule_w 0.0 --out submissions/v21x_06_b60_k100/submission.csv`
+- Commit: d9b6811
+- Thành phần: {'seed_moi': [], 'qwen3': 25, 'qwen35': 20, 'xlmr_la': 10}
+- OOF lồng (fold Thức): **0.9300** (v21: 0,9306). 59 ô khác v21 trên test.
+- **Điểm public: 0.9293** (lần nộp #57, 22:36:43 28/11/2026). F1 khen 0.959, F1 chê 0.900, P 0.935, R 0.927, Acc 0.980, kappa 0.916.
