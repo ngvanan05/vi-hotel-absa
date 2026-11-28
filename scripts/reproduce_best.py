@@ -13,7 +13,8 @@ Các bước (mỗi bước tất định, chỉ numpy/pandas):
      A cho mọi cột, trừ nhan_vien_khen, sach_se_che, an_uong_khen, an_uong_che ← D; tien_nghi_khen ← E;
      tien_nghi_che ← B; vi_tri_che ← C. Sau đó nhac = max(nhac, khen, che).
   3. So với submissions/v21z_05_splice/submission.csv (phải 0 ô lệch).
-Xác suất đầu vào: llm_thuc/v19/outputs (55 model của Thức), runs/ens_19 (bản 21), dl_tmp/thuc/thuc_f*.npz.
+Xác suất đầu vào: llm_thuc/v19/outputs (55 model của Thức, weights trên Drive — MANIFEST_drive.csv), runs/ens_19 (bản 21),
+dl_tmp/thuc/thuc_f*.npz (f0,f1 = qwen35_9b_v2s2, f4 = qwen35_9b_v2s4 của Thức; f2,f3 = kernel anhxuntrn/absa-qwen35-9b-v2s4-f23).
 """
 import argparse, os, shutil, subprocess, sys, tempfile
 import pandas as pd

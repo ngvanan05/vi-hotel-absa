@@ -18,6 +18,13 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 28/11 23:25 (Opus 5.5): kiểm weights cho #80 — MANIFEST Drive đủ 55 model; THÊM 2 adapter ngoài Drive
+
+- `llm_thuc/v19/MANIFEST_drive.csv` (Drive ABSA_KPW2_N18_weights): 11 tag × 5 fold = 55 model của v19, bytes khớp, có md5.
+- Nguồn E của #80 (bản 50, cột tien_nghi_khen) dùng `dl_tmp/thuc/thuc_f*.npz`: f0,f1 = qwen35_9b_v2s2, f4 = qwen35_9b_v2s4 (trùng tuyệt đối
+  output Thức, có trên Drive) nhưng **f2,f3 là lần chạy riêng `anhxuntrn/absa-qwen35-9b-v2s4-f23`** (cùng công thức seed 314, khác lần chạy)
+  → adapter nằm trong output kernel đó (đã kiểm còn `adapter_model.safetensors` ×2). **KHÔNG XÓA kernel này**; tải 2 adapter đưa lên Drive cùng gói.
+
 ### 28/11 23:10 (Opus 5.5): BẢN ĐẠI DIỆN #80 = 0,9562 — tái lập bằng 1 lệnh, 0 ô lệch
 
 - #72–#79: nộp mô hình đơn lẻ để lấy bảng khía cạnh (q35 0,9465, q35_kh127 0,9474, v19 0,9389…). Chỉ vi_tri_che của Qwen3.5 (0,909) hơn #70.
@@ -118,7 +125,7 @@ Lịch:
 ### 23/11 16:10 (Opus 5.5): thử LLM + câu viết lại (fold 2–3)
 
 - Bản ghép đã gần trần (OOF ~0,929); hướng tăng thật là LLM mạnh hơn. Câu viết lại v12 từng tăng encoder +0,003 (PhoBERT 0,9009 → 0,9041; XLM-R 0,9088 → 0,912) nhưng LLM của Thức chưa dùng.
-- Đẩy `andrew1805/absa-qwen35-9b-aug-f23`: công thức v2s4 (seed 314) fold 2, 3 + `--extra_csv data/extra_f{k}.csv` = câu viết lại v12 có câu gốc **ngoài fold k theo folds.csv của Thức** (~2.450 câu/fold). So thẳng với `v2s4-f23` (0,9229 / 0,9289). ~3 giờ. Xóa kernel sau 29/11 (chứa dữ liệu).
+- Đẩy `andrew1805/absa-qwen35-9b-aug-f23`: công thức v2s4 (seed 314) fold 2, 3 + `--extra_csv data/extra_f{k}.csv` = câu viết lại v12 có câu gốc **ngoài fold k theo folds.csv của Thức** (~2.450 câu/fold). So thẳng với `v2s4-f23` (0,9229 / 0,9289). ~3 giờ. Xóa kernel sau 29/11 (chứa dữ liệu) — TRỪ anhxuntrn/absa-qwen35-9b-v2s4-f23 (weights cho #80) tới khi đã đưa adapter lên Drive.
 - Nếu tăng rõ → chạy fold 0, 1, 4 (anhxuntrn + quota thứ Bảy) và thay LLM trong bản 49.
 - Thức chạy `huynhtun812/absa-qwen35-9b-v4-f4` (max_len 448, lr 8e-5, seed 4246): fold 4 riêng 0,9143 vs v2 0,9234 (938 dòng, nhiễu), TB 2 bản không thêm → chưa dùng.
 - Hướng 5 (CPU, `scripts/perlabel_eval.py`, nested theo folds nhóm, 4.688 dòng): α chung 0,6 **0,9288** · α theo nhãn 0,9283 (P 0,28) · stacking LR 2 đặc trưng 0,9286 (P 0,38) · LR 42 đặc trưng 0,9256 → **TRƯỢT**, giữ α chung (α tối ưu từng nhãn nhảy mạnh giữa fold = khớp nhiễu).
