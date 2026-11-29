@@ -1,0 +1,148 @@
+[{"stream_name":"stderr","time":7.478501029,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.478557272,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.562720671,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.562752897,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.562757522,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.562778101,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.301243079,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.301280187,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.301285912,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.301290403,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.911903887,"data":"['train_transformer.py', 'train_llm.py', 'data', '__notebook__.ipynb', 'absa_utils.py', 'infer_llm.py'] ['test_blind.csv', 'train.csv', 'du_lieu_them.csv', 'folds.csv', 'nhan_da_sua.csv', 'score_absa.py']\n"}
+,{"stream_name":"stdout","time":10.953861937,"data":"PROMPT = 'Quy tắc gán nhãn: khen = có ít nhất một lời khen về khía cạnh; chê = có ít nhất một lời chê, kể cả chê nhẹ, \"bình thường\", \"tạm được\", lời góp ý cải t\n"}
+,{"stream_name":"stdout","time":44.00158666,"data":"\u001b[33mWARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/bitsandbytes/\u001b[0m\u001b[33m\r\n"}
+,{"stream_name":"stdout","time":76.549136327,"data":"\u001b[0m\u001b[33mWARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/bitsandbytes/\u001b[0m\u001b[33m\r\n"}
+,{"stream_name":"stdout","time":109.513987668,"data":"\u001b[0m\u001b[33mWARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/bitsandbytes/\u001b[0m\u001b[33m\r\n"}
+,{"stream_name":"stdout","time":143.577515048,"data":"\u001b[0m\u001b[33mWARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/bitsandbytes/\u001b[0m\u001b[33m\r\n"}
+,{"stream_name":"stdout","time":179.576080671,"data":"\u001b[0m\u001b[33mWARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError(\"HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -3] Temporary failure in name resolution)\")': /simple/bitsandbytes/\u001b[0m\u001b[33m\r\n"}
+,{"stream_name":"stdout","time":211.604005273,"data":"\u001b[0m\u001b[31mERROR: Could not find a version that satisfies the requirement bitsandbytes (from versions: none)\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":211.604035485,"data":"\u001b[0m\u001b[31mERROR: No matching distribution found for bitsandbytes\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":239.192575972,"data":"\u001b[0m/bin/bash: line 1: nvidia-smi: command not found\r\n"}
+,{"stream_name":"stdout","time":248.437709225,"data":"Traceback (most recent call last):\r\n"}
+,{"stream_name":"stdout","time":248.437741024,"data":"  File \u001b[35m\"\u003cstring\u003e\"\u001b[0m, line \u001b[35m1\u001b[0m, in \u001b[35m\u003cmodule\u003e\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":248.437750943,"data":"    \u001b[1;31mimport torch, transformers, peft, bitsandbytes, platform\u001b[0m; print('python', platform.python_version(), '| torch', torch.__version__, '| cuda', torch.version.cuda, '| transformers', transformers.__version__, '| peft', peft.__version__, '| bnb', bitsandbytes.__version__)\r\n"}
+,{"stream_name":"stdout","time":248.437757732,"data":"    \u001b[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":248.437763113,"data":"\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named 'bitsandbytes'\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":250.99887085,"data":"accelerate==1.15.0\r\n"}
+,{"stream_name":"stdout","time":250.998923144,"data":"numpy==2.1.3\r\n"}
+,{"stream_name":"stdout","time":250.998928041,"data":"pandas==2.3.3\r\n"}
+,{"stream_name":"stdout","time":250.998931555,"data":"peft==0.21.2\r\n"}
+,{"stream_name":"stdout","time":250.998934893,"data":"safetensors==0.8.0\r\n"}
+,{"stream_name":"stdout","time":250.998938249,"data":"scikit-learn==1.6.1\r\n"}
+,{"stream_name":"stdout","time":250.998941629,"data":"tokenizers==0.23.3\r\n"}
+,{"stream_name":"stdout","time":250.998945395,"data":"transformers==5.20.2\r\n"}
+,{"stream_name":"stdout","time":251.163591859,"data":"CUDA_VISIBLE_DEVICES=0 python train_llm.py --model Qwen/Qwen3.5-9B-Base --tag qwen35_9b_rule --max_len 512 --bs 4 --accum 2 --epochs 3 --lr 1e-4 --head_lr 1e-3 --lora_r 32 --lora_alpha 64 --emb_fp16 --lora_targets q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,out_proj --seed 314 --folds 0 \u003e train_gpu0.log 2\u003e\u00261\n"}
+,{"stream_name":"stdout","time":341.368021838,"data":"CUDA_VISIBLE_DEVICES=1 python train_llm.py --model Qwen/Qwen3.5-9B-Base --tag qwen35_9b_rule --max_len 512 --bs 4 --accum 2 --epochs 3 --lr 1e-4 --head_lr 1e-3 --lora_r 32 --lora_alpha 64 --emb_fp16 --lora_targets q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,out_proj --seed 314 --folds 1 \u003e train_gpu1.log 2\u003e\u00261\n"}
+,{"stream_name":"stdout","time":731.145541729,"data":"[gpu0] ... || chưa có val\n"}
+,{"stream_name":"stdout","time":731.146611554,"data":"[gpu1] ... || chưa có val\n"}
+,{"stream_name":"stdout","time":1031.150136529,"data":"[gpu0] ... || OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\n"}
+,{"stream_name":"stdout","time":1031.151289965,"data":"[gpu1] ... || OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\n"}
+,{"stream_name":"stdout","time":1031.153158812,"data":"exit codes [1, 1] 10 phút\n"}
+,{"stream_name":"stdout","time":1031.153181602,"data":"--- gpu0 tail\n"}
+,{"stream_name":"stdout","time":1031.153188352,"data":"tils/_http.py\", line 266, in _inner\n"}
+,{"stream_name":"stdout","time":1031.153207881,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153216481,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1047, in hf_hub_download\n"}
+,{"stream_name":"stdout","time":1031.15321954,"data":"    return _hf_hub_download_to_cache_dir(\n"}
+,{"stream_name":"stdout","time":1031.153222276,"data":"        # Destination\n"}
+,{"stream_name":"stdout","time":1031.153224866,"data":"    ...\u003c15 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1031.153228035,"data":"        dry_run=dry_run,\n"}
+,{"stream_name":"stdout","time":1031.153230692,"data":"    )\n"}
+,{"stream_name":"stdout","time":1031.15323337,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1194, in _hf_hub_download_to_cache_dir\n"}
+,{"stream_name":"stdout","time":1031.153236295,"data":"    _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n"}
+,{"stream_name":"stdout","time":1031.15323911,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1031.153241841,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1961, in _raise_on_head_call_error\n"}
+,{"stream_name":"stdout","time":1031.153244717,"data":"    raise LocalEntryNotFoundError(\n"}
+,{"stream_name":"stdout","time":1031.153247398,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1031.15325023,"data":"    ) from head_call_error\n"}
+,{"stream_name":"stdout","time":1031.153252964,"data":"huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.\n"}
+,{"stream_name":"stdout","time":1031.153257437,"data":"\n"}
+,{"stream_name":"stdout","time":1031.153260316,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stdout","time":1031.153263178,"data":"\n"}
+,{"stream_name":"stdout","time":1031.153265718,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1031.153268367,"data":"  File \"/kaggle/working/train_llm.py\", line 227, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":1031.153271324,"data":"    main()\n"}
+,{"stream_name":"stdout","time":1031.153273945,"data":"    ~~~~^^\n"}
+,{"stream_name":"stdout","time":1031.153276549,"data":"  File \"/kaggle/working/train_llm.py\", line 213, in main\n"}
+,{"stream_name":"stdout","time":1031.153279317,"data":"    tok = AutoTokenizer.from_pretrained(args.model)\n"}
+,{"stream_name":"stdout","time":1031.15328198,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/tokenization_auto.py\", line 805, in from_pretrained\n"}
+,{"stream_name":"stdout","time":1031.153284858,"data":"    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153287664,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py\", line 869, in from_pretrained\n"}
+,{"stream_name":"stdout","time":1031.153290512,"data":"    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153293228,"data":"                          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1031.153295998,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py\", line 919, in get_config_dict\n"}
+,{"stream_name":"stdout","time":1031.153302653,"data":"    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153306248,"data":"                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1031.153310439,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py\", line 971, in _get_config_dict\n"}
+,{"stream_name":"stdout","time":1031.1533147,"data":"    resolved_config_file = cached_file(\n"}
+,{"stream_name":"stdout","time":1031.153318393,"data":"        pretrained_model_name_or_path,\n"}
+,{"stream_name":"stdout","time":1031.153322429,"data":"    ...\u003c8 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1031.153325199,"data":"        subfolder=subfolder,\n"}
+,{"stream_name":"stdout","time":1031.153327829,"data":"    )\n"}
+,{"stream_name":"stdout","time":1031.153330379,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/hub.py\", line 370, in cached_file\n"}
+,{"stream_name":"stdout","time":1031.153333236,"data":"    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.15333603,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/hub.py\", line 620, in cached_files\n"}
+,{"stream_name":"stdout","time":1031.15333887,"data":"    raise OSError(\n"}
+,{"stream_name":"stdout","time":1031.153341447,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1031.153344105,"data":"    ) from e\n"}
+,{"stream_name":"stdout","time":1031.15334673,"data":"OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\n"}
+,{"stream_name":"stdout","time":1031.153349635,"data":"Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.\n"}
+,{"stream_name":"stdout","time":1031.153352515,"data":"\n"}
+,{"stream_name":"stdout","time":1031.153355279,"data":"--- gpu1 tail\n"}
+,{"stream_name":"stdout","time":1031.153357907,"data":"tils/_http.py\", line 266, in _inner\n"}
+,{"stream_name":"stdout","time":1031.153360567,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153363263,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1047, in hf_hub_download\n"}
+,{"stream_name":"stdout","time":1031.153366214,"data":"    return _hf_hub_download_to_cache_dir(\n"}
+,{"stream_name":"stdout","time":1031.153368875,"data":"        # Destination\n"}
+,{"stream_name":"stdout","time":1031.153371495,"data":"    ...\u003c15 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1031.153374181,"data":"        dry_run=dry_run,\n"}
+,{"stream_name":"stdout","time":1031.153376869,"data":"    )\n"}
+,{"stream_name":"stdout","time":1031.153379425,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1194, in _hf_hub_download_to_cache_dir\n"}
+,{"stream_name":"stdout","time":1031.153382341,"data":"    _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n"}
+,{"stream_name":"stdout","time":1031.153385104,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1031.153388041,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1961, in _raise_on_head_call_error\n"}
+,{"stream_name":"stdout","time":1031.153390938,"data":"    raise LocalEntryNotFoundError(\n"}
+,{"stream_name":"stdout","time":1031.153393574,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1031.153398844,"data":"    ) from head_call_error\n"}
+,{"stream_name":"stdout","time":1031.153402226,"data":"huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.\n"}
+,{"stream_name":"stdout","time":1031.153405375,"data":"\n"}
+,{"stream_name":"stdout","time":1031.15340791,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stdout","time":1031.153410628,"data":"\n"}
+,{"stream_name":"stdout","time":1031.153413162,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1031.153415804,"data":"  File \"/kaggle/working/train_llm.py\", line 227, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":1031.153418635,"data":"    main()\n"}
+,{"stream_name":"stdout","time":1031.153421188,"data":"    ~~~~^^\n"}
+,{"stream_name":"stdout","time":1031.153423758,"data":"  File \"/kaggle/working/train_llm.py\", line 213, in main\n"}
+,{"stream_name":"stdout","time":1031.153426451,"data":"    tok = AutoTokenizer.from_pretrained(args.model)\n"}
+,{"stream_name":"stdout","time":1031.153429147,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/tokenization_auto.py\", line 805, in from_pretrained\n"}
+,{"stream_name":"stdout","time":1031.153432048,"data":"    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153437326,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py\", line 869, in from_pretrained\n"}
+,{"stream_name":"stdout","time":1031.153440291,"data":"    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153442999,"data":"                          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1031.153445773,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py\", line 919, in get_config_dict\n"}
+,{"stream_name":"stdout","time":1031.153448578,"data":"    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153451296,"data":"                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1031.153454087,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py\", line 971, in _get_config_dict\n"}
+,{"stream_name":"stdout","time":1031.153456901,"data":"    resolved_config_file = cached_file(\n"}
+,{"stream_name":"stdout","time":1031.153459619,"data":"        pretrained_model_name_or_path,\n"}
+,{"stream_name":"stdout","time":1031.153462234,"data":"    ...\u003c8 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1031.153464964,"data":"        subfolder=subfolder,\n"}
+,{"stream_name":"stdout","time":1031.153467584,"data":"    )\n"}
+,{"stream_name":"stdout","time":1031.153470172,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/hub.py\", line 370, in cached_file\n"}
+,{"stream_name":"stdout","time":1031.153472981,"data":"    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)\n"}
+,{"stream_name":"stdout","time":1031.153475738,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/hub.py\", line 620, in cached_files\n"}
+,{"stream_name":"stdout","time":1031.153478546,"data":"    raise OSError(\n"}
+,{"stream_name":"stdout","time":1031.153481154,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1031.153486372,"data":"    ) from e\n"}
+,{"stream_name":"stdout","time":1031.153489013,"data":"OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\n"}
+,{"stream_name":"stdout","time":1031.153492032,"data":"Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.\n"}
+,{"stream_name":"stdout","time":1031.153494941,"data":"\n"}
+,{"stream_name":"stdout","time":1031.315517589,"data":"-rw-r--r-- 1 root root 3612 Nov 28 17:37 outputs_qwen35_9b_rule.zip\r\n"}
+,{"stream_name":"stderr","time":1034.689955622,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1034.690008624,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1034.857209133,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1034.857237524,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1035.735051167,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1035.837991329,"data":"[NbConvertApp] Writing 627308 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1039.037037361,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1039.671196166,"data":"[NbConvertApp] Writing 909573 bytes to __results__.html\n"}
+]

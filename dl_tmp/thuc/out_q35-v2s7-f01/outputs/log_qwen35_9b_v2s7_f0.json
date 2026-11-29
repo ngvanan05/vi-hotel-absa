@@ -1,0 +1,89 @@
+{
+ "best_val": 0.9344045539185849,
+ "history": [
+  {
+   "epoch": 0.5,
+   "val_absa_f1_tuned": 0.8396360310145089,
+   "val_absa_f1_05": 0.7473164204771664,
+   "t": 1131.5420696735382
+  },
+  {
+   "epoch": 1.0,
+   "val_absa_f1_tuned": 0.8992183130921577,
+   "val_absa_f1_05": 0.8796939754110157,
+   "t": 2239.657319545746
+  },
+  {
+   "epoch": 1.5,
+   "val_absa_f1_tuned": 0.9175161422083608,
+   "val_absa_f1_05": 0.9004740330602647,
+   "t": 3342.8944070339203
+  },
+  {
+   "epoch": 2.0,
+   "val_absa_f1_tuned": 0.928344890340221,
+   "val_absa_f1_05": 0.9166739222756439,
+   "t": 4464.372390985489
+  },
+  {
+   "epoch": 2.5,
+   "val_absa_f1_tuned": 0.9298555551891717,
+   "val_absa_f1_05": 0.9199923844006056,
+   "t": 5581.960520505905
+  },
+  {
+   "epoch": 3.0,
+   "val_absa_f1_tuned": 0.9344045539185849,
+   "val_absa_f1_05": 0.9233388775261782,
+   "t": 6678.523946285248
+  }
+ ],
+ "train_time_s": 6679.740147829056,
+ "test_infer_time_s": 91.69721746444702,
+ "n_train": 3751,
+ "seed": 1618,
+ "peak_vram_gb": 9.02,
+ "fold": 0,
+ "args": {
+  "model": "Qwen/Qwen3.5-9B-Base",
+  "tag": "qwen35_9b_v2s7",
+  "data_dir": "data",
+  "out_dir": "outputs",
+  "model_dir": "models/qwen35_9b_v2s7",
+  "folds": [
+   0
+  ],
+  "max_len": 320,
+  "bs": 4,
+  "accum": 2,
+  "epochs": 3.0,
+  "lr": 0.0001,
+  "head_lr": 0.001,
+  "wd": 0.01,
+  "warmup": 0.05,
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "evals_per_epoch": 2,
+  "seed": 1618,
+  "no_4bit": false,
+  "extra_csv": null,
+  "extra_repeat": 1,
+  "label_fix": null,
+  "max_train": 0,
+  "lora_targets": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,out_proj",
+  "emb_fp16": true
+ },
+ "hardware": {
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "vram_gb": 14.6,
+  "transformers": "5.20.2",
+  "python": "3.13.16",
+  "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "ram_gb": 31.3
+ },
+ "prompt": "Đánh giá khách sạn: {text}\nPhân loại khen/chê theo 7 khía cạnh: nhân viên, sạch sẽ, vị trí, phòng, giá trị, ăn uống, tiện nghi."
+}
