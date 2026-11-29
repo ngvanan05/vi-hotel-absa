@@ -5,3 +5,4 @@
   (các bản nguồn tái lập bằng lệnh trong NOTE.md của chúng)
 - 23 ô khác v21z_07_splice_oof.
 - Điểm public: (điền sau khi nộp)
+- **Điểm public: 0.9520** (lần nộp #97, 29/11). F1 khen 0.967, F1 chê 0.937 (#92: 0.946). Khía cạnh chê: nhân viên .936, sạch sẽ .929, phòng .961, ăn uống .939. Thấp hơn #92 → KHÔNG dùng.

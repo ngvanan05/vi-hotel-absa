@@ -25,6 +25,7 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 - Nhãn tăng OOF so với cột đang dùng ở #92: nhan_vien_che 0,9036→0,9058, sach_se_che 0,9227→0,9339, phong_che 0,9369→0,9391,
   an_uong_che 0,9424→0,9509 (rule_w 0,5).
 - Nguồn `submissions/v22r_01_b40_rule50` (final_v22 --w_b21 0.4 --rule_w 0.5 --new_seeds= --full_tags qwen35_9b_full,qwen35_9b_fulls2).
+- **#97 v21z_08_splice_rule = 0,9520** (chê .946 → .937, khen giữ .967) → bỏ, **#92 0,9567 vẫn là bản đại diện**, gói nộp không đổi.
 - Ứng viên `submissions/v21z_08_splice_rule` = #92 + 4 cột chê trên từ v22r_01, 23 ô khác #92. Nộp → giữ cột nào public
   nhãn đó không giảm (bảng khía cạnh); nếu bản cuối đổi: thêm bước vào `scripts/reproduce_chain.py`, kiểm 0 ô, dựng lại gói.
 
