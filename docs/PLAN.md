@@ -18,6 +18,16 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 29/11 15:40 (Opus 5.5): rule 5 fold xong — không tăng OOF tổng; dựng 1 bản ghép có kiểm OOF
+
+- Job rule-f01/f23/f4 + v2s56-f4 trên andrew1805/huynhtun812/anhxuntrn COMPLETE, đã tải. Rule riêng 0,9194 < v2 riêng 0,9214;
+  trộn vào Q35 (w_b21 0,4): rule_w 0 → 0,9302 · 0,2 → 0,9297 · 0,3 → 0,9294 · 0,5 → 0,9298 (fold Thức).
+- Nhãn tăng OOF so với cột đang dùng ở #92: nhan_vien_che 0,9036→0,9058, sach_se_che 0,9227→0,9339, phong_che 0,9369→0,9391,
+  an_uong_che 0,9424→0,9509 (rule_w 0,5).
+- Nguồn `submissions/v22r_01_b40_rule50` (final_v22 --w_b21 0.4 --rule_w 0.5 --new_seeds= --full_tags qwen35_9b_full,qwen35_9b_fulls2).
+- Ứng viên `submissions/v21z_08_splice_rule` = #92 + 4 cột chê trên từ v22r_01, 23 ô khác #92. Nộp → giữ cột nào public
+  nhãn đó không giảm (bảng khía cạnh); nếu bản cuối đổi: thêm bước vào `scripts/reproduce_chain.py`, kiểm 0 ô, dựng lại gói.
+
 ### 29/11 00:35 (Opus 5.5): TRẠNG THÁI QUA ĐÊM — sáng làm tiếp từ đây
 
 - Đang chạy (đã có internet): anhsun rule-f01, rule-f23 (~05:30) · hoitrnth rule-f4, v2s56-f4 (~03:00/05:30).
