@@ -18,6 +18,12 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 29/11 16:30 (Opus 5.5): stacking theo nhãn — không tăng OOF, dừng
+
+- OOF lồng (fold Thức), mốc A (w_b21 0,4) = 0,9302. Trọng số trộn 4 thành phần theo từng nhãn (lưới 0,1, `llm_thuc/v19/stack_aspect.py`):
+  0,9284 (shrink 1) · 0,9299 (shrink 0,5). LogisticRegression theo nhãn trên logit 4 thành phần: 0,9287 / 0,9300 (C 0,1 / 1);
+  thêm 3 nhãn cùng khía cạnh: 0,9294 / 0,9292. Không bản nào ≥ +0,002 → không nộp. #92 giữ bản đại diện.
+
 ### 29/11 15:40 (Opus 5.5): rule 5 fold xong — không tăng OOF tổng; dựng 1 bản ghép có kiểm OOF
 
 - Job rule-f01/f23/f4 + v2s56-f4 trên andrew1805/huynhtun812/anhxuntrn COMPLETE, đã tải. Rule riêng 0,9194 < v2 riêng 0,9214;
