@@ -4,4 +4,4 @@
 - Commit: 1630a58
 - Thành phần: {'seed_moi': ['qwen35_9b_v2s7', 'qwen35_9b_v2s8'], 'qwen3': 25, 'full': 4, 'qwen35': 30, 'xlmr_la': 10}
 - OOF lồng (fold Thức): **0.9304** (v21 0,9306; #55 0,9302). 73 ô khác #55 trên test.
-- Điểm public: (điền sau khi nộp)
+- **Điểm public: 0.9344** (lần nộp #95, 08:49:13 29/11/2026). F1 khen 0.961, F1 chê 0.907, P 0.944, R 0.928, Acc 0.982, kappa 0.922.
