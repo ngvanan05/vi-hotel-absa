@@ -91,9 +91,12 @@ Mọi seed cố định (`src/constants.py` SEED=42, `--seed` trong từng lện
      --lr 1e-4 --head_lr 1e-3 --lora_r 32 --lora_alpha 64 --seed 2024 --emb_fp16 \
      --lora_targets q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,out_proj
    ```
-3. **Qwen3.5 FULL (2 model), Qwen3.5 + câu viết lại (5 fold), 2 adapter fold 2–3:** notebook Kaggle đã dựng sẵn trong
-   `dl_tmp/thuc/jobs/q35-full-a/`, `dl_tmp/thuc/push_aug23/`, `push_aug-f01/`, `push_aug-f4/`, `push_f23/`
-   (cùng công thức trên; FULL: `--folds -1`, seed 2024 và 7; câu viết lại: `--extra_csv data/extra_f{k}.csv`, seed 314).
+3. **Qwen3.5 FULL (2 model), Qwen3.5 + câu viết lại (5 fold), 2 adapter fold 2–3:** cùng lệnh `train_llm.py` như trên, khác:
+   - FULL: `--tag qwen35_9b_full --folds -1 --seed 2024` và `--tag qwen35_9b_fulls2 --folds -1 --seed 7` (train 100% dữ liệu, trọng số cuối epoch 3).
+   - Câu viết lại: `--tag qwen35_9b_aug --folds k --seed 314 --extra_csv data/extra_f{k}.csv`, trong đó `extra_f{k}.csv` = các dòng của
+     `data/du_lieu_them_v12.csv` có review gốc (`source_id`) **không** thuộc fold k theo `llm_thuc/v19/folds.csv` (không rò rỉ sang validation).
+   - 2 adapter fold 2–3: `--tag qwen35_9b_v2s4 --folds 2 3 --seed 314` (công thức v2, chạy lại riêng).
+   Notebook Kaggle dựng bằng `llm_thuc/v19/kaggle/make_llm_job.py` (notebook đã dựng nhúng dữ liệu nên không nộp kèm).
 4. Sau khi có xác suất mới: chạy chế độ 1 (`scripts/reproduce_best.py`).
 
 ## 5. Cấu trúc thư mục chính
