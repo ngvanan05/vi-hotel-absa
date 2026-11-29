@@ -44,7 +44,8 @@ V22 = {"A": ["--w_b21", "0.4"], "W73": ["--w_b21", "0.4", "--khen_k", "1.15"], "
        "X01": ["--w_b21", "0.7"], "X03": ["--w_b21", "0.6", "--che_k", "0.85"], "X07": ["--w_b21", "0.4", "--che_k", "0.85"],
        "AUG30": ["--w_b21", "0.3", "--extra_q35", "qwen35_9b_aug"]}
 for k, args in V22.items():
-    run([PY, "llm_thuc/v19/final_v22.py", *args, "--out", f"{tmp}/{k}.csv"])
+    # cố định đúng thành phần lúc dựng #92: 4 seed Qwen3.5 của v19 (không thêm seed mới), 2 model FULL của kernel full-a
+    run([PY, "llm_thuc/v19/final_v22.py", *args, "--new_seeds", "", "--full_tags", "qwen35_9b_full,qwen35_9b_fulls2", "--out", f"{tmp}/{k}.csv"])
     src[k] = pd.read_csv(f"{tmp}/{k}.csv")
 for k, cmd, d in [("D2", ["scripts/make_submission.py", "--run", "ens_19", "--name", "zz_repro_D2", "--che-weight", "0.5", "--khen-weight", "1.5"], "zz_repro_D2"),
                   ("D", ["scripts/make_submission.py", "--run", "ens_19", "--name", "zz_repro_D", "--che-weight", "0.7", "--khen-weight", "1.27"], "zz_repro_D"),
@@ -53,15 +54,9 @@ for k, cmd, d in [("D2", ["scripts/make_submission.py", "--run", "ens_19", "--na
     src[k] = pd.read_csv(f"submissions/{d}/submission.csv")
     shutil.rmtree(f"submissions/{d}", ignore_errors=True)
 
-# Dựng lại đúng chuỗi ghép đã nộp (mỗi bước: thay cột rồi nhac = max(nhac, khen, che))
-CHAIN = [
-    {"nhan_vien_khen": "X03", "an_uong_khen": "X01", "an_uong_che": "X07", "tien_nghi_che": "X07"},            # v21z_01 (#59)
-    {"nhan_vien_khen": "AUG30"},                                                                             # v21z_02 (#69)
-    {"nhan_vien_khen": "D", "sach_se_che": "D", "an_uong_khen": "D", "an_uong_che": "D", "tien_nghi_khen": "E"},  # v21z_03 (#70)
-    {"vi_tri_che": "C"},                                                                                     # v21z_05 (#80)
-    {"nhan_vien_khen": "W73", "sach_se_che": "D2", "an_uong_khen": "C2", "an_uong_che": "W75", "tien_nghi_che": "Y62"},  # v21z_06
-    {"tien_nghi_khen": "F50"},                                                                               # v21z_07 (#92)
-]
+# Dựng lại đúng chuỗi ghép đã nộp (mỗi bước: thay cột rồi nhac = max(nhac, khen, che)) — danh sách ở scripts/reproduce_chain.py
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from reproduce_chain import CHAIN  # noqa: E402
 sub = src["A"].copy()
 for step in CHAIN:
     for col, k in step.items():

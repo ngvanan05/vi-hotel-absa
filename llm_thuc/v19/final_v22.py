@@ -60,7 +60,8 @@ def blend(a, verbose=True):
     fold = pd.read_csv(a.folds)["fold"].values
     Y = tr[COLS].values
     n = len(tr)
-    seeds = [t for t in NEW_SEEDS if has5(a.oof_dir, t)]
+    seeds = ([t for t in NEW_SEEDS if has5(a.oof_dir, t)] if a.new_seeds == "auto"
+             else [t for t in a.new_seeds.split(",") if t])
     Po, Pt, info = 0, 0, {"seed_moi": seeds}
     gw = dict(zip(GROUPS, map(float, a.gw.split(",")))) if a.gw else {}
     for name, (w, tags) in GROUPS.items():
@@ -72,7 +73,9 @@ def blend(a, verbose=True):
         o, t, m = group(tags, a.oof_dir, a.test_dir, fold, n)
         if name == "qwen35":
             if a.full:
-                fulls = [f"{a.test_dir}/test_{x}_full.npy" for x in FULL_TAGS if os.path.exists(f"{a.test_dir}/test_{x}_full.npy")]
+                tags_full = FULL_TAGS if a.full_tags == "auto" else [t for t in a.full_tags.split(",") if t]
+                fulls = [f"{a.test_dir}/test_{x}_full.npy" for x in tags_full if os.path.exists(f"{a.test_dir}/test_{x}_full.npy")]
+                assert a.full_tags == "auto" or len(fulls) == len(tags_full), "thiếu test_*_full.npy"
                 assert fulls, "không có test_*_full.npy"
                 t = (1 - a.w_full) * t + a.w_full * np.mean([np.load(f) for f in fulls], 0)
                 info["full"] = len(fulls)
@@ -111,6 +114,8 @@ def get_args(argv=None):
     ap.add_argument("--che_k", type=float, default=1.0)
     ap.add_argument("--khen_k", type=float, default=1.0, help="trọng số mẫu dương _khen khi chọn ngưỡng (>1: dự đoán khen nhiều hơn)")
     ap.add_argument("--gw", default="", help="trọng số nhóm qwen3,qwen35,xlmr_la thay cho 0,20,0,65,0,15 (vd 0,1,0 = chỉ Qwen3.5)")
+    ap.add_argument("--new_seeds", default="auto", help='seed Qwen3.5 thêm vào nhóm: "auto" (mọi seed s5–s8 đủ 5 fold) hoặc danh sách tag, "" = không thêm')
+    ap.add_argument("--full_tags", default="auto", help='model FULL dùng với --full: "auto" (mọi file có sẵn) hoặc danh sách tag')
     ap.add_argument("--extra_q35", default="", help="tag thêm vào nhóm Qwen3.5 như 1 seed, vd qwen35_9b_aug (Qwen3.5 + câu viết lại)")
     ap.add_argument("--out", default="submission.csv")
     return ap.parse_args(argv)
