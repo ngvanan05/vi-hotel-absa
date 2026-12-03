@@ -1,0 +1,3 @@
+[["Trần Thị Anh Xuân", "Khảo sát dữ liệu, tiền xử lý, baseline TF-IDF; quy ước gán nhãn và phân tích lỗi trên OOF; soạn báo cáo", "33%", ""],
+ ["Nguyễn Văn An", "Chia fold, encoder PhoBERT/XLM-R, chọn ngưỡng, ghép và so sánh mô hình; đóng gói KPW2.18.pkl/.py, notebook", "34%", "Nhóm trưởng"],
+ ["Huỳnh Bá Thức", "Code huấn luyện/suy luận LLM; huấn luyện Qwen3.5-9B, Qwen3-8B QLoRA, XLM-R-large trên Kaggle T4; lưu trữ trọng số", "33%", ""]]

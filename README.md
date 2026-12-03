@@ -1,119 +1,92 @@
-# vi-hotel-absa — nhóm KPW2.18 (trên trang chấm: KPW2-NHOM18)
+# vi-hotel-absa: phân tích cảm xúc theo khía cạnh cho review khách sạn tiếng Việt
 
-ABSA review khách sạn tiếng Việt, NLP Challenge môn **ELC3009 Khai phá dữ liệu Web**. Thành viên: Nguyễn Văn An (nhóm trưởng), Huỳnh Bá Thức, Trần Thị Anh Xuân.
+Bài nhóm **KPW2.18** môn ELC3009 Khai phá dữ liệu Web (ĐH Kinh tế Đà Nẵng, ABSA Hackathon 2026).
 
-> **Repo PRIVATE, có dữ liệu của thầy.** Không đổi sang public, không mời người ngoài nhóm, không chép dữ liệu đi nơi khác (xem mục 7).
-> Cập nhật: 24/11/2026 sáng. Nhật ký chi tiết nhất: [`docs/PLAN.md`](docs/PLAN.md) mục 0 (mới nhất ở trên cùng).
+| Thành viên | Mã SV |
+|---|---|
+| Trần Thị Anh Xuân | 231124029244 |
+| Nguyễn Văn An (nhóm trưởng) | 231121514101 |
+| Huỳnh Bá Thức | 241124029240 |
 
----
+> Repo **private** và có dữ liệu của giảng viên. Không đổi sang public, không mời người ngoài nhóm, không chép dữ liệu đi nơi
+> khác. Xóa dữ liệu (cả lịch sử) hoặc xóa repo sau khi có điểm.
 
-## 1. Tình hình (đọc phần này trước)
+## Kết quả
 
 | | |
 |---|---|
-| **Hạn nộp** | **23:59 ngày 29/11/2026**. Top 3 chốt lúc 07:00 ngày 04/12 |
-| **Bản đại diện hiện tại** | **v21 của Thức, public 0,9422** = 0,5 · v19 (#45, 0,9389) + 0,5 · bản 21. OOF 0,9308. Tái lập từ xác suất: 0 ô lệch (`submissions/thuc_v21`, `llm_thuc/v19/`) |
-| **Bản tốt nhất theo OOF** | Bản 49 (bản 21 + Qwen3.5-9B 60%), OOF nested **0,9288** trên 4.688 dòng; public 0,9221 |
-| **Nhóm đầu bảng** | Khoảng 0,95 public |
-| **Đang chạy** | Không. Quota Kaggle đặt lại 07:00 thứ Bảy 28/11 |
-| **Mới nhất (24/11)** | Qwen3.5 + câu viết lại đủ 5 fold: riêng 0,9228, nhưng ghép thêm vào bản 49 chỉ 0,9295 (P 0,71) → không nộp bản 51 |
+| Mô hình nộp | Qwen3.5-9B-Base fine-tune QLoRA, 20 adapter (5 fold × 4 seed) |
+| ABSA-F1 kiểm định chéo (OOF 5 fold) | **0,926** (KTC 95% bootstrap 0,922 đến 0,931) |
+| ABSA-F1 công khai (220 mẫu) | **0,9465** (lần nộp #72, nộp lại ở #100) |
+| Chạy lại trên Colab T4 miễn phí | khớp **100,00%** ô nhãn với `submission.csv`, khoảng 60 phút, RAM tối đa 7,7/12 GB |
+| Bài nộp giảng viên | `nop/dist/KPW2.18.zip` (dựng bằng `scripts/dong_goi_nop.sh`), đã nộp 03/12/2026 |
 
-**Public chỉ có 220 mẫu nên rất nhiễu.** Bản 49 và 50 chỉ khác nhau 33 ô mà public lệch 0,0105. Hãy chọn mô hình theo **OOF nested trên 4.688 dòng**, không chọn theo public. Bảng xếp hạng lấy lần nộp có **public cao nhất** làm bản đại diện, và file đó **bắt buộc** phải tái lập được.
+## Bài toán
 
-## 2. Bài toán và điểm
+Mỗi review tiếng Việt cần 21 nhãn 0/1: 7 khía cạnh (nhân viên, sạch sẽ, vị trí, phòng, giá trị, ăn uống, tiện nghi) × {nhắc,
+khen, chê}. Điểm là trung bình F1 của 14 nhãn khen/chê. Train có 4.688 review, test 732 (220 công khai, 512 riêng tư); điểm cuối
+do giảng viên chạy `KPW2.18.py` trên bộ chấm riêng. Quy ước nhãn ở [`docs/quy_uoc_nhan.md`](docs/quy_uoc_nhan.md).
 
-- Input là 1 review tiếng Việt. Output là **21 nhãn 0/1**: 7 khía cạnh × {`nhac`, `khen`, `che`}.
-  7 khía cạnh: `nhan_vien`, `sach_se`, `vi_tri`, `phong`, `gia_tri`, `an_uong`, `tien_nghi`.
-- **Điểm = trung bình F1 của 14 nhãn khen/chê** (macro). `nhac` không tính điểm.
-- Test có 732 mẫu, gồm 220 public và 512 private. Xếp hạng cuối tính theo private.
-- Private dưới 0,80 thì phần Kết quả được 0 điểm. Từ 0,80 trở lên, điểm tính theo thứ hạng (top 20% được 4,0).
-- Quy ước nhãn (chê gồm cả "bình thường", "tạm được", góp ý…) ở [`CLAUDE.md`](CLAUDE.md) mục 1 và [`docs/quy_uoc_nhan.md`](docs/quy_uoc_nhan.md).
+## Mô hình
 
-## 3. Hướng đã làm và kết quả chính
+- **Đầu vào:** prompt cố định `"Đánh giá khách sạn: {review} / Phân loại khen/chê theo 7 khía cạnh: ..."`, tối đa 320 token
+  (review dài giữ 60% đầu và 40% cuối). Tiền xử lý chỉ chuẩn hóa NFC và khoảng trắng.
+- **Kiến trúc:** `Qwen/Qwen3.5-9B-Base` (phần văn bản) cộng một lớp tuyến tính 21 đầu ra trên token cuối, sigmoid, BCE.
+- **QLoRA:** mô hình gốc nạp 4-bit NF4, LoRA r = 32 trên mọi lớp chiếu, 3 epoch, giữ checkpoint có ABSA-F1 validation cao nhất.
+  Mỗi adapter khoảng 1,8 giờ trên Kaggle T4, tổng 35,4 giờ GPU.
+- **Dự đoán:** trung bình xác suất 20 adapter, 21 ngưỡng riêng chọn trên OOF; khen hoặc chê bằng 1 thì nhắc bằng 1.
 
-| Hướng | OOF nested | Ghi chú |
+## Chạy lại (Google Colab, GPU T4)
+
+```python
+!wget -O KPW2.18.pkl "https://drive.usercontent.google.com/download?id=1HpIOMC_tUmEmUf32bBr5XSA0lYGC8RIt&export=download&confirm=t"
+# chép nop/KPW2.18.py, nop/requirements.txt và file dữ liệu vào cùng thư mục
+!pip install -q -r requirements.txt
+!python KPW2.18.py test_blind.csv ket_qua.csv --doi-chieu submission.csv
+```
+
+Chi tiết từng bước và các cảnh báo bình thường: [`nop/HUONG_DAN.md`](nop/HUONG_DAN.md). Notebook chạy thử dựng sẵn:
+[`nop/thu3_colab.ipynb`](nop/thu3_colab.ipynb).
+
+## Các hướng đã thử
+
+Cùng một validation (OOF 4.688 dòng, ngưỡng chọn lồng). Bảng đầy đủ 13 hướng ở mục 3 của [`submission.ipynb`](submission.ipynb).
+
+| Hướng | ABSA-F1 OOF | Công khai |
 |---|---|---|
-| TF-IDF + LinearSVC | 0,757 | Mốc ban đầu |
-| PhoBERT / XLM-R-large + label-wise attention + câu viết lại | 0,90–0,915 | Từng model encoder |
-| **Bản 21**: ensemble 12 encoder (PhoBERT, XLM-R-large), chê ×0,7 | **0,9221** | Public 0,9335. Tái lập 0/10.248 ô lệch |
-| Qwen3-8B LoRA (Claude) | 0,90 | Không làm ensemble tăng |
-| **Qwen3.5-9B-Base QLoRA (công thức Thức)** chạy riêng | 0,9190 | ~1,6 giờ/fold trên T4 |
-| **Bản 21 + Qwen3.5 (60%)** → bản 49 | **0,9288** | P = 1,00 so với bản 21 |
-| Qwen3.5 + câu viết lại, 5 fold | Riêng 0,9228 so với 0,9190 | Thêm vào bản 49: 0,9288 → 0,9295 (P 0,71), không đạt |
+| TF-IDF + hồi quy logistic | 0,752 | |
+| PhoBERT-base + label-attention | 0,899 | |
+| XLM-R-large + label-attention | 0,905 | |
+| Ensemble 12 encoder (PhoBERT, XLM-R) | 0,923 | 0,9335 |
+| Qwen3-8B QLoRA, 25 adapter | 0,924 | |
+| **Qwen3.5-9B QLoRA, 20 adapter (nộp)** | **0,926** | **0,9465** |
+| Qwen3.5 + prompt quy ước + XLM-R | 0,930 | 0,9388 |
+| Ghép cột 8 nguồn (#92) | 0,928 | 0,9567 |
 
-**Đã thử, không giúp:**
-- GLM-4-9B, BGE-M3.
-- Qwen3.5 cấu hình v4 (max_len 448, lr 8e-5).
-- Trọng số theo từng nhãn, stacking LR.
-- Sửa nhãn train (relabel).
-- Pseudo-label: không làm, theo quyết định của nhóm.
+## Những điều rút ra
 
-Bảng đầy đủ: [`experiments.csv`](experiments.csv), [`docs/KET_QUA.md`](docs/KET_QUA.md), [`submissions/public_summary.csv`](submissions/public_summary.csv).
+1. **OOF trên train không chuyển nguyên sang test.** Train lấy dư lời chê. Mọi tổ hợp thêm thành phần vào Qwen3.5 đều có OOF
+   nhỉnh hơn nhưng điểm công khai thấp hơn, và toàn bộ phần chênh nằm ở nhãn chê. Bốc thử 220 dòng từ OOF cho thấy chênh lệch
+   như vậy chỉ có khoảng 2% khả năng là nhiễu, nên nhóm chọn mô hình đơn giản nhất được cả hai nguồn ủng hộ.
+2. **Ghép cột theo điểm công khai là học thuộc 220 mẫu.** Bản #92 có điểm công khai cao nhất (0,9567), nhưng mô phỏng chia
+   220/512 trên OOF cho thấy cách ghép này làm điểm riêng tư giảm trong 76% số lần. Nó cũng cần khoảng 64 GB trọng số.
+3. **Mô hình nộp phải chạy được ở máy người chấm.** Thử trên một phiên Colab mới bắt được lỗi mà Kaggle không thấy:
+   `pip install torch==2.11.0` để nguyên torchvision cài sẵn của Colab, làm `import peft` lỗi `torchvision::nms`. Sửa bằng
+   cách ghim `torchvision==0.26.0`.
+4. **Đóng gói file lớn vào một pickle mà không tràn RAM.** `KPW2.18.pkl` gồm nhiều bản ghi pickle nối tiếp; `nap_model` lập chỉ
+   mục vị trí và chỉ đọc adapter khi cần, nên 6,4 GB vẫn chạy trên máy 12 GB RAM.
 
-## 4. Cấu trúc repo
+## Cấu trúc repo
 
 ```
-src/                 logic: data, preprocess, models/, train, threshold, ensemble, evaluate
-scripts/             lệnh chạy (train, make_submission, ens_*, combo_eval, perlabel_eval, reproduce, thuc_to_npz…)
-configs/*.yaml       mỗi thí nghiệm encoder 1 file
-llm_thuc/            code LLM của Thức (train_llm.py, infer_llm.py) + folds_thuc.csv + README công thức
-kaggle/run_train.py  chạy train trên Kaggle (encoder và LLM của Claude)
-data/                train.csv, test_blind.csv, folds.csv, du_lieu_them*.csv (câu viết lại), nhan_sua*.csv…
-runs_nho/            output mọi run (oof.npy, test_probs.npy, config, metrics), KHÔNG có weights
-dl_tmp/              output tải từ Kaggle (npz OOF của Thức trong dl_tmp/thuc/), gói tái lập, notebook đã đẩy
-submissions/NN_*/    mỗi lần nộp: submission.csv, thresholds.json, NOTE.md (lệnh, commit, CV, public)
-docs/                PLAN.md (nhật ký), KET_QUA.md, quy_uoc_nhan.md, các prompt LLM, phân tích lỗi
-experiments.csv      log mọi run
-CLAUDE.md            quy tắc dự án (đọc mục 3)
+nop/                  bài nộp: KPW2.18.py, requirements.txt, HUONG_DAN.md, KPW2.18.docx, notebook chạy thử Colab
+submission.ipynb      báo cáo đã chạy: log huấn luyện, so sánh mô hình, chỉ số tin cậy, chi phí, phân tích lỗi
+submissions/          mỗi lần nộp: submission.csv, ngưỡng, NOTE.md (v21w_02_q35 = bản nộp cuối)
+llm_thuc/v19/         code huấn luyện và suy luận LLM (train_llm.py, infer_llm.py), log và xác suất OOF/test
+scripts/              build_pkl.py, make_notebook.py, make_docx.py, dong_goi_nop.sh, bao_cao.py, các phân tích
+src/, configs/        pipeline encoder (PhoBERT, XLM-R) và TF-IDF
+docs/                 PLAN.md (nhật ký đầy đủ), KET_QUA.md, quy ước nhãn, phân tích lỗi
+GuiSV/                thông báo nộp bài và mẫu KPWX.Y.py, KPWX.Y.docx của giảng viên
 ```
 
-## 5. Chạy thử
-
-```bash
-uv venv -p 3.12 .venv && source .venv/bin/activate
-uv pip install torch --index-url https://download.pytorch.org/whl/cu128
-uv pip install -r requirements.txt
-ln -s runs_nho runs        # máy mới clone: src/ đọc output ở runs/
-
-# Chấm OOF một bản ghép (CPU, vài phút)
-python scripts/combo_eval.py q35=dl_tmp/thuc/thuc_f0.npz,dl_tmp/thuc/thuc_f1.npz,dl_tmp/thuc/thuc_f2.npz,dl_tmp/thuc/thuc_f3.npz,dl_tmp/thuc/thuc_f4.npz \
-  -- "base:1" "base:0.4,q35:0.6"
-
-# Dựng file nộp bản 21 + LLM (ghi submissions/<tên>/, tự chạy --kiem-tra)
-python scripts/ens_llm.py --npz dl_tmp/thuc/thuc_f{0,1,2,3,4}.npz --alpha 0.6 --name 99_thu
-
-# Kiểm tra định dạng trước khi nộp
-python data/score_absa.py --kiem-tra submissions/<tên>/submission.csv data/test_blind.csv
-```
-
-- `base` = bản 21 (`runs/ens_19`). Mọi điểm đều tính **nested**: ngưỡng học trên 4 fold, chấm trên fold còn lại, chê ×0,7.
-- Fold của nhóm nằm ở `data/folds.csv`. **LLM của Thức dùng cách chia khác**, ở `llm_thuc/folds_thuc.csv`. Dùng `scripts/thuc_to_npz.py` để đặt OOF đúng dòng.
-- Train LLM: chạy trên Kaggle T4, xem [`llm_thuc/README.md`](llm_thuc/README.md). Máy nhóm trưởng (RTX 4050 6 GB) không chạy nổi LLM 9B.
-
-## 6. Việc cần làm (ai nhận thì ghi tên vào đây)
-
-1. ~~Thu #45~~: xong 24/11 (`llm_thuc/v19/`). Còn: Thức xác nhận tài khoản Kaggle `haozuize`/`huynhbango`, cách chọn trọng số; giữ weights trong output kernel; suy luận lại từ weights để kiểm.
-2. ~~Kernel câu viết lại fold 0, 1, 4~~: xong 24/11, không đạt (xem mục 1). Output ở `dl_tmp/thuc/aug_f*.npz`; ghép nhiều LLM bằng `scripts/ens_multi.py`.
-3. Tạm thời không còn kernel nào chạy. `anhxuntrn` chỉ còn khoảng 1 giờ quota tới 28/11.
-4. Quota Kaggle đặt lại (dự kiến thứ Bảy 28/11): chạy thêm seed hoặc model train trên toàn bộ dữ liệu. Mỗi fold ~1,6 giờ (v2) hoặc ~3,2 giờ (aug). Phải chừa giờ để xong trước 23:59 ngày 29/11.
-5. Tái lập LLM: giữ adapter LoRA trong output các kernel `absa-qwen35-9b-*`, **không xóa trước khi đóng gói**. Suy luận lại trên T4 bằng `llm_thuc/infer_llm.py`.
-6. Đóng gói zip `KPW2.18.zip` cho thầy: notebook đã chạy, code, weights (link Drive), `du_lieu_them.csv` và prompt. Danh sách đầy đủ ở `CLAUDE.md` mục 11.
-
-**Tài khoản Kaggle** (notebook luôn để **private**):
-
-| Tài khoản | Người | Wrapper CLI |
-|---|---|---|
-| `andrew1805` | An | `.venv/bin/kaggle` |
-| `huynhtun812` | Thức | `scripts/kaggle3` |
-| `anhxuntrn` | Xuân | `scripts/kaggle4` |
-
-## 7. Quy tắc bắt buộc (vi phạm thì cả nhóm 0 điểm)
-
-- **Không đưa text của `test_blind.csv` cho LLM hay trợ lý AI** (Claude, ChatGPT, trợ lý Kaggle…), và không in text test ra output notebook.
-- Không dùng LLM hay API để gán nhãn test. Không gán tay test. Không tìm review gốc trên mạng. Không pseudo-label.
-- **Thầy đã cho dùng LLM mã nguồn mở ≤ 9B do nhóm tự fine-tune** (23/11). Dữ liệu do LLM sinh ra phải lưu vào `du_lieu_them*.csv` kèm prompt (`docs/prompt_*.md`, `data/aug/prompt*.md`).
-- **Cam kết với thầy (8/11):** dữ liệu chỉ dùng cho bài này. Không chia sẻ hay đăng tải cho người ngoài nhóm. Không tìm cách xác định người viết hay khách sạn.
-  - Repo này private, chỉ thành viên nhóm, theo duyệt của nhóm trưởng ngày 23/11.
-  - Kaggle chỉ để private. **Xóa dataset, kernel có dữ liệu và dữ liệu trong repo (cả lịch sử Git) sau khi xong môn.**
-- Pipeline phải chạy lại được từ `train.csv` tới `submission.csv`, seed cố định. Mọi lần nộp phải có thư mục `submissions/NN_*` tương ứng.
-- Mỗi thay đổi chỉ được giữ khi OOF nested tăng và bootstrap P(mới > cũ) ≥ 0,9.
+Nhật ký quyết định theo thời gian: [`docs/PLAN.md`](docs/PLAN.md) (mới nhất ở trên cùng).

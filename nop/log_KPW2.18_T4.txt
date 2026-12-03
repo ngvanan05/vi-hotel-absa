@@ -1,0 +1,77 @@
+THỬ 3 — Google Colab, phiên mới, GPU T4 miễn phí (RAM 12 GB), 03/12/2026, chạy đúng các bước của thông báo nộp bài:
+  wget KPW2.18.pkl (link trong KPW2.18.docx) -> pip install -r requirements.txt ->
+  python KPW2.18.py test_blind.csv ket_qua.csv --doi-chieu submission.csv -> python score_absa.py --kiem-tra ket_qua.csv test_blind.csv
+
+Tesla T4, 15360 MiB, 580.82.07
+Python 3.13.16
+Mem:              12           1           8           0           3          11
+pkl: 6425290307 byte | sha256 khớp: True | tải 201 s
+pip 139 s
+Nhóm KPW2.18: Trần Thị Anh Xuân - 231124029244, Nguyễn Văn An - 231121514101, Huỳnh Bá Thức - 241124029240
+Thư viện: python==3.13 torch==2.11.0 torchvision==0.26.0 transformers==5.20.2 peft==0.22.0 bitsandbytes==0.50.2 accelerate==1.15.0 safetensors==0.8.0 huggingface_hub==1.33.0 numpy==2.1.3 pandas==2.3.3
+  adapter 1/20 qwen35_9b_v2/fold0: 159 giây
+  adapter 2/20 qwen35_9b_v2/fold1: 102 giây
+  adapter 3/20 qwen35_9b_v2/fold2: 138 giây
+  adapter 4/20 qwen35_9b_v2/fold3: 148 giây
+  adapter 5/20 qwen35_9b_v2/fold4: 100 giây
+  adapter 6/20 qwen35_9b_v2s2/fold0: 100 giây
+  adapter 7/20 qwen35_9b_v2s2/fold1: 143 giây
+  adapter 8/20 qwen35_9b_v2s2/fold2: 101 giây
+  adapter 9/20 qwen35_9b_v2s2/fold3: 137 giây
+  adapter 10/20 qwen35_9b_v2s2/fold4: 101 giây
+  adapter 11/20 qwen35_9b_v2s3/fold0: 140 giây
+  adapter 12/20 qwen35_9b_v2s3/fold1: 102 giây
+  adapter 13/20 qwen35_9b_v2s3/fold2: 132 giây
+  adapter 14/20 qwen35_9b_v2s3/fold3: 132 giây
+  adapter 15/20 qwen35_9b_v2s3/fold4: 102 giây
+  adapter 16/20 qwen35_9b_v2s4/fold0: 139 giây
+  adapter 17/20 qwen35_9b_v2s4/fold1: 101 giây
+  adapter 18/20 qwen35_9b_v2s4/fold2: 100 giây
+  adapter 19/20 qwen35_9b_v2s4/fold3: 143 giây
+  adapter 20/20 qwen35_9b_v2s4/fold4: 101 giây
+Đã ghi ket_qua.csv: 732 dòng | nạp model 0.0 giây, dự đoán 2756.1 giây
+Khớp 100.00% ô nhãn với submission.csv -> ĐẠT
+exit 0 | KPW2.18.py 46.0 phút | RAM đỉnh (GB): VmRSS 7.70, RssAnon 2.76, RssFile 6.73 | RAM trống thấp nhất 8.66 GB
+File hợp lệ, có thể nộp.
+Số ô khác submission.csv đã nộp (#72 = #100): 0 / 15372
+Tổng trên Colab ≈ 52 phút (tải pkl 3–16 phút tùy mạng, pip 2,3 phút, KPW2.18.py 46 phút).
+
+====================================================================================================
+Chạy thử trên Kaggle (GPU Tesla T4, phiên mới, pip install -r requirements.txt), ngày 02/12/2026 — đúng lệnh chấm của giảng viên:
+  python KPW2.18.py test_blind.csv ket_qua.csv --doi-chieu submission.csv --pkl KPW2.18.pkl
+(Bản KPW2.18.py lúc chạy thử chưa điền mã SV; chỉ khác dòng THANH_VIEN, không ảnh hưởng dự đoán.)
+
+accelerate                            1.15.0
+bitsandbytes                          0.50.2
+peft                                  0.22.0
+torch                                 2.11.0+cu130
+transformers                          5.20.2
+Python 3.13.16
+Nhóm KPW2.18: Nguyễn Văn An - MSSV, Trần Thị Anh Xuân - MSSV, Huỳnh Bá Thức - MSSV
+Thư viện: python==3.13 torch==2.11.0 transformers==5.20.2 peft==0.22.0 bitsandbytes==0.50.2 accelerate==1.15.0 safetensors
+  adapter 1/20 qwen35_9b_v2/fold0: 96 giây
+  adapter 2/20 qwen35_9b_v2/fold1: 95 giây
+  adapter 3/20 qwen35_9b_v2/fold2: 95 giây
+  adapter 4/20 qwen35_9b_v2/fold3: 95 giây
+  adapter 5/20 qwen35_9b_v2/fold4: 95 giây
+  adapter 6/20 qwen35_9b_v2s2/fold0: 95 giây
+  adapter 7/20 qwen35_9b_v2s2/fold1: 95 giây
+  adapter 8/20 qwen35_9b_v2s2/fold2: 95 giây
+  adapter 9/20 qwen35_9b_v2s2/fold3: 95 giây
+  adapter 10/20 qwen35_9b_v2s2/fold4: 95 giây
+  adapter 11/20 qwen35_9b_v2s3/fold0: 95 giây
+  adapter 12/20 qwen35_9b_v2s3/fold1: 95 giây
+  adapter 13/20 qwen35_9b_v2s3/fold2: 95 giây
+  adapter 14/20 qwen35_9b_v2s3/fold3: 95 giây
+  adapter 15/20 qwen35_9b_v2s3/fold4: 95 giây
+  adapter 16/20 qwen35_9b_v2s4/fold0: 95 giây
+  adapter 17/20 qwen35_9b_v2s4/fold1: 95 giây
+  adapter 18/20 qwen35_9b_v2s4/fold2: 95 giây
+  adapter 19/20 qwen35_9b_v2s4/fold3: 95 giây
+  adapter 20/20 qwen35_9b_v2s4/fold4: 95 giây
+Đã ghi /kaggle/working/ket_qua.csv: 732 dòng | nạp model 7.7 giây, dự đoán 2073.7 giây
+Khớp 100.00% ô nhãn với /kaggle/input/datasets/andrew1805/kpw218-pkl/submission.csv -> ĐẠT
+exit 0 | tong 34.8 phut | RAM dinh tien trinh con 16.01 GB
+File hợp lệ, có thể nộp.
+
+Tổng thời gian (cài thư viện, tải mô hình gốc Qwen/Qwen3.5-9B-Base ~19 GB, 20 adapter): 34,8 phút; mỗi adapter ~95 giây cho 732 review.

@@ -54,6 +54,14 @@ def llm_group(tags):
 Q3 = ["qwen3_8b_v2", "qwen3_8b_v2s2", "qwen3_8b_v2s3", "qwen3_8b_v3", "qwen3_8b_v3s2"]
 Q35 = ["qwen35_9b_v2", "qwen35_9b_v2s2", "qwen35_9b_v2s3", "qwen35_9b_v2s4"]
 XL = ["xlmr_la", "xlmr_la_s2"]
+Q35_8 = Q35 + ["qwen35_9b_v2s5", "qwen35_9b_v2s6", "qwen35_9b_v2s7", "qwen35_9b_v2s8"]
+RULE = ["qwen35_9b_rule"]
+# Điểm công khai (220 mẫu) đã nộp trên trang chấm, chỉ ghi các bản dựng đúng công thức ở hàng tương ứng.
+PUBLIC = {"Bản 21: ensemble 12 encoder (PhoBERT, XLM-R)": "0,9335 (#24)",
+          "BẢN ĐẠI DIỆN #72: Qwen3.5-9B QLoRA (20 adapter)": "0,9465 (#72, #100)",
+          "v19: 0,2·Qwen3 + 0,65·Qwen3.5 + 0,15·XLM-R": "0,9389",
+          "Qwen3.5 0,55 + Qwen3.5 rule 0,30 + XLM-R 0,15": "0,9388 (#99)",
+          "Ghép cột 8 nguồn (#92) — không đóng gói được": "0,9567 (#92)"}
 
 
 def v19_like(q35_tags=Q35, gw=(0.20, 0.65, 0.15)):
@@ -96,10 +104,12 @@ def ung_vien():
         "Bản 21: ensemble 12 encoder (PhoBERT, XLM-R)": lambda: nested(run_oof("ens_19"), 0.7),
         "XLM-R-large LA, FGM (Thức, 2 seed)": lambda: nested(llm_group(XL)),
         "Qwen3-8B QLoRA (25 adapter)": lambda: nested(llm_group(Q3)),
-        "Qwen3.5-9B QLoRA (20 adapter)": lambda: nested(llm_group(Q35)),
+        "BẢN ĐẠI DIỆN #72: Qwen3.5-9B QLoRA (20 adapter)": lambda: oof_dai_dien(),
         "v19: 0,2·Qwen3 + 0,65·Qwen3.5 + 0,15·XLM-R": lambda: nested(v19_like()),
         "v21: 0,5·v19 + 0,5·bản 21": lambda: nested(blend(0.5)),
-        "Bản đại diện #92 (ghép cột 8 nguồn)": lambda: oof_dai_dien(),
+        "Qwen3.5 0,55 + Qwen3.5 rule 0,30 + XLM-R 0,15": lambda: nested(0.55 * llm_group(Q35_8) + 0.30 * llm_group(RULE)
+                                                                         + 0.15 * llm_group(XL)),
+        "Ghép cột 8 nguồn (#92) — không đóng gói được": lambda: oof_92(),
     }
 
 
@@ -126,6 +136,11 @@ def nguon_oof():
 
 
 def oof_dai_dien():
+    """Bản đại diện #72 (submissions/v21w_02_q35, = KPW2.18.pkl): TB 4 seed Qwen3.5-9B, ngưỡng lồng."""
+    return nested(llm_group(Q35))
+
+
+def oof_92():
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     S = nguon_oof()
     from reproduce_chain import CHAIN  # noqa: E402
@@ -141,7 +156,7 @@ def bang_so_sanh(n_boot=300):
     rows = []
     for ten, fn in ung_vien().items():
         r = tom_tat(fn(), n_boot)
-        r = {"Mô hình / hướng": ten, **{k: round(v, 4) for k, v in r.items()}}
+        r = {"Mô hình / hướng": ten, **{k: round(v, 4) for k, v in r.items()}, "Public (220 mẫu)": PUBLIC.get(ten, "")}
         rows.append(r)
     return pd.DataFrame(rows)
 

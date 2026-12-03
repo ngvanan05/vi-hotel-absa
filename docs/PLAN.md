@@ -18,6 +18,161 @@ Mục này thay các mục 3, 3d và 4 khi có chỗ khác nhau.
 > 1 run (tránh hết đĩa), max_len 128, 10 epoch, ước 4–5 giờ. Sau đó: ghép theo công thức bản đại diện
 > (trộn đều + chê ×0,7), dựng file nộp nếu CV tăng.
 
+### 03/12 01:10 (Opus 5.5): THỬ 3 TRÊN COLAB T4 MỚI TINH ĐẠT — khớp 100,00%, RAM đỉnh 7,7/12 GB
+
+- Phiên mới thu3b, requirements có torchvision 0.26.0: tải pkl 201 s (sha256 khớp), pip 139 s, KPW2.18.py 46,0 phút
+  (~100–160 s/adapter, chậm hơn Kaggle) → **Khớp 100.00% → ĐẠT**, 0/15.372 ô khác #72, `--kiem-tra` hợp lệ.
+- RAM: VmRSS 7,70 GB (RssAnon 2,76, RssFile 6,73), RAM trống thấp nhất 8,66 GB / 12 GB → an toàn (16 GB trên Kaggle là page cache).
+- docx mục 6 cập nhật số Colab. Kết quả: `/var/tmp/kpw218_thu3/` (ket_qua_colab.csv, thu3_log_colab.txt, TOM_TAT.txt).
+- Còn: đóng gói KPW2.18.zip (docx, py, ipynb, requirements; KHÔNG pkl, KHÔNG dữ liệu gốc), user nộp Form trước 17h 04/12.
+
+### 03/12 00:30 (Opus 5.5): THỬ 3 TRÊN COLAB BẮT ĐƯỢC LỖI MÀ KAGGLE KHÔNG THẤY — đã sửa requirements
+
+- Dùng **Google Colab CLI chính thức** (`uv tool install google-colab-cli`, v0.8.0; user đăng nhập 1 lần bằng mã OAuth):
+  `colab new --gpu T4` → `colab upload` → `colab exec --timeout 0 -f thu3_exec.py` → `colab download` → `colab stop`.
+  Lưu ý: `colab exec` mặc định ngắt sau 30 s im lặng (wget im lặng) — phải `--timeout 0`; ngắt phía client KHÔNG dừng kernel.
+- Colab T4 miễn phí (03/12): Python 3.13.16, driver 580.82 (CUDA 13), RAM 12 GB, đĩa 113 GB; cài sẵn torchvision 0.29.1,
+  torchaudio 2.11.0. Tải pkl từ OneDrive về Colab ~6,8 MB/s (~16 phút).
+- **LỖI:** `pip install -r` hạ torch về 2.11.0 nhưng để nguyên torchvision 0.29.1 → `import peft` → transformers kéo torchvision →
+  `RuntimeError: operator torchvision::nms does not exist` → KPW2.18.py sập (Kaggle không lỗi vì torch/torchvision cài sẵn khớp).
+  **Sửa:** thêm `torchvision==0.26.0` vào `nop/requirements.txt` (thử trên VM: import OK, torch 2.11.0+cu130, cuda True).
+- Đang chạy lại Thử 3 trên phiên Colab MỚI (thu3b) với requirements đã sửa.
+
+### 02/12 23:45 (Opus 5.5): THỬ 1 TRÊN KAGGLE T4 ĐẠT — khớp 100,00%, 34,8 phút
+
+- Kernel `andrew1805/kpw218-thu-full` (dataset private `andrew1805/kpw218-pkl`): pip -r requirements → `KPW2.18.py test_blind.csv
+  ket_qua.csv --doi-chieu submission.csv` → **Khớp 100.00% → ĐẠT**, 0/15.372 ô khác #72, `--kiem-tra` hợp lệ. Mỗi adapter ~95 s,
+  tổng 34,8 phút (gồm tải Qwen3.5-9B-Base). Log: `nop/log_KPW2.18_T4.txt`.
+- **RAM: RSS đỉnh 16,0 GB > 12,7 GB Colab thường** — có thể phần lớn là trang file mmap (safetensors). Đang đo tách RssAnon/RssFile
+  (`andrew1805/kpw218-thu-ram`). Nếu RssAnon > ~11 GB phải giảm RAM lúc nạp trước khi nộp.
+- `nop/requirements.txt` ghim theo Kaggle: safetensors 0.8.0, huggingface_hub 1.33.0, numpy 2.1.3, pandas 2.3.3 (+ 5 thư viện chính).
+- `nop/KPW2.18.docx` đủ (khớp 100,00%, 34,8 phút, link OneDrive, phân công chia đều 33/34/33 theo yêu cầu user).
+- `submission.ipynb` chạy lại không lỗi (mục 9b in log T4). Chưa commit (output có text review train).
+- Còn: user chạy Thử 3 trên Colab T4; link **file** pkl (link thư mục không tải thẳng được bằng wget); nén zip; nộp Form.
+
+### 02/12 23:00 (Opus 5.5): ĐÃ DỰNG KPW2.18.pkl (6,43 GB); #100 = nộp lại #72 → 0,9465
+
+- #100 (22:5x 02/12): nộp lại `submissions/v21w_02_q35/submission.csv` → **0,9465**, đúng từng chỉ số #72. Bản nộp cuối = bản trong pkl.
+- `scripts/build_pkl.py` (viết lại cho 20 adapter fold, đọc thẳng zip Drive theo luồng): 40 bản ghi, 6,43 GB, `--kiem` đạt,
+  RAM dựng 197 MB. File: `/var/tmp/kpw218_pkl/KPW2.18.pkl`, sha256/md5 ở `/var/tmp/kpw218_pkl.sha256`.
+- `nop/KPW2.18.py` chỉ còn Qwen: nạp 4-bit + prepare_model_for_kbit_training + embedding fp16 như lúc train; tối đa 2 adapter
+  trên GPU; tên adapter a0..a19 (tránh "/" trong tên PEFT); không GPU → báo lỗi rõ (Colab T4 bắt buộc).
+- Đang chạy: dataset private `andrew1805/kpw218-pkl` (thử trên Kaggle T4), đẩy OneDrive `onedrive:KPW2.18_nop/` (user yêu cầu).
+  Lưu ý: thông báo cập nhật chỉ nêu Google Drive hoặc HF; Colab mount Drive dễ hơn link OneDrive.
+
+### 02/12 22:45 (Opus 5.5): CHỐT pkl = CHỈ Qwen3.5-9B fold (đúng #72, public 0,9465) — public bác OOF
+
+| Lần | Bản | Thành phần | F1 chê | Public | OOF lồng |
+|---|---|---|---|---|---|
+| #72 | `v21w_02_q35` | Qwen3.5 fold 4 seed × 5 | **0,934** | **0,9465** | 0,9274 |
+| #99 | `v23_02_compact_fold4` | Qwen3.5 fold + rule 0,30 + XLM-R 0,15 | 0,919 | 0,9388 | 0,9298 |
+| #98 | `v23_01_compact` | Qwen3.5 **FULL** + rule + XLM-R | 0,906 | 0,9330 | (FULL không có OOF) |
+
+- F1 khen gần như bằng nhau (0,958–0,960); toàn bộ chênh nằm ở nhãn chê. FULL làm mất ~0,006, rule + XLM-R mất thêm ~0,008.
+- Bốc 220 dòng từ OOF 3.000 lần: nếu quan hệ OOF đúng trên test thì bản gọn hơn Qwen +0,0025 (SD 0,0056);
+  P(thua ≥ 0,0135) = 0,3%; B4 thua 0,0077 ~ 4% → **OOF (phân bố train) không chuyển sang phân bố test**. Khớp chuỗi cũ:
+  thêm gì vào Qwen3.5 thì public giảm (v19 0,9389, b50 0,9291, #97 rule 0,9520).
+- **Rút kinh nghiệm:** đừng chọn tổ hợp chỉ bằng OOF khi public đã nhiều lần nói ngược; FULL không có OOF thì không dùng
+  (luật 28/11 "cần cả OOF lẫn public").
+- Chốt: 20 adapter fold (qwen35_9b_v2, v2s2, v2s3, v2s4; zip trên Drive Thức, md5 MANIFEST), ngưỡng
+  `submissions/v21w_02_q35/thresholds.json`. Tái tạo từ npy: **0/15.372 ô lệch** với #72; chỉ 8 ô cách ngưỡng < 0,005
+  (ngân sách lệch 76). pkl ~6,4 GB, `nop/KPW2.18.py` chỉ còn phần Qwen (tối đa 2 adapter trên GPU cùng lúc).
+- Bỏ: `scripts/scan_pkl_combo.py`/`scan_shift.py`/`make_compact_sub.py` chỉ còn giá trị phân tích (báo cáo).
+
+### 02/12 22:30 (Opus 5.5): DỰNG BẢN GỌN — đang đóng gói pkl
+
+- Bản chuẩn `submissions/v23_01_compact/` (`scripts/make_compact_sub.py`): Q35 0,55 (OOF 8 seed v2, test 4 FULL) + rule 0,30
+  (5 fold) + XLM-R LA 0,15 (2 seed × 5 fold). **OOF lồng 0,9298** (#92: 0,9286). Khác #92 128 ô, khác q35 đơn 90 ô. Định dạng hợp lệ.
+  XLM-R 2 seed > 1 seed (P 0,939); 1 seed > không XLM-R chỉ P 0,72.
+- `nop/KPW2.18.py` (mẫu thầy, chỉ PHẦN B khác): pkl = chuỗi bản ghi pickle (cấu hình + (tên, bytes)); `nap_model` lập chỉ mục
+  vị trí, đọc từng bản ghi khi cần → RAM ~1 file, không giải nén 14 GB ra /tmp (laptop /tmp là tmpfs 3,3 GB — đã gây hết RAM).
+  Qwen: prepare_model_for_kbit_training + embedding fp16 như lúc train; prompt/max_len lấy từ log (FULL 320, rule 512).
+  Không GPU → dự phòng chỉ XLM-R. Báo lỗi khi pkl cụt/thừa.
+- `scripts/build_pkl.py`: ghi bản ghi theo luồng (RAM 198 MB), cuốn chiếu 2 đợt (đĩa máy chật), `--kiem` đọc lại theo luồng.
+- Adapter: 4 FULL (full, fulls2 trên máy; fulls3/4 từ huynhtun812/absa-q35-full-b) + 5 rule (andrew1805/huynhtun812/anhxuntrn),
+  LoRA r32 fp32 321 MB/cái. XLM-R từ Drive Thức (`xlmr_la.zip`, `xlmr_la_s2.zip`, md5 khớp MANIFEST).
+- Thử trên Kaggle: dataset private `andrew1805/kpw218-pkl` + kernel `andrew1805/kpw218-thu-full` (pip -r requirements, đúng lệnh
+  thầy, `--doi-chieu` bản chuẩn, đo RAM). File dựng ở `/var/tmp/kpw218_pkl/`.
+- Còn treo (cần user): chỗ để pkl ~14 GB trên Google Drive/HF cho thầy (Drive An còn ~1,9 GB); MSSV 3 người.
+
+### 02/12 tối (Opus 5.5): QUYẾT ĐỊNH — làm bản gọn, nộp lại submission sinh từ chính pkl
+
+User quyết (thầy chưa trả lời mail hỏi): coi như thầy cho nộp model khác bản public cao nhất. Dựng `KPW2.18.pkl` bản gọn có
+private ước lượng cao nhất, sinh `submission.csv` bằng chính `KPW2.18.py`, nộp lên web trước hạn để bản cuối khớp pkl.
+Môi trường chấm (thông báo cập nhật `GuiSV/ThongBao_NopBai_upd.pdf`): **Colab T4**, `pip install -r requirements.txt`,
+có Internet, model gốc tải từ HF, LoRA chỉ lưu adapter. Mẫu `GuiSV/KPWX.Y.py` không đổi (pickle.load nằm ở PHẦN B).
+
+### 02/12 (Opus 5.5): CÒN GÌ ĐỂ TĂNG PRIVATE — đo 4 đòn bẩy, chốt cấu hình pkl
+
+1. **Trọng số trộn** (317 tổ hợp, `sel` fold 0–2 / `rep` fold 3–4): `sel` lên 0,9325 nhưng `rep` đứng ở 0,927 → phần tăng là
+   winner's curse. Chốt **Q35 0,55 + rule 0,30 + XLM-R LA 0,15** (`rep` 0,9275, 10 GB). Thêm Qwen3-8B (16,9 GB) không hơn.
+2. **Lệch phân bố nhãn** (`scripts/scan_shift.py`, IPF trọng số OOF khớp 14 tỷ lệ dương suy từ public, ESS 4278/4688):
+   mọi ứng viên tụt ~0,002, **thứ hạng không đổi**. Dò ngưỡng theo phân bố test **không giúp** (0,9261 → 0,9248) →
+   **giữ `che_k = 1`**, bỏ ý `che_k 0,85`. Kết quả: `docs/scan_shift.csv`.
+3. **FULL hay fold** (đo trên xác suất test, chỉ thống kê): 4 FULL Qwen3.5 so với 20 model fold → **khác 58/10.248 ô (0,6%)**,
+   tỷ lệ dự đoán dương từng nhãn gần trùng, độ tự tin như nhau → không lệch hiệu chuẩn. Hai FULL bất kỳ khác nhau 144 ô,
+   hai seed fold (TB 5 fold) khác 68 ô → một FULL đơn lẻ nhiễu hơn. Lần #91 (q35_full 0,9353 < q35 0,9465) chỉ trộn **2** FULL
+   → là nhiễu của số model ít, không phải FULL tệ. **Chốt: 4 adapter FULL Qwen3.5** (4 × 321 MB) thay 20 adapter fold.
+4. Trên test, mọi nhãn **chê dự đoán dương nhiều hơn** tỷ lệ thật, mọi nhãn **khen ít hơn** (vd an_uong_khen 0,184 vs 0,232).
+   Khớp nhận xét cũ "test khen gián tiếp hơn". Nhóm đã thử khen_k 1,27 (+0,0009 public) → không phải đòn bẩy đáng kể.
+
+Adapter Qwen3.5: LoRA r=32, alpha 64, mọi lớp chiếu + `score` head, **321 MB/adapter** (đo thật).
+Ước lượng private: `rep` 0,9275 theo phân bố train; thời LLM public ≈ OOF + 0,02 (q35: 0,9274 → 0,9465) → nếu bộ chấm của
+thầy cùng nguồn `test_blind`, kỳ vọng **~0,94**; nếu dữ liệu mới, **~0,93**.
+
+### 02/12 (Opus 5): QUÉT TỔ HỢP VỪA PICKLE — bản 10 GB NGANG bản 99 GB
+
+`scripts/scan_pkl_combo.py` (5 giây, chỉ cộng OOF đã lưu, không chạy lại model). Giao thức chống winner's curse:
+**chọn trên fold 0–2 (`sel`), báo cáo trên fold 3–4 (`rep`, ngưỡng dò ở fold 0–2 nên chưa bao giờ dùng để chọn)**.
+Kết quả đầy đủ: `docs/scan_pkl_combo.csv`.
+
+| Tổ hợp | sel | rep | GB | Đóng gói được |
+|---|---|---|---|---|
+| **(Q35×8 + rule) 0,85 + XLM-R LA 0,15** | **0,9304** | **0,9270** | **10,1** | **có** |
+| Q35×4 0,85 + XLM-R 0,15 | 0,9301 | 0,9237 | 8,5 | có |
+| Q35×2 0,85 + XLM-R 0,15 | 0,9284 | 0,9241 | 7,8 | có |
+| mốc A (v19 0,6 + b21 0,4) = công thức #92 | 0,9290 | 0,9263 | 99 | KHÔNG |
+| bản 21 `ens_19` riêng | 0,9216 | 0,9234 | 35 | KHÔNG |
+| XLM-R LA ×2 riêng | 0,8973 | 0,9009 | 1,2 | có |
+
+Bootstrap ghép cặp trên fold 3–4 (2.000 lần):
+
+- Ứng viên 10,1 GB **vs mốc A 99 GB**: P(hơn) = 0,624, hiệu CI95 [−0,0030; +0,0043] → **ngang nhau**, không thua.
+- Ứng viên 10,1 GB vs 3 ứng viên shippable còn lại: P = 0,955 / 0,978 / 0,995 → **đều vượt luật ≥ 0,9**.
+
+**Kết luận: bỏ ensemble 115 checkpoint KHÔNG mất điểm.** Giả thiết "phải hy sinh 0,02 để đóng gói được" là sai.
+Thành phần chốt: Qwen3.5-9B (8 seed v2 + rule) trọng số 0,85 + XLM-R-large LA (2 seed) 0,15.
+
+Hai chỗ còn là ước, phải đo trước khi chốt:
+
+1. `BASE_Q35 = 6,0 GB` là ước cho base 4-bit nhúng kèm — **chưa đo thật**. Nếu lớn hơn, tụt xuống bản 7,8 GB (mất ~0,003).
+2. `rep` đo trên model **fold**; bản đóng gói dùng model **_full** (train 100% dữ liệu). Giả định full ≥ fold, chưa kiểm được.
+3. Chưa hỏi RAM/VRAM máy chấm → chưa biết trần 10 GB có vừa không.
+
+### 02/12 (Opus 5): thầy cho chạy GPU khi chấm + GIA HẠN submission tới hạn nộp code (17h 04/12)
+
+Thông báo mới của thầy: (a) cho phép **chạy code để chấm lại trên GPU**, vẫn phải nộp `.pkl`; (b) **điểm trên web chỉ là tham khảo**,
+sau hạn thầy **chấm lại trực tiếp trên code với bộ test riêng**; (c) **gia hạn bản submission cuối cùng tới ngày nộp code (17h 04/12)**.
+
+Ảnh hưởng:
+
+- GPU **không** gỡ được chặn pickle (72 GB, `pickle.load` nạp hết vào RAM — xem vault `dinh-dang-pickle-gioi-han-kich-thuoc-model`).
+  Nhưng GPU làm **mô hình gọn 9B 4-bit trở nên chạy được khi chấm** (trước đó CPU-only khiến 9B gần như bất khả thi về thời gian).
+- Leaderboard **mở lại** → `#92` không còn "chốt cứng". Mở ra phương án nộp một bản **đóng gói được vào pkl**.
+- "Chấm lại trên bộ test riêng" nghĩa là pkl phải **thật sự dự đoán được dữ liệu mới**, và điểm thật đến từ mô hình trong pkl,
+  không từ `submission.csv`. Chênh public giữa ensemble 115 ckpt (0,9567) và Qwen3.5-9B 5 fold đơn lẻ (~0,947) là nhỏ so với
+  rủi ro mất 4 điểm vì pkl không chạy.
+
+Việc phải làm (hạn 17h 04/12):
+
+1. **Gửi mail hỏi thầy ngay 02/12** — hỏi đúng 1 điểm: bản đối chiếu với `.pkl` là bản **public cao nhất** (#92) hay bản
+   **nộp cuối cùng**? Kèm phương án dự phòng xin nộp weights qua link (theo đề gốc mục 4 ý 4 + bản REUP).
+2. **Không chờ mail — dựng plan B song song:** gói `KPW2.18.pkl` từ **Qwen3.5-9B QLoRA 4-bit (1–5 fold)** + ngưỡng,
+   đo dung lượng pkl và thời gian inference trên GPU; sinh `submission.csv` từ chính pkl đó và **nộp lên web trước 17h 04/12**
+   để bản cuối cùng khớp pkl.
+3. Còn thiếu bất kể hướng nào: `KPW2.18.docx` (≤3 trang), `KPW2.18.py` (theo mẫu `GuiSV/KPWX.Y.py`),
+   `submission.ipynb` có **log huấn luyện**, `requirements.txt`, `du_lieu_them.csv`, **MSSV 3 thành viên**.
+
 ### 29/11 16:30 (Opus 5.5): stacking theo nhãn — không tăng OOF, dừng
 
 - OOF lồng (fold Thức), mốc A (w_b21 0,4) = 0,9302. Trọng số trộn 4 thành phần theo từng nhãn (lưới 0,1, `llm_thuc/v19/stack_aspect.py`):

@@ -24,3 +24,6 @@ __pycache__/
 .claude/
 
 nop_thay/
+
+# zip nộp dựng bằng scripts/dong_goi_nop.sh
+nop/dist/
