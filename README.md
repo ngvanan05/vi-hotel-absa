@@ -130,9 +130,9 @@ Yêu cầu: **một file `.pkl` duy nhất**, người chấm chạy bằng mộ
 | 🐛 **Thử trên đúng môi trường chấm** | Kaggle T4 trước, rồi một phiên Colab T4 mới tinh. Colab bắt được lỗi Kaggle không thấy: `torch==2.11.0` để nguyên torchvision cũ làm `import peft` lỗi `torchvision::nms does not exist` → ghim `torchvision==0.26.0`. |
 | 📏 **Đo tài nguyên thật** | RSS 16 GB trên Kaggle phần lớn là trang file ánh xạ bộ nhớ; tách `RssAnon`/`RssFile` trên Colab cho thấy bộ nhớ thật chỉ 2,8 GB. |
 
-## 🎓 Cho khóa sau
+## 🎓 Tham khảo
 
-Muốn làm lại bài này với dữ liệu của khóa bạn: đọc [`GUIDELINE.md`](GUIDELINE.md) (lộ trình, lệnh chạy từng bước, các bẫy khi đánh giá).
+Muốn làm lại bài này với dữ liệu khác: đọc [`GUIDELINE.md`](GUIDELINE.md) (lộ trình, lệnh chạy từng bước, các bẫy khi đánh giá).
 
 ## 🚀 Chạy lại
 
