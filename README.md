@@ -178,12 +178,3 @@ data/                 🔢 chỉ còn folds.csv, bộ chấm score_absa.py và b
 
 Bộ dữ liệu thuộc về học phần, chỉ dùng cho bài này theo cam kết của nhóm với giảng viên. Sau khi kết thúc môn, dữ liệu review (train, test, dữ liệu viết lại, đoạn bằng chứng) **đã được xóa khỏi repo**. Lịch sử git cũ vẫn còn bản sao, nên repo phải giữ **private** cho tới khi dọn lịch sử hoặc xóa repo.
 
----
-
-<div align="center">
-
-**Nhóm KPW2.18** · Nguyễn Văn An (nhóm trưởng) · Trần Thị Anh Xuân · Huỳnh Bá Thức
-
-*GV hướng dẫn: Nguyễn Thành Thủy · ELC3009 Khai phá dữ liệu Web · 2026*
-
-</div>
