@@ -134,7 +134,7 @@ Yêu cầu: **một file `.pkl` duy nhất**, người chấm chạy bằng mộ
 
 ## 🎓 Cho khóa sau
 
-Muốn làm lại bài này với dữ liệu của khóa bạn: đọc [`HUONG_DAN_KHOA_SAU.md`](HUONG_DAN_KHOA_SAU.md) (lộ trình, lệnh chạy từng bước, các bẫy khi đánh giá).
+Muốn làm lại bài này với dữ liệu của khóa bạn: đọc [`GUIDELINE.md`](GUIDELINE.md) (lộ trình, lệnh chạy từng bước, các bẫy khi đánh giá).
 
 ## 🚀 Chạy lại
 
