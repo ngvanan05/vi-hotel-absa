@@ -4,8 +4,6 @@
 
 **Phân tích cảm xúc theo khía cạnh cho review khách sạn tiếng Việt: Qwen3.5-9B fine-tune bằng QLoRA làm bộ phân loại 21 nhãn, đóng gói thành một file chạy lại được trên GPU T4 miễn phí.**
 
-*NLP Challenge · ELC3009 Khai phá dữ liệu Web · Đại học Kinh tế Đà Nẵng · Nhóm KPW2.18*
-
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.11-EE4C2C?logo=pytorch&logoColor=white)
 ![Transformers](https://img.shields.io/badge/🤗%20Transformers-5.20-FFD21E)
